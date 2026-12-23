@@ -1,0 +1,36 @@
+.tt--menu.tt-CommandMenu { box-sizing: border-box; width: var(--tt-command-width, 280px); max-width: 100%; border: 1px solid var(--tt-line); background: var(--tt-ink); }
+[data-part="field"].tt-CommandMenu { display: flex; align-items: center; gap: 6px; height: 27px; padding-inline: 8px; border-bottom: 1px solid var(--tt-line); }
+[data-part="prompt"].tt-CommandMenu { color: var(--tt-pink); }
+input.tt-CommandMenu {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 0 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--tt-paper);
+  caret-color: var(--tt-pink);
+  font: inherit;
+  letter-spacing: inherit;
+}
+input.tt-CommandMenu::placeholder { color: var(--tt-muted); opacity: 1; }
+@media (hover: hover) { .tt--menu.tt-CommandMenu:not(.tt--disabled):hover { border-color: var(--tt-muted); } }
+.tt--menu.tt-CommandMenu:not(.tt--disabled):has(input:focus-visible) { border-color: var(--tt-blue); }
+.tt--menu.tt-CommandMenu:not(.tt--disabled):has(input:active) { border-color: var(--tt-pink); }
+[data-part="list"].tt-CommandMenu { position: relative; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--tt-line) transparent; }
+[data-part="group"].tt-CommandMenu { padding: 6px 8px 2px; color: var(--tt-muted); }
+[data-part="option"].tt-CommandMenu { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 22px; padding-inline: 8px; cursor: pointer; }
+[data-part="label"].tt-CommandMenu { min-width: 0; padding-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+b.tt-CommandMenu { color: var(--tt-blue); font-weight: inherit; }
+[data-part="option"].tt--current.tt-CommandMenu { background: var(--tt-paper); color: var(--tt-ink); }
+.tt--current.tt-CommandMenu b:where(.tt-CommandMenu) { color: inherit; text-decoration: underline; }
+[data-part="option"][aria-disabled="true"].tt-CommandMenu { opacity: .44; cursor: default; }
+[data-part="empty"].tt-CommandMenu { padding: 6px 8px 4px; color: var(--tt-muted); }
+[data-part="empty"].tt-CommandMenu:empty { padding: 0; }
+.tt--disabled.tt-CommandMenu { opacity: .44; pointer-events: none; }
+@media (forced-colors: active) {
+  [data-part="option"].tt--current.tt-CommandMenu { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

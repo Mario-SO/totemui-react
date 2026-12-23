@@ -1,19 +1,25 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Catalog from './Catalog.js'
 import Landing from './landing/Landing.js'
 
+const Templates = lazy(() => import('./templates/Templates.js'))
+
+function readView() {
+  return !location.hash ? 'home' : location.hash.startsWith('#template') ? 'templates' : 'catalog'
+}
+
 export default function App() {
-  const [home, setHome] = useState(() => !location.hash)
+  const [view, setView] = useState(readView)
 
   useEffect(() => {
     function navigate() {
-      const next = !location.hash
-      if (home !== next) window.scrollTo(0, 0)
-      setHome(next)
+      const next = readView()
+      if (view !== next) window.scrollTo(0, 0)
+      setView(next)
     }
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
-  }, [home])
+  }, [view])
 
-  return home ? <Landing /> : <Catalog />
+  return view === 'home' ? <Landing /> : view === 'templates' ? <Suspense><Templates /></Suspense> : <Catalog />
 }

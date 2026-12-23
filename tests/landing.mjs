@@ -4,6 +4,8 @@ import { publicExports } from './catalog.mjs'
 
 // Too large to share the opening screen with everything else. The consoles below run on them.
 const below = ['StepGrid', 'Log', 'Table']
+// These appear in the templates instead.
+export const inTemplates = ['Alert', 'Chart', 'CommandMenu', 'Dialog', 'Envelope', 'Heatmap', 'Piano', 'Tabs', 'Tree', 'Waveform']
 
 async function checkMagnification(page) {
   const header = page.locator('main > header')
@@ -287,7 +289,7 @@ export async function checkLanding(browser, root) {
         }
       })
       assert.deepEqual(layout.overflow, [], 'overflow at ' + width)
-      if (width >= 768) assert.deepEqual(layout.names, publicExports.filter(name => !below.includes(name)).sort(), 'above fold at ' + width)
+      if (width >= 768) assert.deepEqual(layout.names, publicExports.filter(name => ![...below, ...inTemplates].includes(name)).sort(), 'above fold at ' + width)
     }
 
     const fader = page.locator('[data-totem="Fader"]').first()

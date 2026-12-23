@@ -1,0 +1,15 @@
+.tt--chart.tt-Chart { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 4px 6px; }
+[data-part="legend"].tt-Chart { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+[data-part="legend"].tt-Chart > span:where(.tt-Chart) { display: flex; align-items: center; gap: 5px; }
+i.tt-Chart { width: 7px; height: 3px; }
+[data-part="scale"].tt-Chart { grid-column: 1; padding-block: 3px; }
+[data-part="plot"].tt-Chart, [data-part="axis"].tt-Chart { grid-column: 2; }
+[data-part="plot"].tt-Chart { width: max-content; outline: none; touch-action: pan-y; }
+[role="slider"].tt-Chart { cursor: crosshair; }
+[role="slider"].tt-Chart:focus-visible { outline: 1px solid var(--tt-blue); }
+[data-part="axis"].tt-Chart { padding-left: 1px; }
+svg.tt-Chart { display: block; }
+[data-part="grid"].tt-Chart { stroke: var(--tt-line); stroke-dasharray: 1 3; }
+[data-part="threshold"].tt-Chart { stroke: var(--tt-red); stroke-dasharray: 4 2; }
+[data-part="cursor"].tt-Chart { fill: var(--tt-paper); }
+[data-part="point"].tt-Chart { fill: var(--tt-ink); }

@@ -1,0 +1,14 @@
+dialog.tt-Dialog { width: var(--tt-dialog-width, 340px); max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 0; box-sizing: border-box; border: 0; background: transparent; overflow: auto; }
+dialog.tt-Dialog::backdrop { background: color-mix(in srgb, var(--tt-ink) 80%, transparent); }
+dialog.tt-Dialog > [data-totem="Dialog"] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
+dialog.tt-Dialog > [data-totem="Dialog"] > [data-part="core"] { min-width: 0; }
+.tt--dialog.tt-Dialog { flex: 1; min-width: 0; box-sizing: border-box; border: 1px solid var(--tt-paper); background: var(--tt-ink); }
+[data-part="title"].tt-Dialog { display: flex; align-items: center; justify-content: space-between; background: var(--tt-paper); color: var(--tt-ink); }
+h2.tt-Dialog { margin: 0; padding: 4px 8px 2px; font: inherit; letter-spacing: inherit; }
+button.tt-Dialog { all: unset; padding: 4px 8px 2px; cursor: pointer; }
+@media (hover: hover) { button.tt-Dialog:hover { background: var(--tt-ink); color: var(--tt-paper); } }
+button.tt-Dialog:focus-visible { outline: 1px solid var(--tt-ink); outline-offset: -3px; }
+[data-part="content"].tt-Dialog { padding: 12px 10px; line-height: 16px; }
+[data-part="actions"].tt-Dialog { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 0 6px 8px; }
+[data-tone="danger"] > [data-part="core"] > .tt--dialog.tt-Dialog { border-color: var(--tt-red); }
+[data-tone="danger"] [data-part="title"].tt-Dialog { background: var(--tt-red); }

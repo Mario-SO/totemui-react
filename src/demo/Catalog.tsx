@@ -120,6 +120,7 @@ export default function Catalog() {
         <div className="demo-Catalog views">
           <a href="#component/btn" className={'demo-Catalog' + (route.view === 'catalog' ? ' current' : '')}>CATALOG</a>
           <a href="#recipes" data-catalog-recipes="" className={'demo-Catalog' + (route.view === 'recipes' ? ' current' : '')}>RECIPES</a>
+          <a className="demo-Catalog" href="#templates">TEMPLATES</a>
           <a href="#parallax" className={'demo-Catalog' + (route.view === 'parallax' ? ' current' : '')}>PARALLAX</a>
           <a className="demo-Catalog" href="https://www.figma.com/design/tuosG9NRmJjFBGFJ4oTAMQ" rel="noopener">FIGMA</a>
           <a className="demo-Catalog" href="https://github.com/Mario-SO/totemui-react" rel="noopener">GITHUB</a>
@@ -145,6 +146,7 @@ export default function Catalog() {
             aria-current={route.view === 'recipes' ? 'page' : undefined}>Recipes</a>
           <a className="demo-Catalog" href="#parallax" onKeyDown={onNavKey}
             aria-current={route.view === 'parallax' ? 'page' : undefined}>Parallax</a>
+          <a className="demo-Catalog" href="#templates" onKeyDown={onNavKey}>Templates</a>
         </nav>
 
         <div className="demo-Catalog stage">

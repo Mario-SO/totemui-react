@@ -346,5 +346,65 @@
   "Table": [
     "Rows=Selectable",
     "Rows=Static"
+  ],
+  "Tabs": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Tree": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "CommandMenu": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Piano": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Envelope": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Chart": [
+    "Plot=Line",
+    "Plot=Stepped",
+    "Plot=Filled"
+  ],
+  "Waveform": [
+    "Range=Whole",
+    "Range=Selected"
+  ],
+  "Heatmap": [
+    "Tone=Blue",
+    "Tone=Green",
+    "Tone=Red",
+    "Tone=Pink"
+  ],
+  "Alert": [
+    "Level=Info",
+    "Level=Good",
+    "Level=Warn",
+    "Level=Error"
+  ],
+  "Dialog": [
+    "Tone=Neutral",
+    "Tone=Danger"
   ]
 }

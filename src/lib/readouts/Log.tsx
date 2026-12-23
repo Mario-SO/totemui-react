@@ -1,9 +1,10 @@
 import { memo, type CSSProperties } from 'react'
-import type { Regions, RootProps, Tone } from '../types.js'
+import type { Regions, RootProps } from '../types.js'
 import Frame from '../internal/Frame.js'
+import { levels, type LogLevel } from '../internal/levels.js'
 import { durationText } from '../internal/timeline.js'
 
-export type LogLevel = 'info' | 'good' | 'warn' | 'error'
+export type { LogLevel }
 export type LogEntry = Readonly<{
   id: string | number
   text: string
@@ -21,11 +22,6 @@ export type LogProps = RootProps & Regions<LogReading> & {
   /** Visible lines. Older ones scroll. */
   lines?: number
   om?: false | LogOM
-}
-
-const levels: Record<LogLevel, { tone: Tone; word: string }> = {
-  info: { tone: 'blue', word: 'INF' }, good: { tone: 'green', word: 'OK' },
-  warn: { tone: 'pink', word: 'WRN' }, error: { tone: 'red', word: 'ERR' }
 }
 
 function Log({ label, entries, lines = 6, om, ...rest }: LogProps) {
