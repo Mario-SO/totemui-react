@@ -9,7 +9,8 @@ export async function checkTemplates(browser, root) {
   async function visit(hash, options, run) {
     const context = await browser.newContext(options)
     const page = await context.newPage()
-    page.setDefaultTimeout(5000)
+    page.setDefaultTimeout(10000)
+    page.setDefaultNavigationTimeout(30000)
     const issues = []
     page.on('pageerror', error => issues.push(error.message))
     page.on('console', msg => { if (['error', 'warning'].includes(msg.type())) issues.push(msg.text()) })
@@ -42,8 +43,8 @@ export async function checkTemplates(browser, root) {
   })
 
   const used = new Set()
-  await Promise.all([
-    visit('#template/monitor', still, async page => {
+  const visits = [
+    () => visit('#template/monitor', still, async page => {
       await page.keyboard.press('ControlOrMeta+k')
       const menu = page.getByRole('combobox', { name: 'Commands' })
       await menu.waitFor()
@@ -62,7 +63,7 @@ export async function checkTemplates(browser, root) {
       await button(page, 'SAVE RULE').click()
       await page.getByRole('log').getByText('LOAD ABOVE 85% FOR 5 MIN ON').waitFor()
     }),
-    visit('#template/synth', { viewport: still.viewport }, async page => {
+    () => visit('#template/synth', { viewport: still.viewport }, async page => {
       const level = page.getByRole('meter', { name: 'Output' })
       const loud = () => page.waitForFunction(() => Number(document.querySelector('[role=meter][aria-label=Output]')?.getAttribute('aria-valuenow')
         ?? document.querySelector('meter[aria-label=Output]')?.value) > 5)
@@ -81,14 +82,14 @@ export async function checkTemplates(browser, root) {
       await button(page, 'Stop').click()
       await quiet()
     }),
-    visit('#template/agent', still, async page => {
+    () => visit('#template/agent', still, async page => {
       await button(page, 'ALLOW').click()
       await page.getByText('42 TESTS PASSED').waitFor()
       await page.getByRole('textbox', { name: 'Message' }).fill('Add a test')
       await page.keyboard.press('Enter')
       await page.getByRole('region', { name: 'Conversation' }).getByText('This page has no model behind it').waitFor()
     }),
-    visit('#template/launch', { viewport: still.viewport }, async page => {
+    () => visit('#template/launch', { viewport: still.viewport }, async page => {
       assert.equal(await button(page, 'RESUME COUNT').isDisabled(), true)
       await button(page, 'ALL GO').click()
       await button(page, 'RESUME COUNT').click()
@@ -99,14 +100,18 @@ export async function checkTemplates(browser, root) {
       await page.getByRole('dialog').getByRole('button', { name: 'ABORT' }).click()
       await page.getByText('Recycle to start a new count.').waitFor()
     }),
-    ...ids.flatMap(id => [1280, 390, 320].map(width => visit('#template/' + id, { ...still, viewport: { width, height: 900 } }, async page => {
+    ...ids.flatMap(id => [1280, 390, 320].map(width => () => visit('#template/' + id, { ...still, viewport: { width, height: 900 } }, async page => {
       for (const name of await page.locator('.tpl [data-totem]').evaluateAll(nodes => nodes.map(node => node.dataset.totem))) used.add(name)
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
       assert.ok(wide <= 0, `${id} overflows by ${wide} at ${width}`)
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
       assert.deepEqual(violations.flatMap(({ id, nodes }) => nodes.map(node => id + ' ' + node.target)), [], id + ' at ' + width)
     })))
-  ])
+  ]
+  // A few pages at a time: a CI machine cannot load them all at once.
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let next; (next = visits.shift());) await next()
+  }))
   assert.deepEqual(inTemplates.filter(name => !used.has(name)), [], 'every newer component has a place in a template')
   console.log('Templates load, work, fit, pass axe and show their source')
 }
