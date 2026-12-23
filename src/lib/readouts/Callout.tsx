@@ -20,7 +20,7 @@ function Callout({ lines, accent = 'neutral', om, ...rest }: CalloutProps) {
 
   return (
     <Frame {...rest} family="Callout" reading={reading} data-accent={accent}>
-      <div className={cx('tt-Callout callout', accent !== 'neutral' && accent)}>
+      <div className={cx('tt-Callout tt--callout', accent !== 'neutral' && 'tt--' + accent)}>
         <span className="tt-Callout" data-part="first">{lines[0]}</span>
         <span className="tt-Callout" data-part="second">{lines[1]}</span>
         {typeof third === 'function'

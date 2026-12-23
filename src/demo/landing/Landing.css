@@ -14,17 +14,12 @@ a.demo-Landing { color:inherit; text-decoration:none; }
 a.demo-Landing:hover,a.demo-Landing:focus-visible { color:var(--tt-blue); }
 .settings.demo-Landing { margin-left:auto; gap:8px; }
 .settings.demo-Landing [data-part="inline"] { display:flex; height:auto; padding:0; gap:0; }
-.fps.demo-Landing { position:relative; display:flex; }
-.fps.demo-Landing select {
-  height:27px; padding:1px 27px 0 8px; border-radius:0;
-  background:var(--tt-blue); color:var(--tt-ink); font-size:13px;
+.fps.demo-Landing { display:flex; --tt-dropdown-arrow:var(--tt-ink); }
+.fps.demo-Landing [data-totem="Dropdown"] select {
+  height:27px; padding:1px 27px 0 8px; background:var(--tt-blue); color:var(--tt-ink); font-size:13px;
 }
-.fps.demo-Landing select:hover, .fps.demo-Landing select:focus-visible { background:var(--tt-paper); }
-.fps.demo-Landing select:focus-visible { outline-offset:2px; }
-.fps.demo-Landing span:where(.demo-Landing) {
-  display:flex; position:absolute; right:10px; top:9px; transform:rotate(90deg);
-  --tt-paper:var(--tt-ink); pointer-events:none;
-}
+.fps.demo-Landing [data-part="arrow"] { right:9px; }
+.fps.demo-Landing [data-totem="Dropdown"] select:hover, .fps.demo-Landing select:focus-visible { background:var(--tt-paper); }
 .stage.demo-Landing { zoom:var(--demo-scale); container:stage / inline-size; }
 .levels.demo-Landing { width:182px; }
 .sequence.demo-Landing { width:200px; }

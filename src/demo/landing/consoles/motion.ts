@@ -1,5 +1,6 @@
-import { useSyncExternalStore, type KeyboardEvent } from 'react'
-import { useLive } from '../../../lib/internal/state.js'
+import { useRef, useSyncExternalStore, type RefCallback } from 'react'
+import { useBindings } from 'totemui-react'
+import { useLive, useMergedRef } from '../../../lib/internal/state.js'
 import { useVisibleMotion } from '../../motion.js'
 
 /** Tick on the shared motion clock while the console is on screen, unless motion is reduced. */
@@ -24,16 +25,13 @@ export function noise(a: number, b = 0) {
   return n - Math.floor(n)
 }
 
-/** Console shortcuts, live while focus is inside the console, unless the key belongs to a text field or carries modifiers. */
-export function consoleKeys(keys: readonly { key: string }[], run: (index: number) => void) {
-  return (event: KeyboardEvent) => {
-    if (event.defaultPrevented || event.repeat || event.metaKey || event.altKey || event.ctrlKey ||
-        event.nativeEvent.isComposing || event.target instanceof HTMLInputElement) return
-    const index = keys.findIndex(({ key }) => key === event.key.toUpperCase())
-    if (index < 0) return
-    event.preventDefault()
-    run(index)
-  }
+/** Console shortcuts, live while focus is inside the console. Returns the ref for its root. */
+export function useConsoleKeys(
+  keys: readonly { key: string }[], run: (index: number) => void, observe: RefCallback<HTMLElement>
+) {
+  const root = useRef<HTMLElement>(null)
+  useBindings(Object.fromEntries(keys.map(({ key }, i) => [key, () => run(i)])), root)
+  return useMergedRef(root, observe)
 }
 
 export function useMediaQuery(query: string) {

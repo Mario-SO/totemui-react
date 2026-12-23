@@ -4,7 +4,13 @@
   gap: 4px;
 }
 
-[data-part="strip"].tt-Live { margin-top: 1px; }
+[data-part="strip"].tt-Live {
+  flex: none;
+  margin-top: 1px;
+  width: 96px;
+  height: 12px;
+  background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%) 0 0 / 4px 4px;
+}
 [data-part="word"].tt-Live {
   position: relative;
   top: 1px;

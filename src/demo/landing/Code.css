@@ -21,3 +21,4 @@ code.demo-Code { font: inherit; }
 .number.demo-Code { color: var(--tt-red); }
 .punct.demo-Code { color: var(--tt-muted); }
 .ident.demo-Code, .plain.demo-Code { color: var(--tt-paper); }
+pre.demo-Code:focus-visible { outline: 1px solid var(--tt-blue); }

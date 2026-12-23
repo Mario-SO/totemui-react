@@ -1,4 +1,4 @@
-.callout.tt-Callout {
+.tt--callout.tt-Callout {
   --accent: var(--tt-paper);
   position: relative;
   display: grid;
@@ -9,11 +9,11 @@
   padding-inline-start: 8px;
 }
 
-.signal.tt-Callout { --accent: var(--tt-blue); }
-.secondary.tt-Callout { --accent: var(--tt-pink); }
+.tt--signal.tt-Callout { --accent: var(--tt-blue); }
+.tt--secondary.tt-Callout { --accent: var(--tt-pink); }
 [data-part="first"].tt-Callout { color: var(--accent); }
 
-.callout.tt-Callout::before {
+.tt--callout.tt-Callout::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;

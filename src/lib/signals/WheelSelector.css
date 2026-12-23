@@ -1,0 +1,12 @@
+.tt--wheel.tt-WheelSelector {
+  position: relative;
+  display: grid;
+  place-content: center;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.tt--compact.tt-WheelSelector { width: max-content; }
+.tt--wheel.tt-WheelSelector:focus-visible { outline: 1px solid var(--tt-blue); }
+.tt--slot.tt-WheelSelector { position: absolute; display: grid; width: 0; height: 0; place-content: center; }
+.tt--disabled.tt-WheelSelector { opacity: .44; cursor: default; }

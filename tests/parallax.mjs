@@ -36,7 +36,7 @@ export async function checkParallax(browser, root) {
     const liveMonitor = live.locator('[data-interactive="true"]').nth(2)
     const liveMeter = live.locator('[data-interactive="true"]').nth(3)
 
-    const box = await live.locator('.parallax').boundingBox()
+    const box = await live.locator('.tt--parallax').boundingBox()
     await page.mouse.move(box.x + box.width - 6, box.y + 10)
     await page.waitForTimeout(250)
     const gainShift = await liveGain.getAttribute('style')
@@ -82,7 +82,7 @@ export async function checkParallax(browser, root) {
     await page.goto(root + '#catalog', { waitUntil: 'networkidle' })
     await page.locator('[data-catalog-entry="pctx"]').waitFor()
     await page.locator('[data-catalog-entry="layer"]').waitFor()
-    assert.equal(await page.locator('[data-catalog-stream="helper"]').count(), 2)
+    assert.equal(await page.locator('[data-catalog-stream="helper"]').count(), 3)
     assert.equal(await page.locator('[data-catalog-specimen="ParallaxContext"]').count(), 1)
     assert.equal(await page.locator('[data-catalog-specimen="Layer"]').count(), 1)
     await page.locator('[data-catalog-specimen="ParallaxContext"]').getByRole('link', { name: 'Open parallax trial' }).click()

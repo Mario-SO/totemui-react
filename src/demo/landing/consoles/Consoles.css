@@ -30,7 +30,8 @@
 }
 .consoles.demo-Consoles .console .deck > [data-totem="Panel"] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template: "core" minmax(0, 1fr) / minmax(0, 1fr);
+  align-items: stretch;
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -45,7 +46,7 @@
   width: 100%;
   overflow: hidden;
 }
-.consoles.demo-Consoles .console .deck > [data-totem="Panel"] .panel {
+.consoles.demo-Consoles .console .deck > [data-totem="Panel"] .tt--panel {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   width: 100%;
@@ -73,8 +74,8 @@
   box-sizing: border-box;
   overflow: hidden;
 }
-.consoles.demo-Consoles .console .deck > [data-totem="Panel"] [data-totem="Chip"] .chip,
-.consoles.demo-Consoles .console [data-totem="Status"] [data-totem="Chip"] .chip {
+.consoles.demo-Consoles .console .deck > [data-totem="Panel"] [data-totem="Chip"] .tt--chip,
+.consoles.demo-Consoles .console [data-totem="Status"] [data-totem="Chip"] .tt--chip {
   min-width: 0; width: 100%; gap: 8px; justify-content: space-between;
 }
 .consoles.demo-Consoles .console [data-totem="Chip"] [data-totem="Label"],
@@ -93,10 +94,17 @@
 .consoles.demo-Consoles .console [data-totem="EventLanes"] [data-part="labels"] {
   width: 44px; overflow: visible;
 }
-.consoles.demo-Consoles .console [data-totem="Status"] { width: 100%; max-width: 100%; }
+/* Rows of label and value run edge to edge. */
+.consoles.demo-Consoles .console [data-totem="Status"],
+.consoles.demo-Consoles .console :is(.patch, [data-totem="Status"]) [data-totem="Chip"] {
+  grid-template-columns: auto minmax(0, 1fr) auto; width: 100%; max-width: 100%;
+}
+.consoles.demo-Consoles .console [data-totem="Status"] > [data-part="core"],
+.consoles.demo-Consoles .console [data-totem="Status"] .tt--status,
+.consoles.demo-Consoles .console :is(.patch, [data-totem="Status"]) [data-totem="Chip"] > [data-part="core"] { width: 100%; }
 .consoles.demo-Consoles .cx-strip { min-width: max-content; }
 .consoles.demo-Consoles .cx-strip [data-totem="Fader"],
-.consoles.demo-Consoles .cx-strip .fader { width: max-content; min-width: max-content; }
+.consoles.demo-Consoles .cx-strip .tt--fader { width: max-content; min-width: max-content; }
 
 @media (min-width: 1200px) {
   .consoles.demo-Consoles #console-intercept .deck,
@@ -113,7 +121,7 @@
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px; max-width: 100%;
 }
 .consoles.demo-Consoles .cx-row.cx-top { align-items: flex-start; }
-.consoles.demo-Consoles .cx-col { display: grid; gap: 2px; align-content: start; width: 100%; max-width: 100%; }
+.consoles.demo-Consoles .cx-col { display: grid; justify-items: start; gap: 2px; align-content: start; width: 100%; max-width: 100%; }
 .consoles.demo-Consoles .cx-strip { display: grid; }
 .consoles.demo-Consoles .cx-pads {
   display: grid; grid-template-columns: repeat(2, max-content); gap: 1px;

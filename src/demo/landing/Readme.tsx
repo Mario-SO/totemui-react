@@ -2,15 +2,14 @@ import { useState, type CSSProperties, type ReactNode } from 'react'
 import {
   Binding, Counter, Delta, Encoder, Fader, FrequencyTag, Label, Layer, Live, Marker,
   Meter, OptionRow, ParallaxContext, Scale, Scope, Sparkline, StateLamp, Stepper, Switch,
-  TriggerPad, Value, type Face
+  TriggerPad, Value, WheelSelector, type Face
 } from 'totemui-react'
 import source from './readme.md?raw'
 import { cx } from '../../lib/internal/part.js'
 import { useSharedCatalog, type SharedCatalog } from '../shared.js'
 import { clock, useSweep } from '../motion.js'
-import { targets } from '../instrument/data.js'
+import { directions, targets } from '../instrument/data.js'
 import Tracking from '../instrument/Tracking.js'
-import Direction from '../instrument/Direction.js'
 import SpiralPad from './SpiralPad.js'
 import Code from './Code.js'
 import './Readme.css'
@@ -104,7 +103,7 @@ function Options({ shared }: { shared: SharedCatalog }) {
 function Hud() {
   return (
     <div className="demo-Readme hud">
-      <Direction />
+      <WheelSelector label="Idea direction" items={directions} value="expand" />
       <Tracking />
     </div>
   )

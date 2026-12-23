@@ -30,7 +30,7 @@ function Counter({
 
   return (
     <Frame {...rest} family="Counter" reading={reading} data-layout={layout}>
-      <div className={cx('tt-Counter counter', layout === 'stacked' && 'stacked')}>
+      <div className={cx('tt-Counter tt--counter', layout === 'stacked' && 'tt--stacked')}>
         <div className="tt-Counter" data-part="count">
           <Value treatment="plain" value={format(current)} />
           <div className="tt-Counter" data-part="total">

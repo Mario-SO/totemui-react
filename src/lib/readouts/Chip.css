@@ -1,4 +1,4 @@
-.chip.tt-Chip {
+.tt--chip.tt-Chip {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -7,6 +7,6 @@
   --tt-label-tracking: .75px;
 }
 
-.chip.tt-Chip [data-totem="Value"] {
+.tt--chip.tt-Chip [data-totem="Value"] {
   margin-top: 1px;
 }

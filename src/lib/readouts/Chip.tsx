@@ -22,7 +22,7 @@ function Chip({ label, value, treatment = 'inverse', om: _om, ...rest }: ChipPro
 
   return (
     <Frame {...rest} family="Chip" reading={reading}>
-      <div className="tt-Chip chip">
+      <div className="tt-Chip tt--chip">
         <Label text={label} tone="muted" />
         <Value value={value} treatment={treatment} />
       </div>

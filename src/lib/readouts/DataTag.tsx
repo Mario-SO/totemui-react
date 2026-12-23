@@ -25,10 +25,10 @@ function DataTag({ title, value, state = 'selected', om, ...rest }: DataTagProps
 
   return (
     <Frame {...rest} family="DataTag" reading={reading} data-state={state}>
-      <div className={cx('tt-DataTag tag', state === 'selected' && 'selected', state === 'pinned' && 'pinned')}>
+      <div className={cx('tt-DataTag tt--tag', state === 'selected' && 'tt--selected', state === 'pinned' && 'tt--pinned')}>
         {om !== false && om?.leader !== false &&
           <span className="tt-DataTag" data-part="leader" aria-hidden="true" />}
-        <div className="tt-DataTag content">
+        <div className="tt-DataTag tt--content">
           <span className="tt-DataTag" data-part="title">{title}</span>
           {typeof detail === 'function'
             ? <div className="tt-DataTag" data-part="value">{detail(reading)}</div>

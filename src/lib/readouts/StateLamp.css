@@ -1,4 +1,4 @@
-.lamp.tt-StateLamp, [role="img"].tt-StateLamp {
+.tt--lamp.tt-StateLamp, [role="img"].tt-StateLamp {
   display: inline-flex;
   align-items: center;
   gap: 6px;

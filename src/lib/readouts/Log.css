@@ -1,0 +1,23 @@
+/* A reversed column opens at its end and stays there as lines arrive, until the reader scrolls up. */
+.tt--log.tt-Log {
+  display: flex;
+  flex-direction: column-reverse;
+  box-sizing: border-box;
+  width: var(--tt-log-width, 280px);
+  max-width: 100%;
+  height: calc(var(--lines) * 15px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tt-line) transparent;
+  color: var(--tt-paper);
+}
+.tt--lines.tt-Log { margin-bottom: auto; }
+.tt--log.tt-Log:focus-visible { outline: 1px solid var(--tt-blue); outline-offset: 2px; }
+[data-part="entry"].tt-Log { display: flex; gap: 8px; min-height: 15px; line-height: 15px; }
+[data-part="entry"].tt-Log > span:where(.tt-Log) { flex: none; }
+[data-part="time"].tt-Log { color: var(--tt-muted); }
+[data-part="level"].tt-Log { width: 3ch; }
+[data-part="source"].tt-Log { color: var(--tt-muted); }
+[data-part="entry"].tt-Log > [data-part="text"]:where(.tt-Log) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+[data-level="error"].tt-Log [data-part="text"]:where(.tt-Log) { color: var(--tt-red); }

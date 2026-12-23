@@ -23,10 +23,10 @@ function FaceKeys({ keys, layout = 'legend', title, om: _om, ...rest }: FaceKeys
 
   return (
     <Frame {...rest} family="FaceKeys" reading={reading} data-layout={layout}>
-      <div className={cx('tt-FaceKeys', layout === 'legend' && 'expanded')}>
-        <div className="tt-FaceKeys row">
+      <div className={cx('tt-FaceKeys', layout === 'legend' && 'tt--expanded')}>
+        <div className="tt-FaceKeys tt--row">
           {layout === 'legend' && title && <span className="tt-FaceKeys" data-part="title">{title}</span>}
-          <div className={cx('tt-FaceKeys', layout !== 'keys' && 'shifted')} data-part="keys" role="group"
+          <div className={cx('tt-FaceKeys', layout !== 'keys' && 'tt--shifted')} data-part="keys" role="group"
             aria-label={layout === 'legend' ? undefined : legend} aria-hidden={layout === 'legend'}>
             {keys.map(({ key, face }, i) => <Keycap key={i} text={key} face={face} />)}
           </div>

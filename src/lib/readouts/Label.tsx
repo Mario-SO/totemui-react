@@ -15,7 +15,7 @@ function Label({ text, tone = 'paper', om, ...rest }: LabelProps) {
 
   return (
     <Frame {...rest} family="Label" reading={reading}>
-      <span className="tt-Label label" style={{ color: `var(--tt-${tone})` }}>
+      <span className="tt-Label tt--label" style={{ color: `var(--tt-${tone})` }}>
         {om && om.rule && <span className="tt-Label" data-part="rule" aria-hidden="true" />}
         {om && typeof om.id === 'string' && <span className="tt-Label" data-part="id">{om.id}</span>}
         <span className="tt-Label" data-part="text">{text}</span>

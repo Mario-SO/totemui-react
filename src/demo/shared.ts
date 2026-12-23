@@ -96,7 +96,7 @@ export function useSharedCatalog(initial: Initial = {}) {
       resetTimeline()
     }
     else if (id === 'trig' || id === 'step' || id === 'count') resetCount()
-    else if (id === 'wheel' || id === 'wslot') resetWheel()
+    else if (id === 'wheel' || id === 'wslot' || id === 'wsel') resetWheel()
     else if (id === 'input') resetText()
   }
 

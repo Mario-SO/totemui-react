@@ -1,4 +1,4 @@
-.stack.tt-Stepper, [data-part].tt-Stepper, [aria-live].tt-Stepper { display: flex; align-items: center; gap: 6px; }
-.stack.tt-Stepper { flex-direction: column; align-items: start; }
+.tt--stack.tt-Stepper, [data-part].tt-Stepper, [aria-live].tt-Stepper { display: flex; align-items: center; gap: 6px; }
+.tt--stack.tt-Stepper { flex-direction: column; align-items: start; }
 [data-part="limits"].tt-Stepper { gap: 12px; }
-.disabled.tt-Stepper { opacity: 0.44; }
+.tt--disabled.tt-Stepper { opacity: 0.44; }

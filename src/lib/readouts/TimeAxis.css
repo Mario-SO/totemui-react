@@ -1,6 +1,6 @@
-.axis.tt-TimeAxis {
+.tt--axis.tt-TimeAxis {
   position: relative;
-  width: 180px;
+  width: var(--rail);
   height: 28px;
   white-space: nowrap;
   color: var(--tt-muted);

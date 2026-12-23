@@ -1,10 +1,11 @@
 import { memo } from 'react'
 import type { Part, Region, Regions, RootProps } from '../types.js'
 import Frame from '../internal/Frame.js'
+import Glyph from '../internal/Glyph.js'
 import { cx } from '../internal/part.js'
 import { durationText } from '../internal/timeline.js'
 import Label, { type LabelProps } from './Label.js'
-import advance from '../assets/4c007cb9bfca6921.svg'
+import advance from '../assets/advance.svg'
 
 /** Clock instants display in UTC. Other formats take a duration in seconds. */
 type Input =
@@ -45,7 +46,7 @@ function Time({ format, value, om, ...rest }: TimeProps) {
 
   return (
     <Frame {...rest} family="Time" reading={reading} data-format={format}>
-      <div className="tt-Time time">
+      <div className="tt-Time tt--time">
         {label !== false && label !== undefined && (
           <div className="tt-Time" data-part="label">
             {typeof label === 'function' ? label(reading)
@@ -54,8 +55,8 @@ function Time({ format, value, om, ...rest }: TimeProps) {
           </div>
         )}
         <div className="tt-Time" data-part="reading">
-          {format === 'elapsed' && <img className="tt-Time" src={advance} width="10" height="13" alt="" />}
-          <span className={cx('tt-Time', format === 'remaining' && 'remaining')} data-part="value">{reading.text}</span>
+          {format === 'elapsed' && <Glyph src={advance} width={10} height={13} color="var(--tt-green)" />}
+          <span className={cx('tt-Time', format === 'remaining' && 'tt--remaining')} data-part="value">{reading.text}</span>
           {fraction && (
             <div className="tt-Time" data-part="fraction">
               {typeof fraction === 'function' ? fraction(reading)

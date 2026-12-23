@@ -1,9 +1,9 @@
-.scrubber.tt-Scrubber, .group.tt-Scrubber { display: flex; align-items: flex-start; width: 181px; }
-.scrubber.tt-Scrubber { flex-wrap: wrap; gap: 6px 12px; --tt-label-tracking: 1px; }
-.group.tt-Scrubber { flex-direction: column; gap: 2px; }
+.tt--scrubber.tt-Scrubber, .tt--group.tt-Scrubber { display: flex; align-items: flex-start; width: var(--rail); }
+.tt--scrubber.tt-Scrubber { flex-wrap: wrap; gap: 6px 12px; --tt-label-tracking: 1px; }
+.tt--group.tt-Scrubber { flex-direction: column; gap: 2px; }
 [data-part="control"].tt-Scrubber {
   position: relative;
-  width: 181px;
+  width: var(--rail);
   height: 20px;
   color: var(--tt-muted);
 }
@@ -24,7 +24,7 @@ input.tt-Scrubber {
 input.tt-Scrubber::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; }
 input.tt-Scrubber::-moz-range-thumb { border: 0; width: 1px; height: 1px; }
 input.tt-Scrubber:disabled { cursor: default; }
-.lane.tt-Scrubber {
+.tt--lane.tt-Scrubber {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -36,11 +36,7 @@ input.tt-Scrubber:disabled { cursor: default; }
 }
 [data-part="rail"].tt-Scrubber {
   inset: 8px 0 7px;
-  background-image: var(--ends), linear-gradient(currentColor, currentColor);
-  background-size: auto, 100% 1px;
-}
-[data-part="control"].tt-Scrubber:not(.active) input:where(.tt-Scrubber):enabled:hover:not(:focus-visible) + .lane:where(.tt-Scrubber) [data-part="rail"]:where(.tt-Scrubber) {
-  background-image: var(--bright-ends), linear-gradient(currentColor, currentColor);
+  border-inline: 1px solid;
 }
 [data-part="buffer"].tt-Scrubber {
   box-sizing: border-box;
@@ -64,13 +60,13 @@ input.tt-Scrubber:disabled { cursor: default; }
   left: calc(var(--offset) - 24px);
   top: 0;
 }
-input.tt-Scrubber:disabled + .lane:where(.tt-Scrubber) { opacity: .44; }
-input.tt-Scrubber:enabled:focus-visible + .lane:where(.tt-Scrubber) { box-shadow: inset 0 0 0 1px var(--tt-blue); }
-:where(input:where(.tt-Scrubber):enabled:hover:not(:focus-visible)) + .lane.tt-Scrubber {
+input.tt-Scrubber:disabled + .tt--lane:where(.tt-Scrubber) { opacity: .44; }
+input.tt-Scrubber:enabled:focus-visible + .tt--lane:where(.tt-Scrubber) { box-shadow: inset 0 0 0 1px var(--tt-blue); }
+:where(input:where(.tt-Scrubber):enabled:hover:not(:focus-visible)) + .tt--lane.tt-Scrubber {
   background: var(--tt-panel);
   color: var(--tt-paper);
 }
-:where(input:where(.tt-Scrubber):enabled:hover:not(:focus-visible)) + .lane.tt-Scrubber::after, .active.tt-Scrubber .lane:where(.tt-Scrubber)::after {
+:where(input:where(.tt-Scrubber):enabled:hover:not(:focus-visible)) + .tt--lane.tt-Scrubber::after, .tt--active.tt-Scrubber .tt--lane:where(.tt-Scrubber)::after {
   content: '';
   position: absolute;
   top: 0;
@@ -79,12 +75,12 @@ input.tt-Scrubber:enabled:focus-visible + .lane:where(.tt-Scrubber) { box-shadow
   height: 3px;
   background: var(--tt-paper);
 }
-.active.tt-Scrubber input:where(.tt-Scrubber):enabled + .lane:where(.tt-Scrubber) {
+.tt--active.tt-Scrubber input:where(.tt-Scrubber):enabled + .tt--lane:where(.tt-Scrubber) {
   color: var(--tt-muted);
   background: transparent;
   box-shadow: none;
 }
-.active.tt-Scrubber input:where(.tt-Scrubber):enabled + .lane:where(.tt-Scrubber)::after {
+.tt--active.tt-Scrubber input:where(.tt-Scrubber):enabled + .tt--lane:where(.tt-Scrubber)::after {
   left: calc(var(--offset) - 4px);
   width: 9px;
   height: 20px;

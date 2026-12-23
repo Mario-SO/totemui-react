@@ -1,8 +1,0 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Needle">
-<path id="Ray" d="M48 48H50V50H48V48ZM50 46H52V48H50V46ZM52 44H54V46H52V44ZM54 42H56V44H54V42ZM56 40H58V42H56V40ZM58 38H60V40H58V38ZM60 36H62V38H60V36ZM62 34H64V36H62V34ZM64 32H66V34H64V32ZM66 30H68V32H66V30ZM68 28H70V30H68V28ZM70 26H72V28H70V26ZM72 24H74V26H72V24ZM74 22H76V24H74V22ZM76 20H78V22H76V20ZM78 18H80V20H78V18ZM80 16H82V18H80V16Z" fill="#ECEBE6"/>
-<rect id="Hub" x="46" y="46" width="6" height="6" fill="#ECEBE6"/>
-<rect id="Pivot" x="48" y="48" width="2" height="2" fill="#3C3C44"/>
-<rect id="Tip" x="78" y="14" width="6" height="6" fill="#ECEBE6"/>
-</g>
-</svg>

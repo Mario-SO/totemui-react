@@ -35,6 +35,7 @@ import { Binding, Counter, DataTag, Encoder, FaceKeys, Live, Sparkline, Stepper,
 import { Playhead, TimeAxis, EventLanes, ChatOutput, Scrubber, RangeSelector, Transport, TextInput, type Interval } from 'totemui-react'
 import { Callout, Grid, MovementTrail, Panel, XYPad, type Point, type AxisRange } from 'totemui-react'
 import { Chip, WheelSlot, Blip, Header, Status, Controls, FrequencyTag, IdeaWheel, Scope, type WheelItem, type ScopeBlip, type BlipKind } from 'totemui-react'
+import { Dropdown, Log, Spectrum, StepGrid, Table, WheelSelector, useBindings, type StepPattern } from 'totemui-react'
 import 'totemui-react/theme.css'
 const axis: AxisRange = { min: -16, max: 16 }
 const items: WheelItem[] = ['N','NE','E','SE','S','SW','W','NW'].map(id => ({id,label:id}))
@@ -49,6 +50,8 @@ export default function App() {
   const [range, setRange] = useState<Interval>([3,24])
   const [input, setInput] = useState('Test')
   const [point, setPoint] = useState<Point>({ x: 12, y: 5 })
+  const [steps, setSteps] = useState<StepPattern>([[true, false]])
+  useBindings({ 'Mod+K': () => setGain(0) })
   useEffect(() => { document.documentElement.dataset.hydrated = '' }, [])
   return <>
 <Label text="Gain" />
@@ -98,12 +101,18 @@ export default function App() {
 <FrequencyTag frequency="130.00" state="live" />
 <IdeaWheel items={items} selection={include ? 'E' : 'N'} />
 <Scope blips={[{id:'A',point,kind,tag:input} satisfies ScopeBlip]} om={{tags:true}} angle={90} />
+<StepGrid label="Steps" tracks={[{id:'k',label:'KCK'}]} value={steps} onValueChange={setSteps} />
+<WheelSelector label="Heading" items={items} value="N" name="heading" />
+<Dropdown label="Rate" options={[{id:'48',label:'48K'}]} value="48" />
+<Spectrum samples={[1,40,3]} range={[20,20000]} curve="log" om={{axis:true}} />
+<Log label="Events" entries={[{id:1,time:2,text:'START',level:'good'}]} />
+<Table label="Tracks" columns={[{id:'n',label:'NAME'}]} rows={[{id:'a',cells:{n:'A'}}]} />
 <span id="sample">{position}/{range.join('/')}</span>
 <output>{gain}/{source}/{String(active)}/{String(include)}</output>
 </>
 }`)
   write('Invalid.tsx', `import { useState } from 'react'
-import { Fader, Meter, type FaderOM, Switch, StateLamp, Selector, OptionRow, Delta, Binding, Time, Counter, Encoder, TriggerPad, Playhead, TimeAxis, EventLanes, ChatOutput, Scrubber, RangeSelector, Transport, TextInput, Callout, Grid, MovementTrail, Panel, XYPad, Chip, WheelSlot, Blip, Header, Status, Controls, FrequencyTag, IdeaWheel, Scope } from 'totemui-react'
+import { Fader, Meter, type FaderOM, Switch, StateLamp, Selector, OptionRow, Delta, Binding, Time, Counter, Encoder, TriggerPad, Playhead, TimeAxis, EventLanes, ChatOutput, Scrubber, RangeSelector, Transport, TextInput, Callout, Grid, MovementTrail, Panel, XYPad, Chip, WheelSlot, Blip, Header, Status, Controls, FrequencyTag, IdeaWheel, Scope, StepGrid, WheelSelector, Dropdown, Spectrum, Log, Table } from 'totemui-react'
 const reused = { value: 22, om: { unit: '%' } }
 export default function Invalid() {
   const [options, setOptions] = useState<FaderOM>({}); return <>
@@ -144,6 +153,12 @@ export default function Invalid() {
 <FrequencyTag frequency={134.95} />
 <IdeaWheel items={[]} selection={2} />
 <Scope blips={[{kind:'tick',id:'1'}]} />
+<StepGrid label="Steps" tracks={[]} value={[1]} />
+<WheelSelector label="Way" items={[]} value={2} />
+<Dropdown label="Rate" value="a" />
+<Spectrum samples={[1]} curve="cubic" />
+<Log label="Events" entries={[{id:1}]} />
+<Table label="Tracks" columns={[{id:'a'}]} rows={[]} />
 </>
 }`)
   write('Quickstart.tsx', fences(landing, 'tsx')[0])
@@ -158,13 +173,13 @@ export default function Invalid() {
   }
   // Continuation lines are indented, so this keeps one line per error.
   const errors = diagnostics.split('\n').filter(line => /^\S.*: error TS/.test(line))
-  assert.equal(errors.length, 37, diagnostics)
+  assert.equal(errors.length, 43, diagnostics)
   assert.ok(errors.every(error => error.startsWith('Invalid.tsx(')), diagnostics)
   const at = line => errors.find(error => error.startsWith(`Invalid.tsx(${line},`)) ?? ''
   assert.match(at(6), /onOmChange/, diagnostics)
   assert.match(at(7), /Property 'value' is missing/, diagnostics)
   assert.match(diagnostics, /^Invalid\.tsx\(8,(?:.*\n)+?.*property 'value' are incompatible/m)
-  for (let line=9; line<=42; line++) {
+  for (let line=9; line<=48; line++) {
     assert.ok(at(line), 'line ' + line + '\n' + diagnostics)
   }
 
@@ -211,7 +226,8 @@ export default function Invalid() {
     'OptionRow', 'StateLamp', 'Delta', 'Binding', 'Counter', 'DataTag', 'Encoder', 'FaceKeys', 'Live',
     'Sparkline', 'Stepper', 'Time', 'TriggerPad', 'Playhead', 'TimeAxis', 'EventLanes', 'ChatOutput',
     'TextInput', 'Scrubber', 'RangeSelector', 'Transport', 'Callout', 'Grid', 'MovementTrail', 'Panel', 'XYPad',
-    'Chip', 'WheelSlot', 'Blip', 'Header', 'Status', 'Controls', 'FrequencyTag', 'IdeaWheel', 'Scope']
+    'Chip', 'WheelSlot', 'Blip', 'Header', 'Status', 'Controls', 'FrequencyTag', 'IdeaWheel', 'Scope',
+    'StepGrid', 'WheelSelector', 'Dropdown', 'Spectrum', 'Log', 'Table']
   for (const family of families) assert.ok(await page.locator(`[data-totem="${family}"]`).count(), family)
   const original = await page.getByRole('slider',{name:'Gain'}).elementHandle()
   const controls = await page.locator('input, button').elementHandles()
@@ -247,7 +263,7 @@ export default function Invalid() {
   assert.equal(await page.locator('[data-totem=Scope] [data-part=tag]').textContent(),'Hydrated')
   assert.equal(await page.locator('[data-totem=Status] [data-part=value]').textContent(),'2')
   assert.equal(await page.locator('[data-totem=WheelSlot] [data-part=pinned]').count(),1)
-  assert.equal(await page.locator('[data-totem=IdeaWheel]').getAttribute('data-selection'),'E')
+  assert.equal(await page.locator('[data-totem=IdeaWheel]').first().getAttribute('data-selection'),'E')
   assert.deepEqual(issues, [])
 
   // Both quickstarts, verbatim, against the packed exports.

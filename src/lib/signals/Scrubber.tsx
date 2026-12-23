@@ -2,7 +2,7 @@ import { memo, useRef, useState, type ComponentProps, type CSSProperties } from 
 import type { Edit, Interval, Owned, Part, Regions, RootProps, Tone } from '../types.js'
 import Frame from '../internal/Frame.js'
 import { cx, renderPart } from '../internal/part.js'
-import { setting } from '../internal/range.js'
+import { pixels, setting } from '../internal/range.js'
 import { useBindable, useFormReset, useLive, useMergedRef } from '../internal/state.js'
 import { timePixel } from '../internal/timeline.js'
 import Binding, { type BindingProps } from '../readouts/Binding.js'
@@ -12,8 +12,6 @@ import Playhead from '../readouts/Playhead.js'
 import Scale, { type ScaleProps } from '../readouts/Scale.js'
 import Time, { type TimeProps } from '../readouts/Time.js'
 import Value from '../readouts/Value.js'
-import ends from '../assets/b882325903a0bc38.svg'
-import brightEnds from '../assets/96eb83fc12487985.svg'
 
 export type ScrubberMarker = Readonly<{ time: number; shape: MarkerShape; tone?: Tone }>
 export type ScrubberReading = Readonly<{
@@ -41,6 +39,8 @@ export type ScrubberProps = Native & RootProps & Regions<ScrubberReading> & {
   onValueChange?: (value: number) => void
   duration: number
   step?: number
+  /** Travel in whole pixels. */
+  length?: number
   disabled?: boolean
   om?: false | ScrubberOM
   onCommit?: (value: number, edit: Edit) => void
@@ -49,10 +49,9 @@ export type ScrubberProps = Native & RootProps & Regions<ScrubberReading> & {
 type Gesture = { start: number; pointer?: number; cancelled?: boolean }
 
 const keys = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'])
-const art = { '--ends': `url("${ends}")`, '--bright-ends': `url("${brightEnds}")` } as CSSProperties
 
 function Scrubber({
-  label, value, onValueChange, duration, step = 1,
+  label, value, onValueChange, duration, step = 1, length = 181,
   disabled = false, om, onCommit, className, style, above, below, leading, trailing, ref,
   onChange, onPointerDown, onPointerUp, onPointerCancel, onKeyDown, onKeyUp, onBlur, ...native
 }: ScrubberProps) {
@@ -71,8 +70,9 @@ function Scrubber({
 
   useFormReset(input, () => setValue(initial))
 
+  const travel = pixels(length, 24)
   function pixel(time: number) {
-    return timePixel(time, [0, duration], 181)
+    return timePixel(time, [0, duration], travel)
   }
 
   function finish(originalEvent: Event, cancel = false) {
@@ -89,11 +89,11 @@ function Scrubber({
   return (
     <Frame className={className} style={style} above={above} below={below} leading={leading} trailing={trailing}
       family="Scrubber" reading={reading}>
-      <div className="tt-Scrubber scrubber">
+      <div className="tt-Scrubber tt--scrubber" style={{ '--rail': travel + 'px' } as CSSProperties}>
         {renderPart(parts.label, reading, props => <Label {...props} text={label} />)}
         {renderPart(parts.timecode, reading, props => <Time {...props} format="elapsed" value={current} />)}
-        <div className="tt-Scrubber group">
-          <div className={cx('tt-Scrubber', active && 'active')} data-part="control"
+        <div className="tt-Scrubber tt--group">
+          <div className={cx('tt-Scrubber', active && 'tt--active')} data-part="control"
             style={{ '--offset': pixel(current) + 'px' } as CSSProperties}>
             <input
               {...native} ref={attach} className="tt-Scrubber" type="range" min={0} max={duration} step={step}
@@ -140,8 +140,8 @@ function Scrubber({
                 onBlur?.(event)
               }}
             />
-            <div className="tt-Scrubber lane" aria-hidden="true">
-              <span className="tt-Scrubber" data-part="rail" style={art} />
+            <div className="tt-Scrubber tt--lane" aria-hidden="true">
+              <span className="tt-Scrubber" data-part="rail" />
               {renderPart(parts.bufferedRange, reading, ([start, end]) =>
                 <span className="tt-Scrubber" data-part="buffer"
                   style={{ left: pixel(start) + 'px', width: pixel(end) - pixel(start) + 1 + 'px' }} />)}
@@ -157,7 +157,7 @@ function Scrubber({
           </div>
           {renderPart(parts.scale, reading, props =>
             <Scale format={v => v === duration ? v + 's' : String(v)}
-              {...props} min={0} max={duration} orientation="horizontal" />)}
+              length={travel} {...props} min={0} max={duration} orientation="horizontal" />)}
         </div>
         {buffer && <Value value={buffer[1]} treatment="accent" om={{ prefix: 'BUF', unit: 's' }} />}
         {renderPart(parts.binding, reading, props => <Binding {...props} />)}

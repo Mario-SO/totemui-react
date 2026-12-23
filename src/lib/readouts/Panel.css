@@ -1,4 +1,4 @@
-.panel.tt-Panel {
+.tt--panel.tt-Panel {
   display: grid;
   justify-items: start;
   align-content: start;
@@ -18,7 +18,7 @@
   color: var(--tt-muted);
 }
 
-.tab.tt-Panel {
+.tt--tab.tt-Panel {
   padding-inline: 2px;
   background: var(--tt-paper);
   color: var(--tt-ink);

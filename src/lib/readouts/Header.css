@@ -1,4 +1,4 @@
-.header.tt-Header {
+.tt--header.tt-Header {
   display: flex;
   align-items: start;
   justify-content: space-between;
@@ -8,9 +8,9 @@
 }
 
 [data-part="title"].tt-Header, [data-part="status"].tt-Header, [data-part="readouts"].tt-Header { white-space: pre; }
-.row.tt-Header { display: flex; align-items: center; min-height: 22px; }
+.tt--row.tt-Header { display: flex; align-items: center; min-height: 22px; }
 [data-part="title"].tt-Header { letter-spacing: .875px; padding: 1px 2.5px 0 2px; }
-.inverse.tt-Header { padding-block: 0 1px; background: var(--tt-paper); color: var(--tt-ink); }
+.tt--inverse.tt-Header { padding-block: 0 1px; background: var(--tt-paper); color: var(--tt-ink); }
 [data-part="keys"].tt-Header { display: flex; --tt-key-offset: -1px; }
 [data-part="status"].tt-Header { margin-top: 3px; letter-spacing: .875px; color: var(--tt-muted); }
 [data-part="readouts"].tt-Header { padding-top: 1px; display: grid; justify-items: end; gap: 2px; }

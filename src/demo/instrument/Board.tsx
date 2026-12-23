@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Controls, FaceKeys, Header, Live, WheelSlot } from 'totemui-react'
-import Direction from './Direction.js'
+import { Controls, FaceKeys, Header, Live, WheelSelector, WheelSlot } from 'totemui-react'
 import Tracking from './Tracking.js'
 import Scanner from './Scanner.js'
 import Channel from './Channel.js'
@@ -31,7 +30,8 @@ export default function Board() {
       <div className="demo-Board panels">
         <section className="demo-Board" aria-label="Idea wheel">
           <div className="demo-Board row"><h2 className="demo-Board">{'01  IDEA WHEEL'}</h2><span className="demo-Board">8 SLOTS</span></div>
-          <div className="demo-Board sample"><Direction slot={slot} onSlotChange={setSlot} /></div>
+          <div className="demo-Board sample"><WheelSelector label="Idea direction" items={directions} value={directions[slot - 1].id}
+          onValueChange={id => setSlot(directions.findIndex(item => item.id === id) + 1)} /></div>
         </section>
         <section className="demo-Board" aria-label="Scope">
           <div className="demo-Board row"><h2 className="demo-Board">{'02  SCOPE'}</h2><span className="demo-Board">5 TARGETS</span></div>

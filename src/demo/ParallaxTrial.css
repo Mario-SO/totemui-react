@@ -34,7 +34,7 @@ label.demo-ParallaxTrial { cursor: pointer; }
 .level.demo-ParallaxTrial { gap: 4px; }
 .reading.demo-ParallaxTrial { display: flex; align-items: start; gap: 4px; }
 .reading.demo-ParallaxTrial [data-totem="Value"] { margin-top: 6px; }
-.moving.demo-ParallaxTrial .parallax { position: relative; }
+.moving.demo-ParallaxTrial .tt--parallax { position: relative; }
 .moving.demo-ParallaxTrial [data-parallax-layer]:not([data-interactive]) { position: absolute; inset: 0; }
 .live.demo-ParallaxTrial [data-interactive] { position: relative; }
 @media (min-width: 1100px) {

@@ -19,10 +19,10 @@ function FrequencyTag({ frequency, state = 'selected', om, ...rest }: FrequencyT
 
   return (
     <Frame {...rest} family="FrequencyTag" reading={reading} data-state={state}>
-      <div className="tt-FrequencyTag tag">
+      <div className="tt-FrequencyTag tt--tag">
         {om !== false && om?.leader !== false &&
           <span className="tt-FrequencyTag" data-part="leader" aria-hidden="true" />}
-        <span className={cx('tt-FrequencyTag', state === 'selected' && 'selected', state === 'live' && 'live')}
+        <span className={cx('tt-FrequencyTag', state === 'selected' && 'tt--selected', state === 'live' && 'tt--live')}
           data-part="frequency">{frequency}</span>
       </div>
     </Frame>

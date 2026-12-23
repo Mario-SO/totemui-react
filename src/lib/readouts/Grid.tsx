@@ -1,14 +1,11 @@
-import { memo } from 'react'
+import { memo, type CSSProperties } from 'react'
 import type { AxisRange, Point, Regions, RootProps } from '../types.js'
 import Frame from '../internal/Frame.js'
-import { pixelPath, project } from '../internal/position.js'
+import { pixelPath, plotSize, project } from '../internal/position.js'
+import { pixels } from '../internal/range.js'
 import Label from './Label.js'
 import Marker from './Marker.js'
 import Value from './Value.js'
-import divisions from '../assets/4bb13654e5eba0a1.svg'
-import outer from '../assets/2822b36fe99ad2de.svg'
-import middle from '../assets/698c22de18810cae.svg'
-import inner from '../assets/ef2b0b78f7dba300.svg'
 
 type System = 'cartesian' | 'polar'
 type Display = 'grid' | 'coordinates' | 'both'
@@ -42,6 +39,8 @@ export type GridProps = RootProps & Regions<GridReading> & {
   yRange?: AxisRange
   previous?: Point
   trail?: readonly Point[]
+  /** Side of the square plot in whole pixels. */
+  size?: number
   om?: false | GridOM
 } & ({ display?: 'grid'; point?: Point } | { display: 'coordinates' | 'both'; point: Point })
 
@@ -63,10 +62,23 @@ function travelPath(pixels: readonly Point[], sampled: boolean) {
   return pixelPath(pixels, step => step >= 8 && step < length - 2 && step % 4 < 2)
 }
 
+// Dotted lines at each eighth, leaving the axes to the center. Dots fall on every fourth pixel.
+function divisionPath(size: number) {
+  let path = ''
+  for (const eighth of [1, 2, 3, 5, 6, 7]) {
+    const at = Math.round(eighth * size / 8) + 0.5
+    path += `M${at} 4V${size - 3}M4 ${at}H${size - 3}`
+  }
+  return path
+}
+
+const rings = [57, 38.5, 19.5]
+
 function Grid({
   display = 'grid', system = 'cartesian', xRange = bounds, yRange = bounds,
-  point, previous, trail, om = {}, ...rest
+  point, previous, trail, size = plotSize, om = {}, ...rest
 }: GridProps) {
+  const side = pixels(size, 32)
   const radial = system === 'polar'
   const reading: GridReading = {
     system, display, xRange, yRange, point, previous, trail,
@@ -88,7 +100,7 @@ function Grid({
   ].filter(Boolean).join(', ')
 
   function position(p: Point) {
-    return project(p, xRange, yRange)
+    return project(p, xRange, yRange, side)
   }
 
   const travel = display === 'coordinates' || samples.length < 2 ? ''
@@ -97,7 +109,7 @@ function Grid({
   function mark(p: Point, part: 'point' | 'previous') {
     const pos = position(p)
     return (
-      <div className="tt-Grid mark" data-part={part} style={{ left: `${pos.x}px`, top: `${pos.y}px` }}>
+      <div className="tt-Grid tt--mark" data-part={part} style={{ left: `${pos.x}px`, top: `${pos.y}px` }}>
         <Marker shape={part === 'point' ? 'square' : 'outline'} />
       </div>
     )
@@ -106,13 +118,13 @@ function Grid({
   function pair(p: Point, prior = false) {
     const values = radial ? polar(p) : null
     return (
-      <div className="tt-Grid pair" data-part={prior ? 'previous-coordinates' : 'coordinates'}>
+      <div className="tt-Grid tt--pair" data-part={prior ? 'previous-coordinates' : 'coordinates'}>
         {prior && <Label tone="muted" text="PREV" />}
-        <div className="tt-Grid axis">
+        <div className="tt-Grid tt--axis">
           <Label tone="muted" text={radial ? 'R' : 'X'} />
           <Value treatment="plain" value={format(values?.radius ?? p.x)} />
         </div>
-        <div className="tt-Grid axis">
+        <div className="tt-Grid tt--axis">
           <Label tone="muted" text={radial ? 'A' : 'Y'} />
           <Value treatment="plain" value={format(values?.angle ?? p.y)} om={radial && { unit: '°' }} />
         </div>
@@ -122,21 +134,21 @@ function Grid({
 
   return (
     <Frame {...rest} family="Grid" reading={reading}>
-      <div className="tt-Grid grid" data-display={display} data-system={system}>
+      <div className="tt-Grid tt--grid" data-display={display} data-system={system}
+        style={{ '--plot': side + 'px' } as CSSProperties}>
         {display !== 'coordinates' &&
           <div className="tt-Grid" data-part="plot" role="img" aria-label={description}>
             {!radial && <div className="tt-Grid" data-part="perimeter" />}
             {om && om.divisions !== false &&
-              <div className="tt-Grid" data-part="divisions">
-                {radial ? <>
-                  <img className="tt-Grid" alt="" src={outer} style={{ inset: '7px' }} />
-                  <img className="tt-Grid" alt="" src={middle} style={{ inset: '26px' }} />
-                  <img className="tt-Grid" alt="" src={inner} style={{ inset: '45px' }} />
-                </> : <img className="tt-Grid" alt="" src={divisions} style={{ inset: '4px' }} />}
-              </div>}
+              <svg className="tt-Grid" data-part="divisions" width={side} height={side} aria-hidden="true" fill="none">
+                {radial
+                  ? rings.map(radius => <circle key={radius} cx={side / 2} cy={side / 2}
+                    r={Math.round(radius * side / plotSize * 2) / 2 - 0.5} stroke="var(--tt-muted)" />)
+                  : <path d={divisionPath(side)} stroke="var(--tt-line)" strokeDasharray="1 3" shapeRendering="crispEdges" />}
+              </svg>}
             {om && om.axes !== false && <div className="tt-Grid" data-part="axes" />}
             {om && om.center !== false &&
-              <div className="tt-Grid mark" data-part="center"><Marker shape="plus" /></div>}
+              <div className="tt-Grid tt--mark" data-part="center"><Marker shape="plus" /></div>}
             {quadrants &&
               <div className="tt-Grid" data-part="quadrants">
                 <Label tone="pink" text={names.upperLeft ?? '02'} />
@@ -145,14 +157,14 @@ function Grid({
                 <Label tone="green" text={names.lowerRight ?? '04'} />
               </div>}
             {travel &&
-              <svg className="tt-Grid" data-part="trail" width="128" height="128" aria-hidden="true">
+              <svg className="tt-Grid" data-part="trail" width={side} height={side} aria-hidden="true">
                 <path className="tt-Grid" fill="var(--tt-green)" d={travel} />
               </svg>}
             {om && om.previous && previous && mark(previous, 'previous')}
             {om && om.point && point && mark(point, 'point')}
           </div>}
         {display !== 'grid' && point &&
-          <div className="tt-Grid readings">
+          <div className="tt-Grid tt--readings">
             {display === 'both' && om && om.system &&
               <div className="tt-Grid" data-part="system">
                 <Label tone={radial ? 'green' : 'blue'} text={system.toUpperCase()} />

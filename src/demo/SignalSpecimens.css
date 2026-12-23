@@ -11,14 +11,14 @@
   justify-items: start;
 }
 .entry.demo-SignalSpecimens [data-catalog-axis] [data-part="core"],
-.entry.demo-SignalSpecimens [data-catalog-axis] .selector,
+.entry.demo-SignalSpecimens [data-catalog-axis] .tt--selector,
 .entry.demo-SignalSpecimens [data-catalog-axis] [role="radiogroup"] {
   width: 100%;
   max-width: 100%;
   min-width: 0;
 }
 .entry.demo-SignalSpecimens [data-catalog-axis] [data-part="core"] { grid-area: core; }
-.entry.demo-SignalSpecimens [data-catalog-axis] .selector { align-items: start; }
+.entry.demo-SignalSpecimens [data-catalog-axis] .tt--selector { align-items: start; }
 .entry.demo-SignalSpecimens [data-catalog-axis] [role="radiogroup"] {
   display: flex !important;
   flex-wrap: wrap;

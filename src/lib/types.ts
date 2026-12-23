@@ -6,7 +6,9 @@ export type Orientation = 'horizontal' | 'vertical'
 export type Interval = readonly [start: number, end: number]
 export type Point = Readonly<{ x: number; y: number }>
 export type AxisRange = Readonly<{ min: number; max: number; step?: number }>
-export type Edit = { source: 'keyboard' | 'pointer' | 'text'; originalEvent: Event }
+/** How a value spreads along its travel. A log curve gives each octave equal room and needs `min` above zero. */
+export type Curve = 'linear' | 'log'
+export type Edit = { source: 'keyboard' | 'pointer' | 'text' | 'wheel'; originalEvent: Event }
 
 export type RootProps = {
   id?: string

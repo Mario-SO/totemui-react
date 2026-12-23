@@ -30,10 +30,10 @@ function Header({ title, treatment = 'inverse', om, ...rest }: HeaderProps) {
 
   return (
     <Frame {...rest} family="Header" reading={reading} data-treatment={treatment}>
-      <div className="tt-Header header">
+      <div className="tt-Header tt--header">
         <div className="tt-Header">
-          <div className="tt-Header row">
-            <span className={cx('tt-Header', treatment === 'inverse' && 'inverse')} data-part="title">{title}</span>
+          <div className="tt-Header tt--row">
+            <span className={cx('tt-Header', treatment === 'inverse' && 'tt--inverse')} data-part="title">{title}</span>
             {keys &&
               <div className="tt-Header" data-part="keys">
                 {renderPart(keys, reading, props => <FaceKeys {...props} layout="keys" />)}

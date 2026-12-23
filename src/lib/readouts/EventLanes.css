@@ -6,7 +6,7 @@
 }
 
 [data-part="labels"].tt-EventLanes > div:where(.tt-EventLanes) { box-sizing: border-box; padding-top: 4px; letter-spacing: .875px; }
-.plot.tt-EventLanes { position: relative; overflow: hidden; }
+.tt--plot.tt-EventLanes { position: relative; overflow: hidden; }
 [data-part="track"].tt-EventLanes { position: relative; }
 [data-part="rule"].tt-EventLanes {
   position: absolute;
@@ -25,5 +25,5 @@
   justify-content: center;
 }
 
-[data-part="event"].tick.tt-EventLanes { top: 1px; }
+[data-part="event"].tt--tick.tt-EventLanes { top: 1px; }
 [data-part="playhead"].tt-EventLanes { position: absolute; top: 0; left: 0; }

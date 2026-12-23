@@ -1,4 +1,4 @@
-.encoder.tt-Encoder {
+.tt--encoder.tt-Encoder {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -15,24 +15,24 @@
   user-select: none;
   cursor: pointer;
   outline: none;
-  --art: var(--idle);
+  --rim: var(--tt-muted);
   --cap: var(--tt-panel);
   color: var(--tt-pink);
 }
-[data-part="rotor"].tt-Encoder { background: var(--art) no-repeat; pointer-events: none; }
+[data-part="rotor"].tt-Encoder { pointer-events: none; }
 [aria-disabled="true"].tt-Encoder { filter: opacity(44%); cursor: default; }
-[aria-disabled="false"].tt-Encoder:hover:not(:focus-visible, .active) {
+[aria-disabled="false"].tt-Encoder:hover:not(:focus-visible, .tt--active) {
   background: var(--tt-panel);
-  --art: var(--hover);
+  --rim: var(--tt-paper);
   color: var(--tt-paper);
 }
-[aria-disabled="false"].tt-Encoder:focus-visible:not(.active) {
+[aria-disabled="false"].tt-Encoder:focus-visible:not(.tt--active) {
   outline: 1px solid var(--tt-pink);
   outline-offset: -1px;
 }
-[data-part="control"].active.tt-Encoder {
-  --art: var(--pressed);
+[data-part="control"].tt--active.tt-Encoder {
+  --rim: var(--tt-pink);
   --cap: var(--tt-ink);
   color: var(--tt-paper);
 }
-.active.tt-Encoder [data-part="rotor"]:where(.tt-Encoder) { position: relative; top: 2px; }
+.tt--active.tt-Encoder [data-part="rotor"]:where(.tt-Encoder) { position: relative; top: 2px; }

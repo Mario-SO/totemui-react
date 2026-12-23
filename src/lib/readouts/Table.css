@@ -1,0 +1,18 @@
+table.tt-Table { border-collapse: collapse; color: var(--tt-paper); font: inherit; letter-spacing: inherit; white-space: nowrap; }
+th.tt-Table, td.tt-Table { height: 15px; padding: 1px 10px 0 4px; text-align: start; font-weight: inherit; }
+th.tt-Table:last-child, td.tt-Table:last-child { padding-right: 4px; }
+th.tt-Table { color: var(--tt-muted); border-bottom: 1px solid var(--tt-line); }
+.tt--end.tt-Table { text-align: end; }
+.tt--rules.tt-Table tbody:where(.tt-Table) tr:where(.tt-Table):not(:last-child) { border-bottom: 1px dotted var(--tt-line); }
+thead.tt--unseen.tt-Table { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+button.tt-Table { all: unset; cursor: pointer; }
+.tt--selectable.tt-Table tbody:where(.tt-Table) tr:where(.tt-Table) { cursor: pointer; }
+@media (hover: hover) {
+  .tt--selectable.tt-Table tbody:where(.tt-Table) tr:where(.tt-Table):hover { background: var(--tt-panel); }
+}
+/* Over the row's own tone, which is inline. */
+tr.tt--selected.tt-Table, .tt--selectable.tt-Table tbody:where(.tt-Table) tr.tt--selected:where(.tt-Table):hover {
+  background: var(--tt-paper);
+  color: var(--tt-ink) !important;
+}
+tr.tt-Table:has(button:focus-visible) { outline: 1px solid var(--tt-blue); outline-offset: -1px; }

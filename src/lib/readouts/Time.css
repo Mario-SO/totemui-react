@@ -1,14 +1,14 @@
-.time.tt-Time, [data-part].tt-Time {
+.tt--time.tt-Time, [data-part].tt-Time {
   display: flex;
   align-items: center;
 }
 
-.time.tt-Time {
+.tt--time.tt-Time {
   gap: 6px;
   --tt-label-tracking: 1px;
 }
 
 [data-part].tt-Time:empty { display: none; }
 span.tt-Time { position: relative; top: 1px; }
-.remaining.tt-Time { color: var(--tt-red); }
+.tt--remaining.tt-Time { color: var(--tt-red); }
 [data-part="fraction"].tt-Time { color: var(--tt-muted); }

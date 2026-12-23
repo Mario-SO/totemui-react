@@ -1,9 +1,9 @@
-.range.tt-RangeSelector { display: flex; flex-wrap: wrap; align-items: flex-start; width: 181px; gap: 6px 12px; --tt-label-tracking: 1px; }
-.track.tt-RangeSelector { display: flex; flex-direction: column; gap: 2px; }
+.tt--range.tt-RangeSelector { display: flex; flex-wrap: wrap; align-items: flex-start; width: var(--rail); gap: 6px 12px; --tt-label-tracking: 1px; }
+.tt--track.tt-RangeSelector { display: flex; flex-direction: column; gap: 2px; }
 [data-part="control"].tt-RangeSelector {
   position: relative;
   overflow: hidden;
-  width: 181px;
+  width: var(--rail);
   height: 20px;
   color: var(--tt-muted);
   --bracket: var(--tt-pink);
@@ -47,19 +47,19 @@ span.tt-RangeSelector { position: absolute; pointer-events: none; }
   border-block: 1px solid;
 }
 [data-part="start"].tt-RangeSelector { left: calc(var(--start) - var(--offset)); border-left: var(--stroke) solid; }
-[data-part="end"].tt-RangeSelector { right: calc(180px - var(--end) - var(--offset)); border-right: var(--stroke) solid; }
-[data-part="control"].disabled.tt-RangeSelector { opacity: .44; }
-[data-part="control"].tt-RangeSelector:not(.disabled, .active):has(:where(.tt-RangeSelector):focus-visible) {
+[data-part="end"].tt-RangeSelector { right: calc(var(--rail) - 1px - var(--end) - var(--offset)); border-right: var(--stroke) solid; }
+[data-part="control"].tt--disabled.tt-RangeSelector { opacity: .44; }
+[data-part="control"].tt-RangeSelector:not(.tt--disabled, .tt--active):has(:where(.tt-RangeSelector):focus-visible) {
   box-shadow: inset 0 0 0 1px var(--tt-pink);
 }
-[data-part="control"].tt-RangeSelector:hover:not(.disabled, .active, :has(:focus-visible)) {
+[data-part="control"].tt-RangeSelector:hover:not(.tt--disabled, .tt--active, :has(:focus-visible)) {
   color: var(--tt-paper);
   background: var(--tt-panel);
   --bracket: var(--tt-paper);
   --top: 3px;
   --width: 7px;
 }
-[data-part="control"].active.tt-RangeSelector {
+[data-part="control"].tt--active.tt-RangeSelector {
   --bracket: var(--tt-paper);
   --interval: var(--tt-paper);
   --top: 6px;

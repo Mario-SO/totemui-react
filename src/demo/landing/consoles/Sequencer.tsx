@@ -1,11 +1,10 @@
 import {
-  Chip, Encoder, EventLanes, Fader, Header, Layer, Meter, Panel, ParallaxContext, Playhead, Scope,
-  Scrubber, Sparkline, StateLamp, Stepper, Switch, TimeAxis, Transport, TriggerPad, Value, useClockFps,
+  Chip, Encoder, EventLanes, Fader, Header, Layer, Meter, Panel, ParallaxContext, Scope,
+  Scrubber, Sparkline, StepGrid, Stepper, Switch, TimeAxis, Transport, TriggerPad, Value, useClockFps,
   type FaceKeysReading, type LaneEvent, type ScopeBlip, type Track, type TransportCommand
 } from 'totemui-react'
-import { cx } from '../../../lib/internal/part.js'
 import { clock } from '../../motion.js'
-import { consoleKeys, noise, useConsoleMotion, useConsoleState } from './motion.js'
+import { noise, useConsoleKeys, useConsoleMotion, useConsoleState, useMediaQuery } from './motion.js'
 import './Sequencer.css'
 
 const voices = ['KICK', 'SNARE', 'HAT', 'BASS', 'LEAD'] as const
@@ -19,6 +18,7 @@ const keys: FaceKeysReading['keys'] = [
   { key: 'B', action: 'LEAD', face: 'blue' }
 ]
 const steps = 16
+const rows = voices.map((name, v) => ({ id: name, name, label: lanes[v] }))
 const seed = ['1000100010001010', '0000100000001000', '1010101110101011', '1001001000100100', '0000001000010010']
 
 const initial = {
@@ -81,6 +81,7 @@ function waveform({ phase, lfo, octave, drive, bypass, cutoff, resonance, envelo
 
 export default function Sequencer() {
   const fps = useClockFps(clock)
+  const compact = useMediaQuery('(max-width: 599px)')
   const [state, edit, get] = useConsoleState(initial)
   const {
     pattern, playback, position, bpm, swing, octave, cutoff, resonance, drive, lfo, decay,
@@ -146,9 +147,11 @@ export default function Sequencer() {
     toggle(v, now.sync ? step : Math.round(progress) % steps)
   }
 
+  const root = useConsoleKeys(keys, hit, observe)
+
   return (
     <section className="demo-Sequencer console" id="console-sequencer" aria-labelledby="sequencer-title"
-      tabIndex={-1} ref={observe} onKeyDown={consoleKeys(keys, hit)}>
+      tabIndex={-1} ref={root}>
       <div className="demo-Sequencer masthead">
         <h2 className="demo-Sequencer" id="sequencer-title"><span className="demo-Sequencer">03</span> MODULAR SYNTH / SEQUENCER</h2>
         <Header title="PATTERN A1" om={{
@@ -159,27 +162,9 @@ export default function Sequencer() {
 
       <div className="demo-Sequencer deck">
         <Panel style={{ gridArea: 'steps' }} title={`STEPS / ${rec ? 'WRITE' : 'EDIT'}`}>
-          <div className="demo-Sequencer cells" role="group" aria-label="Step pattern">
-            {voices.map((voice, v) =>
-              <div key={voice} className="demo-Sequencer cell-row">
-                <span className="demo-Sequencer voice">{lanes[v]}</span>
-                {pattern[v].map((on, s) =>
-                  <button key={s} className={cx('demo-Sequencer cell', on && 'on', s === step && 'now', s % 4 === 0 && 'bar')}
-                    aria-label={`${voice} step ${s + 1}`} aria-pressed={on} onClick={() => toggle(v, s)} />)}
-              </div>)}
-            <div className="demo-Sequencer cell-row lamps">
-              <span className="demo-Sequencer voice" />
-              {Array.from({ length: steps }, (_, s) =>
-                <span key={s} className="demo-Sequencer lamp">
-                  <StateLamp state={s === step ? (playing ? 'on' : 'pending') : 'off'} om={false} />
-                </span>)}
-            </div>
-            <div className="demo-Sequencer track">
-              <span className="demo-Sequencer head" style={{ left: `calc(${step} * var(--cell) + var(--cell) / 2 - 24px)` }}>
-                <Playhead treatment="overlay" om={{ now: playing }} />
-              </span>
-            </div>
-          </div>
+          <StepGrid label="Step pattern" tracks={rows} value={pattern} cell={compact ? 15 : 30}
+            onValueChange={next => edit({ pattern: next.map(row => [...row]) })}
+            step={step} om={{ lamps: true, playhead: playing }} />
         </Panel>
 
         <Panel style={{ gridArea: 'pads' }} title="PADS">
@@ -191,8 +176,8 @@ export default function Sequencer() {
         </Panel>
 
         <Panel style={{ gridArea: 'lanes' }} title="LANES">
-          <EventLanes tracks={tracks} window={[-.5, steps - .5]} om={{ labels: true, playhead: { at: progress - .5, om: { now: false } } }} />
-          <TimeAxis elapsed={position} span={Math.ceil(duration)} ticks="major" />
+          <EventLanes tracks={tracks} length={compact ? undefined : 240} window={[-.5, steps - .5]} om={{ labels: true, playhead: { at: progress - .5, om: { now: false } } }} />
+          <TimeAxis length={compact ? undefined : 284} elapsed={position} span={Math.ceil(duration)} ticks="major" />
         </Panel>
 
         <Panel style={{ gridArea: 'voice' }} title="FILTER">

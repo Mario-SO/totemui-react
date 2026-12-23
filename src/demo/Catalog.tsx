@@ -125,7 +125,7 @@ export default function Catalog() {
           <a className="demo-Catalog" href="https://github.com/Mario-SO/totemui-react" rel="noopener">GITHUB</a>
         </div>
         {route.view === 'catalog' &&
-          <Button className="zoom" action={zoom + '×'} aria-label="Preview magnification" onClick={() => setZoom(3 - zoom)} />}
+          <Button className="zoom" action={zoom + '×'} aria-label={zoom + '× Preview magnification'} onClick={() => setZoom(3 - zoom)} />}
         <Fps label="Catalog motion FPS" />
         <Button className="reset" action="RESET" aria-label="Reset catalog" onClick={reset} />
       </header>

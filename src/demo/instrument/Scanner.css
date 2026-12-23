@@ -1,2 +1,2 @@
 .scanner.demo-Scanner { display: grid; width: 200px; }
-.scanner.demo-Scanner [data-totem="TimeAxis"] .axis { width: 200px; }
+.scanner.demo-Scanner [data-totem="TimeAxis"] .tt--axis { width: 200px; }

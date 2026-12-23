@@ -1,7 +1,7 @@
-.expanded.tt-FaceKeys { width: 274px; }
-.row.tt-FaceKeys { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.tt--expanded.tt-FaceKeys { width: 274px; }
+.tt--row.tt-FaceKeys { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 [data-part="keys"].tt-FaceKeys { display: flex; flex-wrap: wrap; }
-.shifted.tt-FaceKeys { --tt-key-offset: -1px; }
+.tt--shifted.tt-FaceKeys { --tt-key-offset: -1px; }
 
 [data-part="title"].tt-FaceKeys {
   background: var(--tt-paper);
