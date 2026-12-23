@@ -10,14 +10,14 @@
   justify-items: start;
 }
 .choices.demo-Choices [data-part="core"],
-.choices.demo-Choices .selector,
+.choices.demo-Choices .tt--selector,
 .choices.demo-Choices [role="radiogroup"] {
   width: 100%;
   max-width: 100%;
   min-width: 0;
 }
 .choices.demo-Choices [data-part="core"] { grid-area: core; }
-.choices.demo-Choices .selector { align-items: start; }
+.choices.demo-Choices .tt--selector { align-items: start; }
 .choices.demo-Choices [role="radiogroup"] {
   display: flex !important;
   flex-wrap: wrap;

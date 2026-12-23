@@ -82,7 +82,7 @@ figure.demo-Readme {
 .stack.demo-Readme { display:grid; gap:6px; justify-items:start; }
 .parallax-demo.demo-Readme { width:min(220px,100%); }
 .parallax-demo.demo-Readme .stack:where(.demo-Readme) { position:relative; }
-.parallax-demo.demo-Readme .parallax {
+.parallax-demo.demo-Readme .tt--parallax {
   position:relative; min-height:72px; padding:10px; box-sizing:border-box;
 }
 .parallax-demo.demo-Readme [data-parallax-layer]:not([data-interactive]) { position:absolute; inset:0; }

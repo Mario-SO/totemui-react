@@ -1,7 +1,7 @@
 .entry.demo-HelperSpecimens, .field.demo-HelperSpecimens { display: grid; gap: 6px; justify-items: start; min-width: 0; max-width: 100%; }
 .entry.demo-HelperSpecimens [data-catalog-axis] { width: 100%; max-width: 100%; min-width: 0; }
 .field.demo-HelperSpecimens { width: min(220px, 100%); }
-.field.demo-HelperSpecimens .parallax {
+.field.demo-HelperSpecimens .tt--parallax {
   position: relative;
   width: 100%;
   min-height: 88px;
