@@ -12,6 +12,8 @@ import { checkOptions, checkEntries, checkNavigation } from './options.mjs'
 import { checkCatalogOverflow, checkDeepLinks } from './catalog.mjs'
 import { checkParallax } from './parallax.mjs'
 import { checkControls } from './controls.mjs'
+import { checkTemplates } from './templates.mjs'
+import { checkWorkspace } from './workspace.mjs'
 import { checkAccessibility } from './accessibility.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
@@ -74,6 +76,8 @@ const checks = {
   parallax: checkParallax,
   fixtures: checkFixtures,
   controls: checkControls,
+  workspace: checkWorkspace,
+  templates: checkTemplates,
   accessibility: checkAccessibility,
   entries: checkEntries,
   links: checkDeepLinks,
@@ -100,7 +104,7 @@ if (names.length === 1) {
     const root = server.resolvedUrls.local[0]
     // Compile once before the clock starts, so a cold cache does not count against the checks' timeouts.
     const warm = await browser.newPage()
-    for (const path of ['', '#catalog', 'tests/', 'tests/controls.html']) await warm.goto(root + path, { waitUntil: 'networkidle', timeout: 60000 })
+    for (const path of ['', '#catalog', 'tests/', 'tests/controls.html', 'tests/workspace.html']) await warm.goto(root + path, { waitUntil: 'networkidle', timeout: 60000 })
     await warm.close()
     await check(browser, root)
   } finally {

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import {
-  Button, Delta, Dropdown, Encoder, Fader, Label, OptionRow, RangeSelector, Scrubber, Selector, Stepper,
-  StepGrid, Switch, TextInput, Transport, TriggerPad, WheelSelector, XYPad,
-  type SelectorOption, type StepPattern, type StepTrack, type TransportCommand, type TransportReading
+  Button, CommandMenu, Delta, Dropdown, Encoder, Envelope, Fader, Label, OptionRow, Piano, RangeSelector, Scrubber, Selector, Stepper,
+  StepGrid, Switch, Tabs, TextInput, Transport, Tree, TriggerPad, WheelSelector, XYPad,
+  type Command, type EnvelopeShape, type SelectorOption, type StepPattern, type StepTrack, type TransportCommand, type TransportReading, type TreeNode
 } from 'totemui-react'
 import Choices from './Choices.js'
 import { useMediaQuery } from './landing/consoles/motion.js'
@@ -22,6 +22,19 @@ const drums: StepTrack[] = [
 ]
 const beat: StepPattern = ['1000100010001010', '0000100000001000', '1010101110101011'].map(row => [...row].map(c => c === '1'))
 const rates = ['44.1 KHZ', '48 KHZ', '88.2 KHZ', '96 KHZ'].map(label => ({ id: label, label }))
+const banks = [{ id: 'levels', label: 'LEVELS' }, { id: 'events', label: 'EVENTS', count: 3 }, { id: 'notes', label: 'NOTES' }]
+const bankText: Record<string, string> = { levels: 'PEAK -6 DB', events: '3 CLIPS SINCE 13:04', notes: 'TRIM THE LOW END' }
+const files: TreeNode[] = [
+  { id: 'drums', label: 'DRUMS', note: 3, children: [{ id: 'kick', label: 'KICK' }, { id: 'snare', label: 'SNARE' }, { id: 'hat', label: 'HAT', tone: 'pink', note: 'NEW' }] },
+  { id: 'synths', label: 'SYNTHS', note: 1, children: [{ id: 'lead', label: 'LEAD' }] },
+  { id: 'master', label: 'MASTER' }
+]
+const commands: Command[] = [
+  { id: 'play', label: 'PLAY', group: 'TRANSPORT', keys: ['SPACE'], face: 'green' }, { id: 'loop', label: 'TOGGLE LOOP', group: 'TRANSPORT', keys: ['L'] },
+  { id: 'mute', label: 'MUTE TRACK', group: 'TRACK', keys: ['M'], face: 'red' }, { id: 'copy', label: 'DUPLICATE TRACK', group: 'TRACK', keywords: 'copy', keys: ['⌘', 'D'] }
+]
+const openFiles = ['drums']
+const seedShape: EnvelopeShape = { attack: .08, decay: .35, sustain: .6, release: .7 }
 const faderDetails = ['Label', 'Value', 'Scale', 'Meter', 'Peak', 'History', 'Binding', 'Custom'] as const
 type Detail = typeof faderDetails[number]
 const presets = {
@@ -45,6 +58,11 @@ export default function SignalSpecimens({ family, shared }: { family: string; sh
   const narrow = useMediaQuery('(max-width: 479px)')
   const [pattern, setPattern] = useState(beat)
   const [rate, setRate] = useState('48 KHZ')
+  const [bank, setBank] = useState('levels')
+  const [file, setFile] = useState('kick')
+  const [ran, setRan] = useState('NONE')
+  const [note, setNote] = useState('--')
+  const [shape, setShape] = useState(seedShape)
   const [padPlot, setPadPlot] = useState(false)
   const [padSolid, setPadSolid] = useState(false)
   const [padTrail, setPadTrail] = useState(false)
@@ -306,6 +324,39 @@ export default function SignalSpecimens({ family, shared }: { family: string; sh
         <SignalChrome disabled={disabled} onDisabledChange={setDisabled} omKeys={['Label']} om={om} onOmChange={setOm} idPrefix="drop" />
         <div className="demo-SignalSpecimens specimen" data-catalog-live="">
           <Dropdown label="RATE" options={rates} value={rate} onValueChange={setRate} disabled={disabled} om={{ label: om.Label }} />
+        </div>
+      </>}
+      {family === 'Tabs' && <>
+        <SignalChrome disabled={disabled} onDisabledChange={setDisabled} idPrefix="tabs" />
+        <div className="demo-SignalSpecimens specimen" data-catalog-live="">
+          <Tabs label="Channel" tabs={banks} value={bank} onValueChange={setBank} disabled={disabled}><Label text={bankText[bank]} /></Tabs>
+        </div>
+      </>}
+      {family === 'Tree' && <>
+        <SignalChrome disabled={disabled} onDisabledChange={setDisabled} omKeys={['Guides', 'Notes']} om={om} onOmChange={setOm} idPrefix="tree" />
+        <div className="demo-SignalSpecimens specimen" data-catalog-live="">
+          <Tree label="Tracks" nodes={files} selected={file} onSelectedChange={setFile} expanded={openFiles} disabled={disabled}
+            om={{ guides: om.Guides !== false, notes: om.Notes !== false }} />
+        </div>
+      </>}
+      {family === 'CommandMenu' && <>
+        <SignalChrome disabled={disabled} onDisabledChange={setDisabled} idPrefix="cmd" />
+        <div className="demo-SignalSpecimens specimen" data-catalog-live="">
+          <CommandMenu label="Commands" commands={commands} onSelect={id => setRan(id.toUpperCase())} disabled={disabled} />
+        </div>
+        <p className="demo-SignalSpecimens status">RAN {ran}</p>
+      </>}
+      {family === 'Piano' && <>
+        <SignalChrome disabled={disabled} onDisabledChange={setDisabled} omKeys={['Names']} om={om} onOmChange={setOm} idPrefix="piano" />
+        <div className="demo-SignalSpecimens specimen" data-catalog-live="">
+          <Piano label="Keys" disabled={disabled} cell={narrow ? 16 : 20} onNoteOn={(n, edit) => setNote(`${n} / ${edit.velocity}`)} om={{ names: om.Names || 'octaves' }} />
+        </div>
+        <p className="demo-SignalSpecimens status">NOTE {note}</p>
+      </>}
+      {family === 'Envelope' && <>
+        <SignalChrome disabled={disabled} onDisabledChange={setDisabled} omKeys={['Values', 'Fill']} om={om} onOmChange={setOm} idPrefix="env" />
+        <div className="demo-SignalSpecimens specimen" data-catalog-live="">
+          <Envelope label="Amp" value={shape} onValueChange={setShape} disabled={disabled} om={{ values: om.Values, fill: om.Fill !== false }} />
         </div>
       </>}
     </div>

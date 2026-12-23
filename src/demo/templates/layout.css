@@ -1,0 +1,43 @@
+.tpl {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--tt-ink);
+  color: var(--tt-paper);
+  font: 11px/13px var(--tt-font);
+  letter-spacing: 1px;
+}
+.tpl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
+.tpl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tpl-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.tpl-fill { width: 100%; min-width: 0; }
+.tpl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+
+/* A Panel hugs its content. In a dashboard it should fill its cell instead. */
+.tpl [data-totem].tpl-panel { display: grid; grid-template: "core" 1fr / minmax(0, 1fr); align-items: stretch; justify-items: stretch; min-width: 0; }
+.tpl-panel > [data-part="core"] { display: grid; align-items: stretch; min-width: 0; }
+.tpl-panel > [data-part="core"] > div { justify-items: start; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.tpl-panel > [data-part="core"] > div > [data-part="content"] {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 8px;
+}
+/* These stretch with their column. */
+.tpl [data-totem].tpl-wide { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; justify-items: stretch; width: 100%; --tt-log-width: 100%; --tt-tree-width: 100%; --tt-alert-width: 100%; }
+.tpl-wide > [data-part="core"] { min-width: 0; }
+.tpl-wide > [data-part="core"] > * { flex: 1; min-width: 0; }
+.tpl-scroll { max-width: 100%; overflow-x: auto; }
+.tpl-prose { margin: 0; line-height: 16px; color: var(--tt-muted); }
+
+@container (width >= 760px) {
+  .monitor-grid { grid-template-columns: 210px minmax(0, 1fr); }
+  .monitor-log { grid-column: 1 / -1; }
+  .synth-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .synth-wide { grid-column: 1 / -1; }
+  .agent-grid { grid-template-columns: 210px minmax(0, 1fr) 230px; }
+  .launch-grid { grid-template-columns: 236px minmax(0, 1fr) 220px; }
+  .launch-wide { grid-column: 1 / -1; }
+}
+
+.agent-turns { display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; width: 100%; height: 290px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--tt-line) transparent; --tt-chat-width: 100%; }
+.agent-turns:focus-visible { outline: 1px solid var(--tt-blue); outline-offset: 2px; }
+.agent-ask { display: flex; gap: 8px; color: var(--tt-muted); }
+.launch-clock { zoom: 3; }

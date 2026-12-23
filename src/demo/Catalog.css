@@ -103,6 +103,7 @@ h3.demo-Catalog { display: flex; align-items: baseline; gap: 8px; text-transform
   }
 }
 @media (max-width: 775px) {
+  .views.demo-Catalog { flex-wrap: wrap; }
   .layout.demo-Catalog { grid-template-columns: 100%; gap: 16px; }
   .index.demo-Catalog .index-toggle { display: inline-flex; }
   .index.demo-Catalog:not(.open) .group:where(.demo-Catalog),

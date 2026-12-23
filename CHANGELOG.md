@@ -10,6 +10,9 @@ The Svelte version was the starting point. From here the React package goes its 
 
 - `StepGrid`, `WheelSelector` and `Dropdown` Signals.
 - `Spectrum`, `Log` and `Table` Readouts.
+- `Tabs`, `Tree`, `Envelope`, `CommandMenu` and `Piano` Signals.
+- `Chart`, `Waveform`, `Heatmap`, `Alert` and `Dialog` Readouts.
+- Templates on the demo site: a service monitor, a synth, an agent console and launch control, with source to copy.
 - `useBindings` for keyboard shortcuts.
 - Shift for fine drags on `Fader`, `Encoder` and `XYPad`. Double-click or Delete returns to `defaultValue`.
 - `curve="log"` on `Fader`, `Encoder` and `Scale`, and opt-in `wheel` on `Fader` and `Encoder`.

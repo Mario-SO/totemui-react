@@ -36,6 +36,7 @@ import { Playhead, TimeAxis, EventLanes, ChatOutput, Scrubber, RangeSelector, Tr
 import { Callout, Grid, MovementTrail, Panel, XYPad, type Point, type AxisRange } from 'totemui-react'
 import { Chip, WheelSlot, Blip, Header, Status, Controls, FrequencyTag, IdeaWheel, Scope, type WheelItem, type ScopeBlip, type BlipKind } from 'totemui-react'
 import { Dropdown, Log, Spectrum, StepGrid, Table, WheelSelector, useBindings, type StepPattern } from 'totemui-react'
+import { Alert, Chart, CommandMenu, Dialog, Envelope, Heatmap, Piano, Tabs, Tree, Waveform, type Command, type TreeNode } from 'totemui-react'
 import 'totemui-react/theme.css'
 const axis: AxisRange = { min: -16, max: 16 }
 const items: WheelItem[] = ['N','NE','E','SE','S','SW','W','NW'].map(id => ({id,label:id}))
@@ -107,12 +108,22 @@ export default function App() {
 <Spectrum samples={[1,40,3]} range={[20,20000]} curve="log" om={{axis:true}} />
 <Log label="Events" entries={[{id:1,time:2,text:'START',level:'good'}]} />
 <Table label="Tracks" columns={[{id:'n',label:'NAME'}]} rows={[{id:'a',cells:{n:'A'}}]} />
+<Tabs label="Views" tabs={[{id:'a',label:'A'}]} value="a">{input}</Tabs>
+<Tree label="Files" nodes={[{id:'a',label:'A',children:[]}] satisfies TreeNode[]} />
+<CommandMenu label="Run" commands={[{id:'a',label:'GO',keys:['G']}] satisfies Command[]} onSelect={setInput} />
+<Piano label="Keys" active={[60]} onNoteOn={(note, { velocity }) => setHits(note * velocity)} />
+<Envelope label="Amp" value={{attack:.1,decay:.2,sustain:.5,release:.3}} />
+<Chart label="Load" series={[{id:'a',label:'A',samples:[1,2,3]}]} om={{scale:true,axis:{ticks:[0,2]},threshold:80}} />
+<Waveform samples={new Float32Array(64)} duration={4} position={1} />
+<Heatmap label="Hits" rows={[{id:'a',label:'A',values:[1,NaN]}]} columns={['1','2']} />
+<Alert title="READY" level="good" onDismiss={() => {}} />
+<Dialog title="SURE" open={false} onOpenChange={setInclude}>Body</Dialog>
 <span id="sample">{position}/{range.join('/')}</span>
 <output>{gain}/{source}/{String(active)}/{String(include)}</output>
 </>
 }`)
   write('Invalid.tsx', `import { useState } from 'react'
-import { Fader, Meter, type FaderOM, Switch, StateLamp, Selector, OptionRow, Delta, Binding, Time, Counter, Encoder, TriggerPad, Playhead, TimeAxis, EventLanes, ChatOutput, Scrubber, RangeSelector, Transport, TextInput, Callout, Grid, MovementTrail, Panel, XYPad, Chip, WheelSlot, Blip, Header, Status, Controls, FrequencyTag, IdeaWheel, Scope, StepGrid, WheelSelector, Dropdown, Spectrum, Log, Table } from 'totemui-react'
+import { Fader, Meter, type FaderOM, Switch, StateLamp, Selector, OptionRow, Delta, Binding, Time, Counter, Encoder, TriggerPad, Playhead, TimeAxis, EventLanes, ChatOutput, Scrubber, RangeSelector, Transport, TextInput, Callout, Grid, MovementTrail, Panel, XYPad, Chip, WheelSlot, Blip, Header, Status, Controls, FrequencyTag, IdeaWheel, Scope, StepGrid, WheelSelector, Dropdown, Spectrum, Log, Table, Alert, Chart, CommandMenu, Dialog, Envelope, Heatmap, Piano, Tabs, Tree, Waveform } from 'totemui-react'
 const reused = { value: 22, om: { unit: '%' } }
 export default function Invalid() {
   const [options, setOptions] = useState<FaderOM>({}); return <>
@@ -159,8 +170,22 @@ export default function Invalid() {
 <Spectrum samples={[1]} curve="cubic" />
 <Log label="Events" entries={[{id:1}]} />
 <Table label="Tracks" columns={[{id:'a'}]} rows={[]} />
+<Tabs label="Views" tabs={[{id:'a'}]} value="a" />
+<Tree label="Files" nodes={[{id:'a'}]} />
+<CommandMenu label="Run" />
+<Piano label="Keys" from="C4" />
+<Envelope label="Amp" value={{attack:.1}} />
+<Chart label="Load" series={[{id:'a',label:'A',samples:[1]}]} om={{scale:{length:4}}} />
+<Waveform samples="loud" />
+<Heatmap label="Hits" rows={[]} columns={[1]} />
+<Alert title="READY" level="fatal" />
+<Dialog title="SURE" />
 </>
 }`)
+  // The templates page offers these files to copy, so they must compile outside this repo.
+  for (const file of ['Monitor.tsx', 'Synth.tsx', 'Agent.tsx', 'Launch.tsx', 'hooks.ts']) {
+    write(file, readFileSync(join(ui, 'src/demo/templates', file), 'utf8'))
+  }
   write('Quickstart.tsx', fences(landing, 'tsx')[0])
   // Every README example must type-check as written.
   assert.ok(readmeExamples.length >= 1)
@@ -173,13 +198,13 @@ export default function Invalid() {
   }
   // Continuation lines are indented, so this keeps one line per error.
   const errors = diagnostics.split('\n').filter(line => /^\S.*: error TS/.test(line))
-  assert.equal(errors.length, 43, diagnostics)
+  assert.equal(errors.length, 53, diagnostics)
   assert.ok(errors.every(error => error.startsWith('Invalid.tsx(')), diagnostics)
   const at = line => errors.find(error => error.startsWith(`Invalid.tsx(${line},`)) ?? ''
   assert.match(at(6), /onOmChange/, diagnostics)
   assert.match(at(7), /Property 'value' is missing/, diagnostics)
   assert.match(diagnostics, /^Invalid\.tsx\(8,(?:.*\n)+?.*property 'value' are incompatible/m)
-  for (let line=9; line<=48; line++) {
+  for (let line=9; line<=58; line++) {
     assert.ok(at(line), 'line ' + line + '\n' + diagnostics)
   }
 
@@ -227,7 +252,8 @@ export default function Invalid() {
     'Sparkline', 'Stepper', 'Time', 'TriggerPad', 'Playhead', 'TimeAxis', 'EventLanes', 'ChatOutput',
     'TextInput', 'Scrubber', 'RangeSelector', 'Transport', 'Callout', 'Grid', 'MovementTrail', 'Panel', 'XYPad',
     'Chip', 'WheelSlot', 'Blip', 'Header', 'Status', 'Controls', 'FrequencyTag', 'IdeaWheel', 'Scope',
-    'StepGrid', 'WheelSelector', 'Dropdown', 'Spectrum', 'Log', 'Table']
+    'StepGrid', 'WheelSelector', 'Dropdown', 'Spectrum', 'Log', 'Table',
+    'Tabs', 'Tree', 'CommandMenu', 'Piano', 'Envelope', 'Chart', 'Waveform', 'Heatmap', 'Alert', 'Dialog']
   for (const family of families) assert.ok(await page.locator(`[data-totem="${family}"]`).count(), family)
   const original = await page.getByRole('slider',{name:'Gain'}).elementHandle()
   const controls = await page.locator('input, button').elementHandles()

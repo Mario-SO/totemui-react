@@ -1,0 +1,19 @@
+.tt--heatmap.tt-Heatmap { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+table.tt-Heatmap { border-collapse: separate; border-spacing: 0; font: inherit; letter-spacing: inherit; }
+th.tt-Heatmap, td.tt-Heatmap { position: relative; padding: 0; font-weight: inherit; color: var(--tt-muted); }
+tbody.tt-Heatmap th:where(.tt-Heatmap) { padding-right: 8px; line-height: 1; text-align: start; white-space: nowrap; }
+/* Column names may be wider than their cells, so they never set the column's width. */
+thead.tt-Heatmap th:where(.tt-Heatmap) { height: 13px; min-width: var(--cell); text-align: start; }
+thead.tt-Heatmap span:where(.tt-Heatmap) { position: absolute; top: 0; left: 0; }
+[data-part="cell"].tt-Heatmap { width: calc(var(--cell) - 1px); height: calc(var(--cell) - 1px); box-sizing: border-box; border: 0 solid var(--tt-ink); border-width: 0 1px 1px 0; background: content-box var(--shade); min-width: var(--cell); height: var(--cell); }
+[data-shade="0"].tt-Heatmap { --shade: var(--tt-panel); }
+[data-shade="1"].tt-Heatmap { --shade: color-mix(in srgb, var(--tone) 28%, var(--tt-ink)); }
+[data-shade="2"].tt-Heatmap { --shade: color-mix(in srgb, var(--tone) 52%, var(--tt-ink)); }
+[data-shade="3"].tt-Heatmap { --shade: color-mix(in srgb, var(--tone) 76%, var(--tt-ink)); }
+[data-shade="4"].tt-Heatmap { --shade: var(--tone); }
+@media (hover: hover) { td[data-part="cell"].tt-Heatmap:hover { --shade: var(--tt-paper); } }
+.tt--unseen.tt-Heatmap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-part="key"].tt-Heatmap { display: flex; align-items: center; color: var(--tt-muted); }
+[data-part="key"].tt-Heatmap [data-shade="0"]:where(.tt-Heatmap) { margin-left: 6px; }
+[data-part="key"].tt-Heatmap [data-shade="4"]:where(.tt-Heatmap) { margin-right: 6px; }
+@media (forced-colors: active) { [data-part="cell"].tt-Heatmap { forced-color-adjust: none; } }

@@ -48,6 +48,11 @@ export const catalog: readonly CatalogEntry[] = [
   { exportName: 'StepGrid', code: 'STEPS', stream: 'signal', id: 'steps', name: 'StepGrid', choices: [interaction], span: 2 },
   { exportName: 'WheelSelector', code: 'WSEL', stream: 'signal', id: 'wsel', name: 'WheelSelector', choices: [interaction], span: 2 },
   { exportName: 'Dropdown', code: 'DROP', stream: 'signal', id: 'drop', name: 'Dropdown', choices: [interaction] },
+  { exportName: 'Tabs', code: 'TABS', stream: 'signal', id: 'tabs', name: 'Tabs', choices: [interaction], span: 2 },
+  { exportName: 'Tree', code: 'TREE', stream: 'signal', id: 'tree', name: 'Tree', choices: [interaction] },
+  { exportName: 'Envelope', code: 'ENV', stream: 'signal', id: 'env', name: 'Envelope', choices: [interaction] },
+  { exportName: 'CommandMenu', code: 'CMD', stream: 'signal', id: 'cmd', name: 'CommandMenu', choices: [interaction], span: 2 },
+  { exportName: 'Piano', code: 'PIANO', stream: 'signal', id: 'piano', name: 'Piano', choices: [interaction], span: 2 },
   { exportName: 'Label', code: 'LABEL', stream: 'readout', id: 'label', name: 'Label', choices: [
     { axis: 'Tone', values: ['Paper', 'Muted', 'Blue', 'Green', 'Red', 'Pink'] }
   ] },
@@ -154,7 +159,22 @@ export const catalog: readonly CatalogEntry[] = [
   ], span: 2 },
   { exportName: 'Table', code: 'TABLE', stream: 'readout', id: 'table', name: 'Table', choices: [
     { axis: 'Rows', values: ['Selectable', 'Static'] }
-  ], span: 2 }
+  ], span: 2 },
+  { exportName: 'Chart', code: 'CHART', stream: 'readout', id: 'chart', name: 'Chart', choices: [
+    { axis: 'Plot', values: ['Line', 'Stepped', 'Filled'] }
+  ], span: 2 },
+  { exportName: 'Waveform', code: 'WAVE', stream: 'readout', id: 'wave', name: 'Waveform', choices: [
+    { axis: 'Range', values: ['Whole', 'Selected'] }
+  ], span: 2 },
+  { exportName: 'Heatmap', code: 'HEAT', stream: 'readout', id: 'heat', name: 'Heatmap', choices: [
+    { axis: 'Tone', values: ['Blue', 'Green', 'Red', 'Pink'] }
+  ], span: 2 },
+  { exportName: 'Alert', code: 'ALERT', stream: 'readout', id: 'alert', name: 'Alert', choices: [
+    { axis: 'Level', values: ['Info', 'Good', 'Warn', 'Error'] }
+  ], span: 2 },
+  { exportName: 'Dialog', code: 'DLG', stream: 'readout', id: 'dlg', name: 'Dialog', choices: [
+    { axis: 'Tone', values: ['Neutral', 'Danger'] }
+  ] }
 ]
 
 export const helpers: readonly CatalogEntry[] = [

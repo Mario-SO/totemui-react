@@ -9,7 +9,7 @@ export const publicExports = [...indexSource.matchAll(/export \{ default as (\w+
 export const signalExports = [
   'Button', 'Switch', 'Fader', 'Encoder', 'XYPad', 'TextInput', 'Selector',
   'TriggerPad', 'Stepper', 'OptionRow', 'Scrubber', 'RangeSelector', 'Transport',
-  'StepGrid', 'WheelSelector', 'Dropdown'
+  'StepGrid', 'WheelSelector', 'Dropdown', 'Tabs', 'Tree', 'Envelope', 'CommandMenu', 'Piano'
 ]
 const readoutExports = publicExports.filter(name => !signalExports.includes(name))
 const helperExports = ['ParallaxContext', 'Layer', 'useBindings']
@@ -25,7 +25,9 @@ export const familyIds = {
   Playhead: 'play', TimeAxis: 'axis', Callout: 'call', Live: 'live', WheelSlot: 'wslot',
   IdeaWheel: 'wheel', FaceKeys: 'face', Scope: 'scope', DataTag: 'dtag', Blip: 'blip',
   Controls: 'ctrl', ChatOutput: 'chat',
-  StepGrid: 'steps', WheelSelector: 'wsel', Dropdown: 'drop', Spectrum: 'spec', Log: 'log', Table: 'table'
+  StepGrid: 'steps', WheelSelector: 'wsel', Dropdown: 'drop', Spectrum: 'spec', Log: 'log', Table: 'table',
+  Tabs: 'tabs', Tree: 'tree', CommandMenu: 'cmd', Piano: 'piano', Envelope: 'env',
+  Chart: 'chart', Waveform: 'wave', Heatmap: 'heat', Alert: 'alert', Dialog: 'dlg'
 }
 
 export function parseVariant(variant) {
@@ -34,16 +36,16 @@ export function parseVariant(variant) {
 
 export function assertCatalogIndex(ids, exports = publicExports) {
   const unique = new Set(ids)
-  assert.equal(ids.length, 50, 'catalog index must list 50 component entries')
-  assert.equal(unique.size, 50, 'catalog entry IDs must be unique')
-  assert.equal(exports.length, 50)
+  assert.equal(ids.length, 60, 'catalog index must list 60 component entries')
+  assert.equal(unique.size, 60, 'catalog entry IDs must be unique')
+  assert.equal(exports.length, 60)
   assert.deepEqual([...unique].sort(), Object.values(familyIds).sort())
   assert.ok(ids.includes('opt'), 'OPT needs its own index entry even if OptionRow renders inside Fader')
   assert.ok(!ids.includes('recipes'))
   assert.ok(!ids.includes('pctx'))
   assert.ok(!ids.includes('layer'))
-  assert.equal(signalExports.length, 16)
-  assert.equal(readoutExports.length, 34)
+  assert.equal(signalExports.length, 21)
+  assert.equal(readoutExports.length, 39)
 }
 
 export function assertHelperIndex(ids) {
@@ -80,6 +82,11 @@ export function liveTarget(section, family) {
     StepGrid: section.getByRole('button', { name: 'KICK step 2', exact: true }),
     WheelSelector: section.getByRole('slider', { name: 'Direction' }),
     Dropdown: section.getByRole('combobox', { name: 'RATE' }),
+    Tabs: section.getByRole('tab', { name: 'LEVELS' }),
+    Tree: section.getByRole('treeitem', { name: 'KICK' }),
+    CommandMenu: section.getByRole('combobox', { name: 'Commands' }),
+    Piano: section.getByRole('button', { name: 'C4', exact: true }),
+    Envelope: section.getByRole('slider', { name: 'Amp attack' }),
     Transport: section.getByRole('button', { name: 'Play' }).or(section.getByRole('button', { name: 'Pause' }))
   }
   return targets[family]
@@ -210,6 +217,14 @@ async function assertReadout(section, family, axes) {
     assert.equal(await root.locator('[data-part=level]').count() > 0, axes.Detail === 'Full')
   } else if (family === 'Table') {
     assert.equal(await root.getByRole('button').count(), axes.Rows === 'Selectable' ? 5 : 0)
+  } else if (family === 'Chart') {
+    assert.equal(await root.getAttribute('data-plot'), axes.Plot.toLowerCase())
+  } else if (family === 'Waveform') {
+    assert.equal(await root.locator('[data-part=selection]').count(), axes.Range === 'Selected' ? 1 : 0)
+  } else if (family === 'Heatmap' || family === 'Dialog') {
+    assert.equal(await root.getAttribute('data-tone'), axes.Tone.toLowerCase())
+  } else if (family === 'Alert') {
+    assert.equal(await root.getAttribute('data-level'), axes.Level.toLowerCase())
   } else if (family === 'ChatOutput') {
     assert.equal(await root.getAttribute('data-highlight'), axes.Highlight.toLowerCase())
     assert.equal(await root.getAttribute('data-size'), axes.Size.toLowerCase())
@@ -335,7 +350,8 @@ export async function checkDeepLinks(browser, root) {
     for (let entry; (entry = queue.shift());) {
       const [exportName, id] = entry
       const arrive = async () => {
-        await page.locator(`[data-catalog-specimen="${exportName}"] [data-totem="${exportName}"]`).first().waitFor()
+        await page.locator(`[data-catalog-specimen="${exportName}"] [data-totem="${exportName}"]`).first()
+          .waitFor({ state: exportName === 'Dialog' ? 'attached' : 'visible' })
         assert.equal(await page.locator(`[data-catalog-entry="${id}"]`).getAttribute('aria-current'), 'page')
         await sectionInView(page, id)
       }
@@ -358,20 +374,20 @@ export async function checkCatalogEntries(page, root) {
   const helperEntryIds = ids.filter((_, index) => streams[index] === 'helper')
   assertCatalogIndex(familyEntryIds)
   assertHelperIndex(helperEntryIds)
-  assert.equal(streams.filter(stream => stream === 'signal').length, 16)
-  assert.equal(streams.filter(stream => stream === 'readout').length, 34)
+  assert.equal(streams.filter(stream => stream === 'signal').length, 21)
+  assert.equal(streams.filter(stream => stream === 'readout').length, 39)
   assert.equal(streams.filter(stream => stream === 'helper').length, 3)
   assert.equal(await page.locator('[data-catalog-recipes][data-catalog-entry]').count(), 0)
   assert.ok(await page.locator('[data-catalog-recipes]').count())
   const specimens = await page.locator('[data-catalog-specimen]').evaluateAll(nodes => nodes.map(node => node.dataset.catalogSpecimen))
   const familySpecimens = specimens.filter(name => publicExports.includes(name))
   const helperSpecimens = specimens.filter(name => helperExports.includes(name))
-  assert.equal(familySpecimens.length, 50)
+  assert.equal(familySpecimens.length, 60)
   assert.equal(helperSpecimens.length, 3)
   assert.deepEqual([...familySpecimens].sort(), [...publicExports].sort())
   assert.deepEqual([...helperSpecimens].sort(), [...helperExports].sort())
-  assert.deepEqual(familySpecimens.slice(0, 16), signalExports)
-  assert.equal(familySpecimens.filter(name => readoutExports.includes(name)).length, 34)
+  assert.deepEqual(familySpecimens.slice(0, 21), signalExports)
+  assert.equal(familySpecimens.filter(name => readoutExports.includes(name)).length, 39)
   assert.equal(await page.locator('.stage').getByText('Keep the individual parts minimal.', { exact: false }).count(), 0)
   const visualOrder = await page.evaluate(() => {
     const reading = nodes => [...nodes].sort((a, b) => {
@@ -469,17 +485,17 @@ export async function checkCatalogEntries(page, root) {
   await page.getByRole('button', { name: 'Reset catalog' }).click()
 
   const pairs = manifestPairs()
-  assert.equal(pairs.length, 248)
-  assert.equal(pairs.filter(pair => signalExports.includes(pair.family)).length, 115)
-  assert.equal(pairs.filter(pair => !signalExports.includes(pair.family)).length, 133)
+  assert.equal(pairs.length, 288)
+  assert.equal(pairs.filter(pair => signalExports.includes(pair.family)).length, 140)
+  assert.equal(pairs.filter(pair => !signalExports.includes(pair.family)).length, 148)
   const seen = new Set()
   for (const pair of pairs) {
     await driveVariant(page, pair.family, pair.axes)
     seen.add(pair.family + '|' + pair.variant)
   }
-  assert.equal(seen.size, 248)
+  assert.equal(seen.size, 288)
   for (const pair of pairs) assert.ok(seen.has(pair.family + '|' + pair.variant), pair.family + ' ' + pair.variant)
-  console.log('Catalog entries, OPT, reset, shared state and 248 variants passed')
+  console.log('Catalog entries, OPT, reset, shared state and 288 variants passed')
 }
 
 async function checkHelperEntries(page, root) {

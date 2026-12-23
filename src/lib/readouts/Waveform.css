@@ -1,0 +1,6 @@
+svg.tt-Waveform { display: block; flex: none; }
+[data-part="selection"].tt-Waveform { fill: var(--tt-panel); }
+[data-part="dim"].tt-Waveform { fill: var(--tt-line); }
+[data-part="rest"].tt-Waveform { fill: var(--tt-waveform, var(--tt-blue)); }
+[data-part="played"].tt-Waveform { fill: var(--tt-paper); }
+[data-part="playhead"].tt-Waveform { fill: var(--tt-pink); }

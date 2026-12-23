@@ -6,7 +6,7 @@
 [![MIT license](https://img.shields.io/badge/License-MIT-ecebe6?style=flat-square&labelColor=101015)](https://github.com/Mario-SO/totemui-react/blob/main/LICENSE)
 [![Original project by Iltimas Doha](https://img.shields.io/badge/Original-TOTEMui-f08ccc?style=flat-square&labelColor=101015)](https://github.com/iltimasd/totemui)
 
-Build a mixing desk, track a flight, or give one very important number its own little console. **16 Signals** take input. **34 Readouts** show what changed.
+Build a mixing desk, track a flight, or give one very important number its own little console. **21 Signals** take input. **39 Readouts** show what changed.
 
 **[TOTEMui](https://github.com/iltimasd/totemui) is the work of Iltimas Doha**, who created the concept, design and components for Svelte 5. This is an unofficial community port for React 19.
 
@@ -241,7 +241,7 @@ export function FloatingChannel() {
 
 ## Components
 
-### Signals · 16
+### Signals · 21
 
 | Signal | Input |
 | --- | --- |
@@ -261,8 +261,13 @@ export function FloatingChannel() {
 | `StepGrid` | Paint a pattern of steps |
 | `WheelSelector` | Aim at one of the choices around a dial |
 | `Dropdown` | Pick from a native menu |
+| `Tabs` | Switch between views |
+| `Tree` | Browse and select nested items |
+| `Envelope` | Shape attack, decay, sustain and release |
+| `CommandMenu` | Search commands and run one |
+| `Piano` | Play notes with a pointer or the keyboard |
 
-### Readouts · 34
+### Readouts · 39
 
 | Readout | Output |
 | --- | --- |
@@ -300,6 +305,24 @@ export function FloatingChannel() {
 | `ChatOutput` | Message display |
 | `Log` | Timed lines that follow the newest |
 | `Table` | Aligned rows, selectable if you like |
+| `Chart` | Series over time, with a scale, cursor and threshold |
+| `Waveform` | Audio peaks with a played part and a selection |
+| `Heatmap` | Intensity across rows and columns |
+| `Alert` | Message with a level and an action |
+| `Dialog` | Native modal for a decision |
+
+## Templates
+
+Four small apps built only from these components, each in one file you can copy:
+
+| Template | What it shows |
+| --- | --- |
+| [Service monitor](https://mario-so.github.io/totemui-react/#template/monitor) | Service tree, linked charts, live log and a ⌘K menu |
+| [Synth](https://mario-so.github.io/totemui-react/#template/synth) | A playable synthesizer with a sequencer, on Web Audio |
+| [Agent](https://mario-so.github.io/totemui-react/#template/agent) | A conversation, a plan and a permission request |
+| [Launch control](https://mario-so.github.io/totemui-react/#template/launch) | A go/no-go poll, a countdown and telemetry |
+
+The source is in [`src/demo/templates`](https://github.com/Mario-SO/totemui-react/tree/main/src/demo/templates). Take `hooks.ts` and `layout.css` along with the template you pick.
 
 ## Consoles
 

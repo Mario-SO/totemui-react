@@ -1,0 +1,9 @@
+/* The frame's column normally fits its content exactly. Let it shrink on a narrow page. */
+[data-totem="Alert"].tt-Frame { max-width: 100%; grid-template-columns: auto minmax(0, max-content) auto; }
+[data-totem="Alert"].tt-Frame > [data-part="core"].tt-Frame { min-width: 0; max-width: 100%; }
+.tt--alert.tt-Alert { display: flex; align-items: flex-start; box-sizing: border-box; width: var(--tt-alert-width, 320px); max-width: 100%; border: 1px solid; background: var(--tt-ink); }
+[data-part="level"].tt-Alert { align-self: stretch; flex: none; padding: 5px 5px 3px; color: var(--tt-ink); }
+[data-part="message"].tt-Alert { flex: 1; min-width: 0; padding: 5px 8px 3px; overflow-wrap: anywhere; }
+[data-part="content"].tt-Alert { margin-top: 2px; color: var(--tt-muted); }
+[data-part="action"].tt-Alert { flex: none; }
+@media (forced-colors: active) { [data-part="level"].tt-Alert { forced-color-adjust: none; } }

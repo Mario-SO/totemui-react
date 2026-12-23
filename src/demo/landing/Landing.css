@@ -84,6 +84,7 @@ a.demo-Landing:hover,a.demo-Landing:focus-visible { color:var(--tt-blue); }
   .note.demo-Landing     { left:4px; top:856px; }
 }
 @media(max-width:727px) {
+  nav.line.demo-Landing { flex-wrap:wrap; justify-content:center; }
   .marks.demo-Landing { display:none; }
   header.demo-Landing { margin-bottom:10px; }
 }

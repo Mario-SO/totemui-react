@@ -1,8 +1,8 @@
 import { useState, type CSSProperties } from 'react'
 import {
-  Binding, Blip, Callout, ChatOutput, Chip, Controls, Counter, DataTag, Delta, EventLanes, FaceKeys,
-  FrequencyTag, Grid, Header, Label, Live, Log, Marker, Meter, MovementTrail, Panel, Playhead,
-  Scale, Scope, Sparkline, Spectrum, StateLamp, Status, Switch, Table, Time, TimeAxis, Value, WheelSelector,
+  Alert, Binding, Blip, Button, Callout, Chart, ChatOutput, Chip, Controls, Counter, DataTag, Delta, Dialog, EventLanes, FaceKeys,
+  FrequencyTag, Grid, Header, Heatmap, Label, Live, Log, Marker, Meter, MovementTrail, Panel, Playhead,
+  Scale, Scope, Sparkline, Spectrum, StateLamp, Status, Switch, Table, Time, TimeAxis, Value, Waveform, WheelSelector,
   WheelSlot, useClockFps,
   type BlipKind, type ChatOutputReading, type Face, type GridReading, type LogEntry, type MarkerShape, type TableColumn, type Tone,
   type Treatment, type Track
@@ -39,12 +39,32 @@ const columns: TableColumn[] = [
   { id: 'id', label: 'TRK' }, { id: 'kind', label: 'KIND' }, { id: 'x', label: 'X', align: 'end' },
   { id: 'y', label: 'Y', align: 'end' }, { id: 'value', label: 'SNR', align: 'end' }
 ]
+const load = [
+  { id: 'in', label: 'IN', samples: Array.from({ length: 48 }, (_, i) => 46 + 22 * Math.sin(i / 5) + 9 * Math.sin(i * 1.9)) },
+  { id: 'out', label: 'OUT', samples: Array.from({ length: 48 }, (_, i) => 32 + 14 * Math.sin(i / 7 + 2) + 5 * Math.sin(i * 2.6)) }
+]
+const clip = Float32Array.from({ length: 6000 }, (_, i) => Math.sin(i * .9) * Math.exp(-(i % 1500) / 420) * (i < 3000 ? .9 : .6))
+const hours = Array.from({ length: 12 }, (_, i) => String(i * 2).padStart(2, '0'))
+const traffic = ['MON', 'TUE', 'WED', 'THU', 'FRI'].map((label, day) => ({
+  id: label, label, values: hours.map((_, i) => Math.round(Math.max(0, 96 * Math.sin((i - 1.5) / 3.4) - day * 7 + 14 * Math.sin(i * 3 + day * 5))))
+}))
+const messages = {
+  Info: ['CAPTURE ARMED', 'Waiting for a signal above the squelch.'], Good: ['LINK UP', 'Both channels locked.'],
+  Warn: ['WEAK SYNC', 'Signal is 4 dB above the noise floor.'], Error: ['CRC MISMATCH', 'Packet 12 was dropped.']
+} as const
 const stamp = new Date('2026-12-19T13:04:32Z')
 const bounds = { min: -64, max: 64 }
 
 export default function ReadoutSpecimens({ family, shared }: { family: string; shared: SharedCatalog }) {
   const fps = useClockFps(clock)
   const [om, setOm] = useState<Record<string, boolean>>({})
+  const [plotted, setPlotted] = useState('Line')
+  const [read, setRead] = useState<number>()
+  const [part, setPart] = useState('Whole')
+  const [heat, setHeat] = useState('Blue')
+  const [level, setLevel] = useState<keyof typeof messages>('Info')
+  const [mood, setMood] = useState('Neutral')
+  const [asking, setAsking] = useState(false)
   const [tone, setTone] = useState('Paper')
   const [input, setInput] = useState('Key')
   const [face, setFace] = useState('Blue')
@@ -434,6 +454,49 @@ export default function ReadoutSpecimens({ family, shared }: { family: string; s
               cells: { id: target.id, kind: target.kind.toUpperCase(), x: target.point.x, y: target.point.y, value: target.value }
             }))}
             om={{ header: om.Header !== false, rules: om.Rules }} />
+        </div>
+      </>}
+      {family === 'Chart' && <>
+        <Choices axis="Plot" values={['Line', 'Stepped', 'Filled']} value={plotted} onValueChange={setPlotted} />
+        <ReadoutChrome omKeys={['Legend', 'Scale', 'Axis', 'Grid', 'Threshold']} om={om} onOmChange={setOm} />
+        <div className="demo-ReadoutSpecimens specimen">
+          <Chart label="Throughput" series={load} plot={plotted.toLowerCase() as 'line' | 'stepped' | 'filled'} width={230} height={90} range={[-48, 0]}
+            cursor={read} onCursorChange={setRead} format={n => n.toFixed(0)}
+            om={{
+              legend: om.Legend !== false, scale: om.Scale !== false && { ticks: [0, 50, 100] }, axis: om.Axis !== false && { ticks: [-48, -24, 0] },
+              grid: om.Grid !== false, threshold: om.Threshold ? 80 : undefined
+            }} />
+        </div>
+      </>}
+      {family === 'Waveform' && <>
+        <Choices axis="Range" values={['Whole', 'Selected']} value={part} onValueChange={setPart} />
+        <div className="demo-ReadoutSpecimens specimen">
+          <Waveform samples={clip} duration={60} position={shared.playhead} selection={part === 'Selected' ? shared.loop : undefined} data-range={part.toLowerCase()} />
+        </div>
+      </>}
+      {family === 'Heatmap' && <>
+        <Choices axis="Tone" values={faces} value={heat} onValueChange={setHeat} />
+        <ReadoutChrome omKeys={['Labels', 'Key']} om={om} onOmChange={setOm} />
+        <div className="demo-ReadoutSpecimens specimen">
+          <Heatmap label="Traffic by hour" rows={traffic} columns={hours} tone={heat.toLowerCase() as Face} cell={18}
+            om={{ labels: om.Labels !== false, columns: 2, key: om.Key }} />
+        </div>
+      </>}
+      {family === 'Alert' && <>
+        <Choices axis="Level" values={['Info', 'Good', 'Warn', 'Error']} value={level} onValueChange={next => setLevel(next as keyof typeof messages)} />
+        <ReadoutChrome omKeys={['Dismiss']} om={om} onOmChange={setOm} />
+        <div className="demo-ReadoutSpecimens specimen">
+          <Alert title={messages[level][0]} level={level.toLowerCase() as 'info'} onDismiss={om.Dismiss ? () => setOm({}) : undefined}>{messages[level][1]}</Alert>
+        </div>
+      </>}
+      {family === 'Dialog' && <>
+        <Choices axis="Tone" values={['Neutral', 'Danger']} value={mood} onValueChange={setMood} />
+        <div className="demo-ReadoutSpecimens specimen">
+          <Button action="OPEN DIALOG" onClick={() => setAsking(true)} />
+          <Dialog title="CLEAR THE LOG" open={asking} onOpenChange={setAsking} tone={mood.toLowerCase() as 'neutral'}
+            actions={<><Button action="KEEP" onClick={() => setAsking(false)} /><Button action="CLEAR" onClick={() => setAsking(false)} /></>}>
+            All 6 entries will be removed.
+          </Dialog>
         </div>
       </>}
     </div>

@@ -1,0 +1,36 @@
+.tt--piano.tt-Piano { position: relative; flex: none; height: var(--tall); touch-action: none; user-select: none; }
+[data-part="key"].tt-Piano {
+  appearance: none;
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: calc(var(--cell) - 1px);
+  height: 100%;
+  margin: 0;
+  padding: 0 0 2px;
+  border: 1px solid var(--tt-paper);
+  border-radius: 0;
+  background: var(--tt-paper);
+  color: var(--tt-ink);
+  font: inherit;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+[data-part="key"].tt--black.tt-Piano {
+  z-index: 1;
+  width: calc(round(var(--cell) * .6, 1px) + 1px);
+  height: 60%;
+  border-color: var(--tt-muted);
+  background: var(--tt-ink);
+}
+@media (hover: hover) {
+  [data-part="key"].tt-Piano:enabled:hover { border-color: var(--tt-blue); }
+}
+[data-part="key"].tt--active.tt-Piano { border-color: var(--tt-pink); background: var(--tt-pink); }
+[data-part="key"].tt-Piano:focus-visible { outline: 1px solid var(--tt-blue); outline-offset: -3px; }
+.tt--disabled.tt-Piano { opacity: .44; }
+.tt--disabled.tt-Piano [data-part="key"]:where(.tt-Piano) { cursor: default; }
+@media (forced-colors: active) { [data-part="key"].tt-Piano { forced-color-adjust: none; } }

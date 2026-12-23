@@ -49,6 +49,16 @@
 @import './readouts/Spectrum.css';
 @import './readouts/Log.css';
 @import './readouts/Table.css';
+@import './signals/Tabs.css';
+@import './signals/Tree.css';
+@import './signals/CommandMenu.css';
+@import './signals/Piano.css';
+@import './signals/Envelope.css';
+@import './readouts/Chart.css';
+@import './readouts/Waveform.css';
+@import './readouts/Heatmap.css';
+@import './readouts/Alert.css';
+@import './readouts/Dialog.css';
 @import './readouts/Controls.css';
 @import './readouts/FrequencyTag.css';
 @import './parallax/ParallaxContext.css';

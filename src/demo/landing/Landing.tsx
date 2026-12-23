@@ -145,6 +145,7 @@ export default function Landing() {
         <nav className="demo-Landing line">
           <a className="demo-Landing" href="#catalog">CATALOG</a>
           <a className="demo-Landing" href="#recipes">RECIPES</a>
+          <a className="demo-Landing" href="#templates">TEMPLATES</a>
           <a className="demo-Landing" href="#parallax">PARALLAX</a>
           <a className="demo-Landing" href="https://www.figma.com/design/tuosG9NRmJjFBGFJ4oTAMQ" rel="noopener">FIGMA</a>
           <a className="demo-Landing" href="https://github.com/Mario-SO/totemui-react" rel="noopener">GITHUB</a>
