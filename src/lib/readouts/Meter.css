@@ -1,0 +1,40 @@
+.meter.tt-Meter { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.vertical.tt-Meter { flex-direction: row; }
+meter.tt-Meter { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.rail.tt-Meter, .gutter.tt-Meter { position: relative; width: 181px; height: 10px; }
+.vertical.tt-Meter .rail:where(.tt-Meter), .vertical.tt-Meter .gutter:where(.tt-Meter) { width: 10px; height: 181px; }
+.gutter.tt-Meter { height: 6px; }
+.vertical.tt-Meter .gutter:where(.tt-Meter) { width: 6px; }
+[data-part="peak"].tt-Meter {
+  position: absolute;
+  display: flex;
+  left: clamp(0px, var(--pos) - 5px, 171px);
+  transform: rotate(180deg);
+}
+.vertical.tt-Meter [data-part="peak"]:where(.tt-Meter) {
+  left: -2px;
+  top: clamp(2px, 177px - var(--pos), 173px);
+  transform: rotate(90deg);
+}
+/* Only the alpha of the exported segments is fixed. Clip the full checker to the live reading. */
+[data-part="track"].tt-Meter { position: absolute; inset: 0; background: var(--tt-line); }
+[data-part="level"].tt-Meter {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(transparent 0 25%, var(--tt-blue) 25% 50%) 0 0 / 2px 2px;
+  clip-path: inset(0 calc(181px - var(--length)) 0 0);
+}
+.vertical.tt-Meter [data-part="level"]:where(.tt-Meter) { clip-path: inset(calc(181px - var(--length)) 0 0); }
+[data-part="threshold"].tt-Meter {
+  position: absolute;
+  background: var(--tt-red);
+  left: min(179px, var(--pos));
+  width: 2px;
+  height: 10px;
+}
+.vertical.tt-Meter [data-part="threshold"]:where(.tt-Meter) {
+  left: 0;
+  bottom: min(179px, var(--pos));
+  width: 10px;
+  height: 2px;
+}

@@ -1,0 +1,14 @@
+.compass.demo-Direction {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 254px;
+  height: 192px;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.compass.compact.demo-Direction { width: max-content; height: auto; }
+.compass.demo-Direction:focus-visible { outline: 1px solid var(--tt-blue); }
+.compass.demo-Direction img { pointer-events: none; }
+.slot.demo-Direction { position: absolute; display: grid; width: 0; height: 0; place-content: center; }

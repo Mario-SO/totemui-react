@@ -1,0 +1,3 @@
+[data-parallax-layer].tt-Layer:not([data-interactive]) {
+  pointer-events: none;
+}

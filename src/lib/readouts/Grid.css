@@ -1,0 +1,25 @@
+.grid.tt-Grid { display: flex; align-items: flex-start; gap: 20px; --tt-label-tracking: 1px; }
+[data-part="plot"].tt-Grid { position: relative; width: 128px; height: 128px; overflow: hidden; }
+[data-part="perimeter"].tt-Grid { position: absolute; inset: 0; border: 1px solid var(--tt-line); }
+img.tt-Grid, svg.tt-Grid { position: absolute; inset: 0; }
+[data-part="axes"].tt-Grid::before, [data-part="axes"].tt-Grid::after {
+  content: '';
+  position: absolute;
+  background: var(--tt-muted);
+}
+[data-part="axes"].tt-Grid::before { inset: 64px 0 auto; height: 1px; }
+[data-part="axes"].tt-Grid::after { inset: 0 auto 0 64px; width: 1px; }
+.mark.tt-Grid { display: flex; position: absolute; top: 64px; left: 64px; transform: translate(-50%, -50%); }
+[data-part="quadrants"].tt-Grid {
+  position: absolute;
+  inset: 4px 5px;
+  display: grid;
+  grid-template-columns: auto auto;
+  place-content: space-between;
+}
+.readings.tt-Grid { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; position: relative; }
+[data-display="both"].tt-Grid .readings:where(.tt-Grid) { padding-top: 39px; }
+[data-part="system"].tt-Grid { position: absolute; top: 8px; left: 0; display: flex; }
+.pair.tt-Grid, .axis.tt-Grid, [data-part="distance"].tt-Grid { display: flex; align-items: center; gap: 4px; }
+.pair.tt-Grid { gap: 12px; }
+.axis.tt-Grid { gap: 2px; }

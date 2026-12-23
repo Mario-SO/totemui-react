@@ -1,0 +1,68 @@
+.stack.tt-OptionRow, .stack.tt-OptionRow > div:where(.tt-OptionRow) {
+  display: flex;
+  gap: 6px;
+}
+.stack.tt-OptionRow { flex-direction: column; align-items: flex-start; }
+[data-part].tt-OptionRow:empty { display: none; }
+
+button.tt-OptionRow {
+  appearance: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: var(--tt-option-width, 165px);
+  height: 30px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  color: var(--tt-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.option.tt-OptionRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  overflow: clip;
+  padding-top: 4px;
+}
+
+.option.tt-OptionRow > span:where(.tt-OptionRow):first-child { display: flex; }
+
+[data-part="name"].tt-OptionRow {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: relative;
+  top: 1px;
+}
+
+button[aria-pressed="true"].tt-OptionRow { color: var(--tt-paper); }
+@media (hover: hover) {
+  button.tt-OptionRow:enabled:hover:where(:where(.tt-OptionRow):not(:focus-visible)) {
+    color: var(--tt-paper);
+    background: var(--tt-panel);
+  }
+}
+button.tt-OptionRow:focus-visible {
+  outline: 1px solid var(--tt-blue);
+  outline-offset: -1px;
+  padding: 5px 9px;
+}
+button.tt-OptionRow:enabled:active {
+  outline: none;
+  padding: 5px 8px 4px 10px;
+  color: var(--tt-blue);
+  background: var(--tt-panel);
+  box-shadow: inset 2px 0 var(--tt-blue);
+}
+button.tt-OptionRow:disabled { filter: opacity(44%); cursor: default; }

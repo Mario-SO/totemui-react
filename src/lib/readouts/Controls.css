@@ -1,0 +1,53 @@
+[data-part="inline"].tt-Controls, [data-part="panel"].tt-Controls {
+  color: var(--tt-muted);
+  white-space: nowrap;
+  letter-spacing: .875px;
+}
+
+[data-part="inline"].tt-Controls {
+  display: grid;
+  grid-template-columns: minmax(59px, max-content) minmax(35px, max-content) minmax(48px, max-content);
+  gap: 4px;
+  height: 15px;
+  box-sizing: border-box;
+  padding-top: 1px;
+}
+
+[data-part="inline"].tt-Controls [data-part="motion"]:where(.tt-Controls) { letter-spacing: 1px; }
+
+[data-part="panel"].tt-Controls {
+  box-sizing: border-box;
+  min-width: 180px;
+  border: 1px solid var(--tt-line);
+  background: var(--tt-ink);
+  padding: 4px;
+  margin-bottom: 1px;
+}
+
+[data-part="tab"].tt-Controls {
+  background: var(--tt-paper);
+  color: var(--tt-ink);
+  padding: 1px 2px;
+  line-height: 11px;
+}
+
+dl.tt-Controls { margin: 11px 0 0; }
+dl.tt-Controls > div:where(.tt-Controls) {
+  position: relative;
+  border: 1px solid var(--tt-line);
+  padding: 9px 4px 6px;
+}
+dl.tt-Controls > div:where(.tt-Controls) + div:where(.tt-Controls) { margin-top: 11px; }
+dl.tt-Controls > div:where(.tt-Controls):last-child { margin-top: 10px; }
+
+dt.tt-Controls {
+  position: absolute;
+  top: -8px;
+  left: 4px;
+  padding: 0 2px;
+  line-height: 15px;
+  height: 13px;
+  background: var(--tt-ink);
+}
+dl.tt-Controls > div:where(.tt-Controls):last-child dt:where(.tt-Controls) { top: -7px; }
+dd.tt-Controls { margin: 0; position: relative; top: 1px; }

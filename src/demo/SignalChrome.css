@@ -1,0 +1,11 @@
+.chrome.demo-SignalChrome { display: grid; gap: 4px; width: 100%; max-width: 100%; justify-items: start; }
+.muted.demo-SignalChrome { color: var(--tt-muted); }
+.chrome.demo-SignalChrome .om { justify-self: start; }
+.options.demo-SignalChrome {
+  --tt-option-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 0 8px;
+  width: 100%;
+  max-width: 100%;
+}

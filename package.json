@@ -1,0 +1,73 @@
+{
+  "name": "totemui-react",
+  "version": "0.1.0",
+  "description": "UI instrumentation components for React: faders, meters, scopes and readouts in a retro HUD style. A port of TOTEMui for Svelte.",
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "hud",
+    "instrumentation",
+    "midi",
+    "oscilloscope",
+    "totemui"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/Mario-SO/totemui-react#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mario-SO/totemui-react.git"
+  },
+  "bugs": "https://github.com/Mario-SO/totemui-react/issues",
+  "type": "module",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme.css": "./dist/theme.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite --host localhost --port 8824 --strictPort",
+    "check": "tsc --noEmit",
+    "build": "vite build --config vite.lib.config.js && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
+    "build:demo": "vite build --outDir build",
+    "test": "npm run build && node tests/check.mjs && node tests/consumer.mjs",
+    "parity": "node tests/parity.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@rolldown/plugin-babel": "^0.3.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

@@ -1,0 +1,5 @@
+.tracking.demo-Tracking { position: relative; box-sizing: border-box; width: 296px; height: 192px; padding: 32px 0 0 18px; }
+.leaders.demo-Tracking { position: absolute; inset: 0; zoom: .5; pointer-events: none; }
+.leaders.demo-Tracking::after { content:''; position: absolute; inset: 32px auto auto 413px; width: 2px; height: 320px; background: var(--tt-muted); }
+img.demo-Tracking { position: absolute; }
+.tags.demo-Tracking { position: absolute; left: 215px; top: 15px; display: grid; grid-auto-rows: 34px; justify-items: start; align-items: start; }

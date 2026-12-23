@@ -1,0 +1,317 @@
+{
+  "Label": [
+    "Tone=Paper",
+    "Tone=Muted",
+    "Tone=Blue",
+    "Tone=Green",
+    "Tone=Red",
+    "Tone=Pink"
+  ],
+  "Value": [
+    "Style=Inverse",
+    "Style=Plain",
+    "Style=Accent"
+  ],
+  "Marker": [
+    "Shape=Square",
+    "Shape=Tick",
+    "Shape=Dot",
+    "Shape=Diamond",
+    "Shape=Cross",
+    "Shape=Chevron",
+    "Shape=Plus",
+    "Shape=Rise",
+    "Shape=Outline",
+    "Shape=Bar",
+    "Shape=Peak",
+    "Shape=Cap"
+  ],
+  "Scale": [
+    "Layout=Horizontal",
+    "Layout=Vertical"
+  ],
+  "Meter": [
+    "Orientation=Horizontal, Fill=Continuous",
+    "Orientation=Horizontal, Fill=Segmented",
+    "Orientation=Vertical, Fill=Continuous",
+    "Orientation=Vertical, Fill=Segmented"
+  ],
+  "Fader": [
+    "Orientation=Horizontal, State=Default",
+    "Orientation=Horizontal, State=Hover",
+    "Orientation=Horizontal, State=Focus",
+    "Orientation=Horizontal, State=Active",
+    "Orientation=Horizontal, State=Disabled",
+    "Orientation=Vertical, State=Default",
+    "Orientation=Vertical, State=Hover",
+    "Orientation=Vertical, State=Focus",
+    "Orientation=Vertical, State=Active",
+    "Orientation=Vertical, State=Disabled"
+  ],
+  "StateLamp": [
+    "State=On",
+    "State=Off",
+    "State=Selected",
+    "State=Pending"
+  ],
+  "Delta": [
+    "Layout=Inline",
+    "Layout=Stacked"
+  ],
+  "Button": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Switch": [
+    "Position=On, State=Default",
+    "Position=On, State=Hover",
+    "Position=On, State=Focus",
+    "Position=On, State=Active",
+    "Position=On, State=Disabled",
+    "Position=Off, State=Default",
+    "Position=Off, State=Hover",
+    "Position=Off, State=Focus",
+    "Position=Off, State=Active",
+    "Position=Off, State=Disabled"
+  ],
+  "Selector": [
+    "Choice=A, State=Default",
+    "Choice=A, State=Hover",
+    "Choice=A, State=Focus",
+    "Choice=A, State=Active",
+    "Choice=A, State=Disabled",
+    "Choice=B, State=Default",
+    "Choice=B, State=Hover",
+    "Choice=B, State=Focus",
+    "Choice=B, State=Active",
+    "Choice=B, State=Disabled",
+    "Choice=C, State=Default",
+    "Choice=C, State=Hover",
+    "Choice=C, State=Focus",
+    "Choice=C, State=Active",
+    "Choice=C, State=Disabled"
+  ],
+  "OptionRow": [
+    "Selection=Selected, State=Default",
+    "Selection=Selected, State=Hover",
+    "Selection=Selected, State=Focus",
+    "Selection=Selected, State=Active",
+    "Selection=Selected, State=Disabled",
+    "Selection=Unselected, State=Default",
+    "Selection=Unselected, State=Hover",
+    "Selection=Unselected, State=Focus",
+    "Selection=Unselected, State=Active",
+    "Selection=Unselected, State=Disabled"
+  ],
+  "FaceKeys": [
+    "Style=Legend",
+    "Style=Keys",
+    "Style=Inline"
+  ],
+  "Sparkline": [
+    "Plot=Line",
+    "Plot=Stepped",
+    "Plot=Bars",
+    "Plot=Filled"
+  ],
+  "Time": [
+    "Format=Clock",
+    "Format=Relative",
+    "Format=Elapsed",
+    "Format=Remaining"
+  ],
+  "Counter": [
+    "Layout=Inline",
+    "Layout=Stacked"
+  ],
+  "Binding": [
+    "Input=Key, Face=Blue",
+    "Input=Key, Face=Green",
+    "Input=Key, Face=Red",
+    "Input=Key, Face=Pink",
+    "Input=Chord, Face=Blue",
+    "Input=Chord, Face=Green",
+    "Input=Chord, Face=Red",
+    "Input=Chord, Face=Pink",
+    "Input=Gamepad, Face=Blue",
+    "Input=Gamepad, Face=Green",
+    "Input=Gamepad, Face=Red",
+    "Input=Gamepad, Face=Pink",
+    "Input=MIDI, Face=Blue",
+    "Input=MIDI, Face=Green",
+    "Input=MIDI, Face=Red",
+    "Input=MIDI, Face=Pink"
+  ],
+  "DataTag": [
+    "State=Selected",
+    "State=Idle",
+    "State=Pinned"
+  ],
+  "Stepper": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Encoder": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Live": [
+    "State=Live",
+    "State=Held",
+    "State=Offline"
+  ],
+  "TriggerPad": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Playhead": [
+    "Style=Checker",
+    "Style=Solid",
+    "Style=Overlay"
+  ],
+  "TimeAxis": [
+    "Ticks=None",
+    "Ticks=Major"
+  ],
+  "ChatOutput": [
+    "Highlight=Marker, Size=Reading",
+    "Highlight=Marker, Size=Compact",
+    "Highlight=Ink, Size=Reading",
+    "Highlight=Ink, Size=Compact",
+    "Highlight=Off, Size=Reading",
+    "Highlight=Off, Size=Compact"
+  ],
+  "EventLanes": [
+    "Density=Full",
+    "Density=Sparse"
+  ],
+  "Scrubber": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "RangeSelector": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Transport": [
+    "Playback=Paused, State=Default",
+    "Playback=Paused, State=Hover",
+    "Playback=Paused, State=Focus",
+    "Playback=Paused, State=Active",
+    "Playback=Paused, State=Disabled",
+    "Playback=Playing, State=Default",
+    "Playback=Playing, State=Hover",
+    "Playback=Playing, State=Focus",
+    "Playback=Playing, State=Active",
+    "Playback=Playing, State=Disabled",
+    "Playback=Stopped, State=Default",
+    "Playback=Stopped, State=Hover",
+    "Playback=Stopped, State=Focus",
+    "Playback=Stopped, State=Active",
+    "Playback=Stopped, State=Disabled"
+  ],
+  "TextInput": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Grid": [
+    "System=Cartesian, Display=Grid",
+    "System=Polar, Display=Grid",
+    "System=Cartesian, Display=Coordinates",
+    "System=Cartesian, Display=Both",
+    "System=Polar, Display=Coordinates",
+    "System=Polar, Display=Both"
+  ],
+  "MovementTrail": [
+    "Path=Fading",
+    "Path=Solid"
+  ],
+  "Panel": [
+    "TitleStyle=Tab",
+    "TitleStyle=Caption"
+  ],
+  "Callout": [
+    "Accent=Neutral",
+    "Accent=Signal",
+    "Accent=Secondary"
+  ],
+  "XYPad": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Chip": [
+    "Style=Inverse",
+    "Style=Plain",
+    "Style=Accent"
+  ],
+  "WheelSlot": [
+    "State=Selected, Edge=Square",
+    "State=Selected, Edge=Notched",
+    "State=Idle, Edge=Square",
+    "State=Idle, Edge=Notched"
+  ],
+  "Blip": [
+    "Kind=Tick",
+    "Kind=Chevron",
+    "Kind=Cross",
+    "Kind=Plus",
+    "Kind=Dot",
+    "Kind=Diamond"
+  ],
+  "FrequencyTag": [
+    "State=Selected",
+    "State=Idle",
+    "State=Live"
+  ],
+  "Header": [
+    "Style=Inverse",
+    "Style=Plain"
+  ],
+  "Status": [
+    "Values=Inverse",
+    "Values=Plain",
+    "Values=Accent"
+  ],
+  "Controls": [
+    "Layout=Panel",
+    "Layout=Inline"
+  ],
+  "IdeaWheel": [
+    "Selection=Fork",
+    "Selection=Expand",
+    "Selection=Reframe",
+    "Selection=Branch",
+    "Selection=Hold",
+    "Selection=Cut",
+    "Selection=Cite",
+    "Selection=Synth"
+  ],
+  "Scope": [
+    "Sweep=Scanning",
+    "Sweep=Still"
+  ]
+}

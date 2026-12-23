@@ -1,0 +1,3 @@
+.grid.test-Fixtures { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 20px; }
+#bank.test-Fixtures { display: grid; grid-template-columns: repeat(5, 1fr); }
+#compact.test-Fixtures { display: flex; width: max-content; background: #07070a; }

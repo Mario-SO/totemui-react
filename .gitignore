@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.vite/
+.vercel/
+.consumer-*/
+*.tgz
+.DS_Store
+.env*
+.screenshots/

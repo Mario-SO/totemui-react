@@ -1,0 +1,2 @@
+.channel.demo-Channel { width: 296px; height: 112px; display: flex; align-items: center; justify-content: center; gap: 36px; }
+.stack.demo-Channel { display: grid; width: 73px; gap: 3px; justify-items: center; }

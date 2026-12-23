@@ -1,0 +1,93 @@
+.scrubber.tt-Scrubber, .group.tt-Scrubber { display: flex; align-items: flex-start; width: 181px; }
+.scrubber.tt-Scrubber { flex-wrap: wrap; gap: 6px 12px; --tt-label-tracking: 1px; }
+.group.tt-Scrubber { flex-direction: column; gap: 2px; }
+[data-part="control"].tt-Scrubber {
+  position: relative;
+  width: 181px;
+  height: 20px;
+  color: var(--tt-muted);
+}
+input.tt-Scrubber {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  appearance: none;
+  cursor: pointer;
+  direction: ltr;
+  touch-action: none;
+}
+input.tt-Scrubber::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; }
+input.tt-Scrubber::-moz-range-thumb { border: 0; width: 1px; height: 1px; }
+input.tt-Scrubber:disabled { cursor: default; }
+.lane.tt-Scrubber {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+[data-part="rail"].tt-Scrubber, [data-part="buffer"].tt-Scrubber {
+  position: absolute;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+[data-part="rail"].tt-Scrubber {
+  inset: 8px 0 7px;
+  background-image: var(--ends), linear-gradient(currentColor, currentColor);
+  background-size: auto, 100% 1px;
+}
+[data-part="control"].tt-Scrubber:not(.active) input:where(.tt-Scrubber):enabled:hover:not(:focus-visible) + .lane:where(.tt-Scrubber) [data-part="rail"]:where(.tt-Scrubber) {
+  background-image: var(--bright-ends), linear-gradient(currentColor, currentColor);
+}
+[data-part="buffer"].tt-Scrubber {
+  box-sizing: border-box;
+  top: 14px;
+  height: 3px;
+  color: var(--tt-blue);
+  border-right: 1px solid;
+}
+[data-part="marker"].tt-Scrubber {
+  position: absolute;
+  top: 5px;
+  height: 10px;
+  width: 0;
+  display: grid;
+  place-content: center;
+}
+[data-part="handle"].tt-Scrubber {
+  --tt-playhead-height: 20px;
+  position: absolute;
+  display: flex;
+  left: calc(var(--offset) - 24px);
+  top: 0;
+}
+input.tt-Scrubber:disabled + .lane:where(.tt-Scrubber) { opacity: .44; }
+input.tt-Scrubber:enabled:focus-visible + .lane:where(.tt-Scrubber) { box-shadow: inset 0 0 0 1px var(--tt-blue); }
+:where(input:where(.tt-Scrubber):enabled:hover:not(:focus-visible)) + .lane.tt-Scrubber {
+  background: var(--tt-panel);
+  color: var(--tt-paper);
+}
+:where(input:where(.tt-Scrubber):enabled:hover:not(:focus-visible)) + .lane.tt-Scrubber::after, .active.tt-Scrubber .lane:where(.tt-Scrubber)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--offset) - 3px);
+  width: 7px;
+  height: 3px;
+  background: var(--tt-paper);
+}
+.active.tt-Scrubber input:where(.tt-Scrubber):enabled + .lane:where(.tt-Scrubber) {
+  color: var(--tt-muted);
+  background: transparent;
+  box-shadow: none;
+}
+.active.tt-Scrubber input:where(.tt-Scrubber):enabled + .lane:where(.tt-Scrubber)::after {
+  left: calc(var(--offset) - 4px);
+  width: 9px;
+  height: 20px;
+  background: linear-gradient(var(--tt-blue), var(--tt-blue)) top / 100% 3px no-repeat,
+    linear-gradient(var(--tt-blue), var(--tt-blue)) center / 1px 100% no-repeat;
+}

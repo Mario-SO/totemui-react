@@ -1,0 +1,7 @@
+kbd.tt-Keycap {
+  flex: none;
+  font: inherit;
+  white-space: pre;
+  color: var(--tt-ink);
+  padding: 5px calc(7px - var(--tt-key-offset, 0px)) 4px calc(7px + var(--tt-key-offset, 0px));
+}

@@ -1,0 +1,51 @@
+.stack.tt-TextInput, .input.tt-TextInput { display: flex; flex-direction: column; align-items: start; gap: 8px; }
+[data-part="label"].tt-TextInput { display: flex; }
+.stack.tt-TextInput > [data-part]:where(.tt-TextInput) { display: flex; align-items: center; gap: 6px; }
+.stack.tt-TextInput > [data-part]:where(.tt-TextInput):empty { display: none; }
+.field.tt-TextInput {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 248px;
+  box-sizing: border-box;
+  padding: 10px;
+  background: var(--tt-ink);
+  border: 1px solid var(--tt-line);
+  cursor: text;
+}
+/* Keep a whole native selection and caret inside the 13 px text row. */
+.line.tt-TextInput { display: flex; flex: 1; min-width: 0; height: 13px; overflow: hidden; }
+input.tt-TextInput {
+  appearance: none;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: none;
+  letter-spacing: inherit;
+  color: inherit;
+  caret-color: var(--tt-blue);
+}
+input.tt-TextInput::selection { color: var(--tt-ink); background: var(--tt-blue); }
+input.tt-TextInput::placeholder { color: var(--tt-muted); opacity: 1; }
+[data-part="status"].tt-TextInput { display: flex; user-select: none; --tt-label-tracking: 1px; }
+@media (hover: hover) {
+  .field.tt-TextInput:hover:has(:where(.tt-TextInput):enabled):not(:focus-within) {
+    background: var(--tt-panel);
+    border-color: var(--tt-muted);
+  }
+}
+.field.tt-TextInput:focus-within { border-color: var(--tt-blue); }
+.field.draft.tt-TextInput { background: var(--tt-panel); }
+.field.tt-TextInput:has(:where(.tt-TextInput):disabled) { opacity: .44; cursor: default; }
+@media (forced-colors: active) {
+  .field.tt-TextInput:focus-within { outline: 1px solid Highlight; }
+}

@@ -1,0 +1,31 @@
+.entry.demo-HelperSpecimens, .field.demo-HelperSpecimens { display: grid; gap: 6px; justify-items: start; min-width: 0; max-width: 100%; }
+.entry.demo-HelperSpecimens [data-catalog-axis] { width: 100%; max-width: 100%; min-width: 0; }
+.field.demo-HelperSpecimens { width: min(220px, 100%); }
+.field.demo-HelperSpecimens .parallax {
+  position: relative;
+  width: 100%;
+  min-height: 88px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+.field.demo-HelperSpecimens [data-parallax-layer]:not([data-interactive]) { position: absolute; inset: 0; }
+.field.demo-HelperSpecimens [data-interactive] { position: relative; }
+.backdrop.demo-HelperSpecimens {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--tt-line);
+  background:
+    linear-gradient(var(--tt-line) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, var(--tt-line) 1px, transparent 1px) 0 0 / 12px 12px;
+  opacity: 0.4;
+}
+.marks.demo-HelperSpecimens { position: absolute; inset: 0; }
+.tick.demo-HelperSpecimens { position: absolute; width: 7px; height: 7px; border: 1px solid var(--tt-pink); }
+.nw.demo-HelperSpecimens { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.ne.demo-HelperSpecimens { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.sw.demo-HelperSpecimens { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.se.demo-HelperSpecimens { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.still.demo-HelperSpecimens, .plate.demo-HelperSpecimens { display: grid; gap: 4px; justify-items: start; }
+.note.demo-HelperSpecimens { margin: 0; color: var(--tt-muted); max-width: 36ch; }
+.trial.demo-HelperSpecimens { color: var(--tt-blue); }
+label.demo-HelperSpecimens { cursor: pointer; }

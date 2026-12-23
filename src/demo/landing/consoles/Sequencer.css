@@ -1,0 +1,43 @@
+@media (min-width: 1200px) {
+  .deck.demo-Sequencer {
+    width: 100%;
+    grid-template-columns: max-content minmax(0, 1fr) 240px 148px;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "steps lanes voice scope"
+      "pads mixer transport mode";
+  }
+}
+.mix-row.demo-Sequencer { flex-wrap: nowrap !important; gap: 2px; max-width: 100%; }
+.cells.demo-Sequencer { --cell: 26px; --voice: 36px; position: relative; display: grid; gap: 1px; width: 100%; }
+.cell-row.demo-Sequencer { display: flex; align-items: center; height: calc(var(--cell) - 1px); }
+.voice.demo-Sequencer { width: var(--voice); flex: none; color: var(--tt-muted); }
+.cell.demo-Sequencer {
+  all: unset; box-sizing: border-box; flex: none; width: calc(var(--cell) - 1px); height: calc(var(--cell) - 1px);
+  margin-right: 1px; border: 1px solid var(--tt-line); cursor: pointer;
+}
+.cell.bar.demo-Sequencer { border-color: var(--tt-muted); }
+.cell.on.demo-Sequencer { background: var(--tt-paper); border-color: var(--tt-paper); }
+.cell.now.demo-Sequencer { outline: 1px solid var(--tt-pink); outline-offset: -1px; }
+.cell.on.now.demo-Sequencer { background: var(--tt-pink); }
+.cell.demo-Sequencer:focus-visible { outline: 1px solid var(--tt-blue); }
+.lamps.demo-Sequencer { height: 12px; margin-top: 2px; }
+.lamp.demo-Sequencer { width: var(--cell); flex: none; display: grid; place-content: center; }
+.track.demo-Sequencer { position: absolute; inset: 0 0 0 var(--voice); overflow: hidden; pointer-events: none; }
+.head.demo-Sequencer { --tt-playhead-height: calc(5 * var(--cell) + 14px); --tt-playhead-now-left: 28px; position: absolute; top: 0; }
+.encoders.demo-Sequencer { max-width: 100%; }
+.channel.demo-Sequencer { gap: 1px; }
+.stack.demo-Sequencer { display: grid; }
+.stack.demo-Sequencer > * { grid-area: 1 / 1; }
+.depth.demo-Sequencer {
+  width: 128px; height: 128px;
+  background: repeating-linear-gradient(90deg, var(--tt-line) 0 1px, transparent 1px 16px); opacity: .35;
+}
+.patch.demo-Sequencer {
+  display: grid; grid-template-columns: 1fr; gap: 2px; width: 100%; margin-top: 4px;
+}
+.patch.demo-Sequencer [data-totem="Chip"] { width: 100%; }
+.patch.demo-Sequencer .chip { min-width: 0; width: 100%; gap: 10px; }
+@media (max-width: 599px) {
+  .cells.demo-Sequencer { --cell: 15px; --voice: 36px; }
+}

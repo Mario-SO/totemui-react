@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="181" viewBox="0 0 20 181" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Control">
+<rect id="Rail" x="10" width="1" height="181" fill="#8A8A92"/>
+<path id="End stops" d="M8 180H13V181H8V180ZM8 0H13V1H8V0Z" fill="#8A8A92"/>
+<path id="Diamond" d="M4 54H5V55H4V54ZM5 53H6V56H5V53ZM6 52H7V57H6V52ZM7 51H8V58H7V51ZM8 50H9V59H8V50ZM9 49H10V60H9V49ZM10 48H11V61H10V48ZM11 49H12V60H11V49ZM12 50H13V59H12V50ZM13 51H14V58H13V51ZM14 52H15V57H14V52ZM15 53H16V56H15V53ZM16 54H17V55H16V54Z" fill="#ECEBE6"/>
+</g>
+</svg>

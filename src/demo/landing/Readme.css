@@ -1,0 +1,115 @@
+article.demo-Readme {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(100%, 68ch)) minmax(0, 1fr);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(68ch * var(--demo-scale));
+  margin: 4rem auto 5rem;
+  padding-inline: clamp(0px, calc(1.25rem - 2vw), 1rem);
+  font: 1rem/1.65 var(--tt-font);
+  letter-spacing: normal;
+  -webkit-font-smoothing: auto;
+  overflow-wrap: anywhere;
+  color: #c6c6ca;
+}
+article.demo-Readme > * { grid-column: 2; min-width: 0; max-width: 100%; }
+h1.demo-Readme, h2.demo-Readme {
+  margin: 0;
+  color: var(--tt-paper);
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+h1.demo-Readme { font-size: clamp(1.75rem, 5vw, 2.125rem); margin-bottom: 1.25rem; }
+h2.demo-Readme { font-size: clamp(1.25rem, 3.5vw, 1.5rem); margin: 3.5rem 0 1rem; }
+p.demo-Readme { margin: 0; text-wrap: pretty; }
+p.note.demo-Readme + p.note:where(.demo-Readme) { margin-top: 1rem; }
+article pre + p.note { margin-top: 1rem; }
+mark.demo-Readme { background: transparent; color: var(--face); }
+mark.marker.demo-Readme {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.25;
+  color: var(--tt-ink);
+  background: var(--face);
+  box-shadow: 2px 0 var(--face), -2px 0 var(--face);
+}
+.catalog.demo-Readme {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin: 3.5rem auto 0;
+  align-items: center;
+  gap: 14px;
+  color: var(--tt-paper);
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+.catalog.demo-Readme::before, .catalog.demo-Readme::after {
+  content: '';
+  width: 10px;
+  height: 26px;
+  border-block: 2px solid var(--tt-blue);
+}
+.catalog.demo-Readme::before { border-left: 2px solid var(--tt-blue); }
+.catalog.demo-Readme::after { border-right: 2px solid var(--tt-blue); }
+.catalog.demo-Readme [data-totem=Marker] { zoom: 2; }
+.catalog.demo-Readme:hover, .catalog.demo-Readme:focus-visible { color: var(--tt-blue); }
+.catalog.demo-Readme:focus-visible { outline: 1px solid; outline-offset: 4px; }
+figure.demo-Readme {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: calc(1.5rem / var(--demo-scale)) 0 calc(2.5rem / var(--demo-scale));
+  zoom: var(--demo-scale);
+  container: example / inline-size;
+}
+.example.demo-Readme,.hud.demo-Readme {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+}
+.example.demo-Readme {
+  gap: 20px 32px;
+  --tt-option-width: 64px;
+  font: 11px/13px var(--tt-font);
+  letter-spacing: 1px;
+  color:var(--tt-paper);
+}
+.stack.demo-Readme { display:grid; gap:6px; justify-items:start; }
+.parallax-demo.demo-Readme { width:min(220px,100%); }
+.parallax-demo.demo-Readme .stack:where(.demo-Readme) { position:relative; }
+.parallax-demo.demo-Readme .parallax {
+  position:relative; min-height:72px; padding:10px; box-sizing:border-box;
+}
+.parallax-demo.demo-Readme [data-parallax-layer]:not([data-interactive]) { position:absolute; inset:0; }
+.parallax-demo.demo-Readme [data-interactive] { position:relative; }
+.backdrop.demo-Readme {
+  position:absolute; inset:0; border:1px solid var(--tt-line);
+  background:
+    linear-gradient(var(--tt-line) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, var(--tt-line) 1px, transparent 1px) 0 0 / 12px 12px;
+  opacity:.4;
+}
+.bindings.demo-Readme,.pair.demo-Readme { display:grid; align-items:center; justify-items:center; }
+.bindings.demo-Readme { grid-template-columns:auto repeat(4,64px); gap:6px 10px; }
+.bindings.demo-Readme > [data-totem=Label] { justify-self:start; }
+.pair.demo-Readme { grid-template-columns:repeat(3,auto); gap:12px 24px; }
+.toggles.demo-Readme { --tt-option-width:128px; display:grid; }
+@container example (width < 433px) {
+  .example.demo-Readme:has(.flow:where(.demo-Readme)) { flex-direction:column; gap:10px; }
+  .flow.demo-Readme { transform:rotate(90deg); }
+  .example.demo-Readme { gap:16px 10px; }
+  .bindings.demo-Readme { grid-template-columns:repeat(4,64px); gap:4px; }
+  .bindings.demo-Readme > [data-totem=Label] { grid-column:1/-1; margin-top:8px; }
+  .pair.demo-Readme { column-gap:12px; }
+  .hud.demo-Readme { width:100%; }
+}
+@container example (width < 270px) {
+  .example.demo-Readme { overflow-x:auto; justify-content:safe center; }
+  .example.demo-Readme > *, .hud.demo-Readme > * { flex-shrink:0; }
+  .hud.demo-Readme { justify-content:safe center; }
+}

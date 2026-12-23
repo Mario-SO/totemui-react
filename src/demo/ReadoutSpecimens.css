@@ -1,0 +1,42 @@
+.entry.demo-ReadoutSpecimens, .specimen.demo-ReadoutSpecimens { display: grid; gap: 6px; justify-items: start; min-width: 0; max-width: 100%; }
+.entry.demo-ReadoutSpecimens [data-catalog-axis] { width: 100%; max-width: 100%; min-width: 0; }
+.entry.demo-ReadoutSpecimens [data-catalog-axis] [data-totem="Selector"] {
+  display: grid !important;
+  grid-template-areas: "core" !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto !important;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  justify-items: start;
+}
+.entry.demo-ReadoutSpecimens [data-catalog-axis] [data-part="core"],
+.entry.demo-ReadoutSpecimens [data-catalog-axis] .selector,
+.entry.demo-ReadoutSpecimens [data-catalog-axis] [role="radiogroup"] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.entry.demo-ReadoutSpecimens [data-catalog-axis] [data-part="core"] { grid-area: core; }
+.entry.demo-ReadoutSpecimens [data-catalog-axis] .selector { align-items: start; }
+.entry.demo-ReadoutSpecimens [data-catalog-axis] [role="radiogroup"] {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.time-format.demo-ReadoutSpecimens { min-width: 0; max-width: 100%; }
+.specimen.demo-ReadoutSpecimens [data-totem="FaceKeys"] .expanded {
+  width: max-content;
+  max-width: 100%;
+}
+.specimen.demo-ReadoutSpecimens [data-totem="FaceKeys"] [data-part="legend"] {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.strip.demo-ReadoutSpecimens { position: relative; width: 180px; min-height: 64px; }
+.reference.demo-ReadoutSpecimens { width: 180px; height: 8px; background: var(--tt-line, #333); }
+.playhead-at.demo-ReadoutSpecimens { position: absolute; top: 0; left: calc(var(--at) * 1%); transform: translateX(-50%); }
+.chat.demo-ReadoutSpecimens { width: min(392px, 100%); max-width: 100%; container-type: inline-size; }
+.chat.reading.demo-ReadoutSpecimens { width: min(768px, 100%); }
+.chat.demo-ReadoutSpecimens [data-totem="ChatOutput"] { --tt-chat-width: min(392px, 100cqi); }
+.chat.reading.demo-ReadoutSpecimens [data-totem="ChatOutput"] { --tt-chat-width: min(768px, 100cqi); }

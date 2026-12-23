@@ -1,0 +1,9 @@
+.strip.demo-ChannelStrip { display: flex; flex-wrap: wrap; align-items: start; gap: 24px 32px; --tt-label-tracking: 1px; }
+@media (min-width: 776px) {
+  .strip.demo-ChannelStrip { flex-wrap: nowrap; }
+}
+.gain.demo-ChannelStrip, .monitor.demo-ChannelStrip, .level.demo-ChannelStrip { display: grid; gap: 8px; justify-items: start; }
+.monitor.demo-ChannelStrip { gap: 24px; }
+.level.demo-ChannelStrip { gap: 4px; }
+.reading.demo-ChannelStrip { display: flex; align-items: start; gap: 4px; }
+.reading.demo-ChannelStrip [data-totem="Value"] { margin-top: 6px; }

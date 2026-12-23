@@ -1,0 +1,24 @@
+[data-totem].tt-Frame {
+  display: inline-grid;
+  vertical-align: middle;
+  grid-template-areas:
+    "above above above"
+    "leading core trailing"
+    "below below below";
+  grid-template-columns: auto max-content auto;
+  align-items: center;
+  justify-items: start;
+  color: var(--tt-paper);
+  font: 400 11px/13px var(--tt-font);
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  text-rendering: geometricPrecision;
+  letter-spacing: 1px;
+}
+
+[data-part="core"].tt-Frame { grid-area: core; display: flex; align-items: center; }
+[data-part="above"].tt-Frame { grid-area: above; margin-bottom: var(--tt-gap); }
+[data-part="below"].tt-Frame { grid-area: below; margin-top: var(--tt-gap); }
+[data-part="leading"].tt-Frame { grid-area: leading; margin-inline-end: var(--tt-gap); }
+[data-part="trailing"].tt-Frame { grid-area: trailing; margin-inline-start: var(--tt-gap); }
+[data-part].tt-Frame:empty { display: none; }

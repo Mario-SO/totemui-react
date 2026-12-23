@@ -1,0 +1,23 @@
+@import './components.css';
+
+@font-face {
+  font-family: 'Departure Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/DepartureMono-Regular.woff2') format('woff2');
+}
+
+:root {
+  --tt-font: 'Departure Mono', monospace;
+  --tt-ink: #07070a;
+  --tt-panel: #101015;
+  --tt-line: #3c3c44;
+  --tt-muted: #8a8a92;
+  --tt-paper: #ecebe6;
+  --tt-blue: #7aa8ff;
+  --tt-green: #3ee0a8;
+  --tt-red: #ff5c5c;
+  --tt-pink: #f08ccc;
+  --tt-gap: 8px;
+}

@@ -1,0 +1,25 @@
+.choices.demo-Choices { min-width: 0; width: 100%; max-width: 100%; }
+.choices.demo-Choices [data-totem="Selector"] {
+  display: grid !important;
+  grid-template-areas: "core" !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto !important;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  justify-items: start;
+}
+.choices.demo-Choices [data-part="core"],
+.choices.demo-Choices .selector,
+.choices.demo-Choices [role="radiogroup"] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.choices.demo-Choices [data-part="core"] { grid-area: core; }
+.choices.demo-Choices .selector { align-items: start; }
+.choices.demo-Choices [role="radiogroup"] {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}

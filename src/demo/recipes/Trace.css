@@ -1,0 +1,5 @@
+.trace.demo-Trace { display: grid; width: 174px; gap: 2px; --tt-label-tracking: 1px; }
+.row.demo-Trace { display: flex; align-items: start; gap: 6px; }
+.row.demo-Trace:first-child [data-totem="Label"]:first-child { margin-right: 6px; }
+.row.demo-Trace .excerpt { min-width: 0; display: block; }
+.row.demo-Trace .excerpt [data-part="text"] { white-space: pre-wrap; overflow-wrap: anywhere; }

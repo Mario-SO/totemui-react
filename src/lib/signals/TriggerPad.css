@@ -1,0 +1,71 @@
+.stack.tt-TriggerPad, .timing.tt-TriggerPad, [data-part="pressure"].tt-TriggerPad { display: flex; flex-direction: column; align-items: start; }
+.stack.tt-TriggerPad { gap: 12px; }
+.row.tt-TriggerPad { display: flex; align-items: center; gap: 8px; }
+.timing.tt-TriggerPad { gap: 6px; margin-left: 8px; }
+.timing.tt-TriggerPad:empty { display: none; }
+[data-part="pressure"].tt-TriggerPad { gap: 4px; --tt-label-tracking: 1px; }
+.level.tt-TriggerPad { display: flex; align-items: start; gap: 4px; }
+.level.tt-TriggerPad [data-totem="Meter"] { margin-top: 2px; }
+
+button.tt-TriggerPad {
+  position: relative;
+  appearance: none;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+[data-part="face"].tt-TriggerPad {
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  width: 54px;
+  height: 54px;
+  background: var(--tt-panel);
+  box-shadow: inset 0 0 0 1px var(--tt-line), 0 2px var(--tt-line);
+}
+[data-part="face"].tt-TriggerPad::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--art, var(--corners)) center / contain no-repeat;
+}
+[data-part="face"].tt-TriggerPad span:where(.tt-TriggerPad) {
+  display: block;
+  margin: 21px 3px 0;
+  position: relative;
+  left: 0.5px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+@media (hover: hover) {
+  button.tt-TriggerPad:enabled:hover:where(:where(.tt-TriggerPad):not(:focus-visible, [data-active="true"])) {
+    background: var(--tt-panel);
+    color: var(--tt-pink);
+  }
+  button.tt-TriggerPad:enabled:hover:where(:where(.tt-TriggerPad):not(:focus-visible)) [data-part="face"]:where(.tt-TriggerPad) {
+    --art: var(--hover);
+  }
+}
+button.tt-TriggerPad:focus-visible { outline: 1px solid var(--tt-pink); outline-offset: -1px; }
+button[data-active="true"].tt-TriggerPad { outline: none; }
+button[data-active="true"].tt-TriggerPad [data-part="face"]:where(.tt-TriggerPad) {
+  top: 6px;
+  background: var(--tt-pink);
+  box-shadow: none;
+  color: var(--tt-ink);
+}
+button[data-active="true"].tt-TriggerPad [data-part="face"]:where(.tt-TriggerPad)::before { display: none; }
+button.tt-TriggerPad:disabled { filter: opacity(44%); cursor: default; }

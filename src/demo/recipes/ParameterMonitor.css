@@ -1,0 +1,4 @@
+.parameter.demo-ParameterMonitor { display: grid; justify-items: start; gap: 8px; --tt-label-tracking: 1px; }
+.parameter.demo-ParameterMonitor > div:where(.demo-ParameterMonitor) { display: flex; align-items: center; gap: 4px; }
+.parameter.demo-ParameterMonitor [data-totem=Label]:first-child { align-self: start; }
+.parameter.demo-ParameterMonitor [data-totem=Delta] { margin-left: 12px; }

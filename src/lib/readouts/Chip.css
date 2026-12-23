@@ -1,0 +1,12 @@
+.chip.tt-Chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 144px;
+  height: 15px;
+  --tt-label-tracking: .75px;
+}
+
+.chip.tt-Chip [data-totem="Value"] {
+  margin-top: 1px;
+}

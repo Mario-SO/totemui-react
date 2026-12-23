@@ -1,0 +1,23 @@
+pre.demo-Code {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 1rem 0 1.5rem;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--tt-line);
+  background: var(--tt-panel);
+  font: 13px/1.5 var(--tt-font);
+  color: var(--tt-paper);
+  -webkit-font-smoothing: none;
+}
+code.demo-Code { font: inherit; }
+.keyword.demo-Code, .command.demo-Code { color: var(--tt-pink); }
+.string.demo-Code { color: var(--tt-green); }
+.comment.demo-Code { color: var(--tt-muted); }
+.tag.demo-Code, .component.demo-Code { color: var(--tt-blue); }
+.attr.demo-Code, .flag.demo-Code { color: var(--tt-red); }
+.number.demo-Code { color: var(--tt-red); }
+.punct.demo-Code { color: var(--tt-muted); }
+.ident.demo-Code, .plain.demo-Code { color: var(--tt-paper); }

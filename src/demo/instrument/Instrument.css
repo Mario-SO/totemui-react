@@ -1,0 +1,14 @@
+#instrument.demo-Instrument {
+  display: grid;
+  grid-template-columns: 296px 296px;
+  justify-content: space-between;
+  gap: 48px 0;
+  margin-top: clamp(60px, 10vh, 112px);
+}
+.heading.demo-Instrument { display: flex; align-items: center; gap: 8px; min-height: 28px; margin-bottom: 8px; }
+h2.demo-Instrument { display: flex; margin: 0 auto 0 0; font:inherit; }
+label.demo-Instrument { display: flex; cursor:pointer; }
+@media (max-width: 775px) {
+  #instrument.demo-Instrument { grid-template-columns: 100%; gap: 36px; margin-top: 36px; }
+  .heading.demo-Instrument { margin-bottom: 6px; }
+}

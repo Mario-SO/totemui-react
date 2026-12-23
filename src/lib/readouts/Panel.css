@@ -1,0 +1,29 @@
+.panel.tt-Panel {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  box-sizing: border-box;
+  min-width: 128px;
+  min-height: 56px;
+  border: 1px solid var(--tt-line);
+  background: var(--tt-ink);
+  padding: 1px;
+}
+
+[data-part="title"].tt-Panel {
+  white-space: pre;
+  line-height: 11px;
+  letter-spacing: .875px;
+  padding-block: 1px;
+  color: var(--tt-muted);
+}
+
+.tab.tt-Panel {
+  padding-inline: 2px;
+  background: var(--tt-paper);
+  color: var(--tt-ink);
+}
+
+[data-part="content"].tt-Panel {
+  margin: 4px 2px 2px;
+}

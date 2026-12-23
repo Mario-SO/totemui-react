@@ -1,0 +1,20 @@
+.status.tt-Status {
+  min-width: 144px;
+}
+
+[data-part="parameters"].tt-Status {
+  display: grid;
+  gap: 2px;
+}
+
+[data-part="footer"].tt-Status {
+  display: grid;
+  gap: 1px;
+  margin-top: 4px;
+  border-top: 1px solid var(--tt-line);
+  letter-spacing: .875px;
+  padding-block: 5px 2px;
+}
+
+[data-part="rate"].tt-Status { color: var(--tt-green); }
+[data-part="depth"].tt-Status { color: var(--tt-muted); }

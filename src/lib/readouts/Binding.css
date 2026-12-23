@@ -1,0 +1,10 @@
+.binding.tt-Binding {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  --tt-label-tracking: 1px;
+}
+
+.caption.tt-Binding { display: flex; padding-bottom: 1px; }
+.caption.tt-Binding:empty { display: none; }
+span.tt-Binding { color: var(--tt-muted); padding-top: 1px; }

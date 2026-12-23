@@ -1,0 +1,68 @@
+.stack.tt-Button { display: flex; flex-direction: column; align-items: start; gap: 6px; }
+.group.tt-Button { display: flex; align-items: center; gap: 8px; }
+[data-part="binding"].tt-Button { padding-bottom: 1px; }
+[data-part="count"].tt-Button, [data-part="last-trigger"].tt-Button { display: flex; gap: 6px; align-items: center; }
+[data-part="target"].tt-Button { min-height: 28px; padding-inline: 16px 1px; }
+[data-part="target"].tt-Button span:where(.tt-Button) {
+  display: block;
+  box-sizing: border-box;
+  min-width: 61px;
+  padding: 0 2px 2px;
+  border: 1px solid var(--tt-muted);
+  background: var(--tt-ink);
+  line-height: 11px;
+  white-space: nowrap;
+}
+
+button.tt-Button {
+  display: flex;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  margin: 0;
+  padding: 3px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[data-part="face"].tt-Button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+
+[data-part="face"].tt-Button > span:where(.tt-Button) { position: relative; top: 1px; }
+[data-part="face"].tt-Button::before, [data-part="face"].tt-Button::after {
+  content: '';
+  width: 6px;
+  height: 15px;
+  background: center / 6px 15px no-repeat;
+}
+[data-part="face"].tt-Button::before { background-image: var(--left, var(--open)); }
+[data-part="face"].tt-Button::after { background-image: var(--right, var(--close)); }
+
+@media (hover: hover) {
+  button.tt-Button:enabled:hover:where(:where(.tt-Button):not(:focus-visible)) [data-part="face"]:where(.tt-Button) {
+    --left: var(--hover-open);
+    --right: var(--hover-close);
+    background: var(--tt-panel);
+    color: var(--tt-pink);
+  }
+}
+
+button.tt-Button:focus-visible { outline: 1px solid var(--tt-pink); outline-offset: -1px; }
+button.tt-Button:enabled:active { outline: none; }
+button.tt-Button:enabled:active [data-part="face"]:where(.tt-Button) {
+  --left: var(--active-open);
+  --right: var(--active-close);
+  background: var(--tt-pink);
+  color: var(--tt-ink);
+  padding-block: 4px 2px;
+}
+button.tt-Button:disabled { filter: opacity(44%); cursor: default; }

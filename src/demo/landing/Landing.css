@@ -1,0 +1,130 @@
+body { margin:0; background:var(--tt-ink); }
+main.demo-Landing {
+  box-sizing:border-box; width:calc(716px * var(--demo-scale) + 12px); max-width:100%; margin:auto;
+  padding:8px 6px; font:11px/13px var(--tt-font); color:var(--tt-paper); letter-spacing:1px;
+  -webkit-font-smoothing:none; --tt-label-tracking:1px; --tt-chat-width:175px; --tt-option-width:62px;
+}
+.line.demo-Landing { display:flex; gap:4px; align-items:center; }
+.spread.demo-Landing { justify-content:space-between; width:100%; }
+.stack.demo-Landing { display:flex; flex-direction:column; gap:2px; align-items:flex-start; }
+header.demo-Landing { margin-bottom:7px; flex-wrap:wrap; }
+.wordmark.demo-Landing { zoom:2; }
+nav.demo-Landing { margin-left:6px; }
+a.demo-Landing { color:inherit; text-decoration:none; }
+a.demo-Landing:hover,a.demo-Landing:focus-visible { color:var(--tt-blue); }
+.settings.demo-Landing { margin-left:auto; gap:8px; }
+.settings.demo-Landing [data-part="inline"] { display:flex; height:auto; padding:0; gap:0; }
+.fps.demo-Landing { position:relative; display:flex; }
+.fps.demo-Landing select {
+  height:27px; padding:1px 27px 0 8px; border-radius:0;
+  background:var(--tt-blue); color:var(--tt-ink); font-size:13px;
+}
+.fps.demo-Landing select:hover, .fps.demo-Landing select:focus-visible { background:var(--tt-paper); }
+.fps.demo-Landing select:focus-visible { outline-offset:2px; }
+.fps.demo-Landing span:where(.demo-Landing) {
+  display:flex; position:absolute; right:10px; top:9px; transform:rotate(90deg);
+  --tt-paper:var(--tt-ink); pointer-events:none;
+}
+.stage.demo-Landing { zoom:var(--demo-scale); container:stage / inline-size; }
+.levels.demo-Landing { width:182px; }
+.sequence.demo-Landing { width:200px; }
+.play.demo-Landing { width:182px; }
+.bank.demo-Landing { gap:4px; align-items:flex-start; }
+.channel.demo-Landing,.pad.demo-Landing { display:grid; justify-items:center; gap:2px; }
+.pair.demo-Landing { gap:1px; }
+.knobs.demo-Landing { gap:5px; }
+.wheel.demo-Landing { align-items:center; }
+.pads.demo-Landing { gap:0; align-items:flex-start; }
+.radar.demo-Landing { display:grid; grid-template-columns:128px auto; gap:3px 6px; align-items:center; }
+.dial.demo-Landing { grid-row:1 / 4; clip-path:inset(1px); }
+.scan.demo-Landing { grid-column:2; grid-row:3; }
+.tag-x.demo-Landing { grid-column:2; grid-row:1; }
+.tag-y.demo-Landing { grid-column:2; grid-row:2; }
+.readings.demo-Landing { --tt-gap:4px; }
+
+@container stage (width >= 406px) {
+  .field.demo-Landing { position:relative; margin-inline:auto; height:520px; }
+  .field.demo-Landing > :where(.demo-Landing) { position:absolute; }
+  .levels.demo-Landing   { left:0; top:0; }
+  .sequence.demo-Landing { left:188px; top:0; }
+  .play.demo-Landing     { left:394px; top:0; }
+  .mix.demo-Landing      { right:0; top:0; }
+  .knobs.demo-Landing    { left:0; top:161px; }
+  .radar.demo-Landing    { left:188px; top:133px; }
+  .position.demo-Landing { left:448px; top:144px; }
+  .wheel.demo-Landing    { left:180px; top:267px; }
+  .spectrum.demo-Landing { left:5px; top:262px; }
+  .values.demo-Landing   { left:0; top:390px; }
+  .stereo.demo-Landing   { left:421px; top:279px; }
+  .timing.demo-Landing   { right:18px; top:247px; }
+  .pads.demo-Landing     { right:0; top:309px; }
+  .readings.demo-Landing { right:22px; top:398px; }
+  .output.demo-Landing   { left:0; top:332px; }
+  .note.demo-Landing     { left:462px; top:440px; }
+}
+@container stage (582px <= width < 714px) {
+  .field.demo-Landing    { max-width:600px; height:666px; }
+  .mix.demo-Landing      { top:280px; }
+  .position.demo-Landing { left:auto; right:16px; top:146px; }
+  .stereo.demo-Landing   { left:200px; top:497px; }
+  .pads.demo-Landing     { left:0; right:auto; top:529px; }
+  .readings.demo-Landing { left:20px; right:auto; top:618px; }
+  .note.demo-Landing     { left:260px; top:537px; }
+  .timing.demo-Landing   { right:0; top:540px; }
+}
+@container stage (406px <= width < 582px) {
+  .field.demo-Landing    { max-width:438px; height:949px; }
+  .sequence.demo-Landing { left:auto; right:8px; }
+  .stereo.demo-Landing   { left:auto; right:15px; top:131px; }
+  .radar.demo-Landing    { left:auto; right:0; top:165px; }
+  .play.demo-Landing     { left:0; top:332px; }
+  .output.demo-Landing   { left:auto; right:23px; top:299px; }
+  .values.demo-Landing   { left:auto; right:31px; top:356px; }
+  .wheel.demo-Landing    { left:0; top:483px; }
+  .position.demo-Landing { left:auto; right:5px; top:490px; }
+  .timing.demo-Landing   { right:30px; top:636px; }
+  .mix.demo-Landing      { top:709px; }
+  .pads.demo-Landing     { left:0; right:auto; top:713px; }
+  .readings.demo-Landing { left:20px; right:auto; top:805px; }
+  .note.demo-Landing     { left:4px; top:856px; }
+}
+@media(max-width:727px) {
+  .marks.demo-Landing { display:none; }
+  header.demo-Landing { margin-bottom:10px; }
+}
+@container stage (width < 406px) {
+  .field.demo-Landing { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px; }
+  .radar.demo-Landing { margin-inline:2px; }
+  .levels.demo-Landing { order:-6; }
+  .mix.demo-Landing { order:-5; }
+  .sequence.demo-Landing { order:-4; }
+  .position.demo-Landing { order:-3; }
+  .play.demo-Landing { order:-2; }
+  .spectrum.demo-Landing { order:-1; }
+}
+@container stage (330px <= width < 406px) {
+  .field.demo-Landing { margin:auto; max-width:372px; justify-content:space-between; row-gap:5px; }
+  .levels.demo-Landing { align-self:flex-start; margin-top:3px; }
+  .output.demo-Landing { order:-5; margin:-62px auto 0 0; }
+  .sequence.demo-Landing { width:200px; }
+  .position.demo-Landing { order:-4; margin-top:6px; }
+  .knobs.demo-Landing { order:-3; }
+  .spectrum.demo-Landing { order:-3; }
+  .radar.demo-Landing { margin:6px auto; }
+  .timing.demo-Landing { order:-2; }
+  .pads.demo-Landing,.note.demo-Landing { margin-inline:auto; }
+  .readings.demo-Landing { order:1; margin-left:auto; }
+}
+@container stage (width < 330px) {
+  .levels.demo-Landing { margin-right:auto; }
+  .sequence.demo-Landing { margin-left:auto; }
+  .position.demo-Landing { order:-5; }
+  .output.demo-Landing { order:-4; }
+  .spectrum.demo-Landing { order:0; }
+  .play.demo-Landing { margin-right:auto; }
+  .radar.demo-Landing { order:-2; }
+}
+@container stage (width < 256px) {
+  .field.demo-Landing { overflow-x:auto; justify-content:safe center; }
+  .field.demo-Landing > :where(.demo-Landing) { flex-shrink:0; }
+}

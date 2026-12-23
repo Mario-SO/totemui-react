@@ -1,0 +1,69 @@
+import { memo, Fragment } from 'react'
+import type { Face, Part, Regions, RootProps } from '../types.js'
+import Frame from '../internal/Frame.js'
+import Keycap from '../internal/Keycap.js'
+import Label, { type LabelProps } from './Label.js'
+import cross from '../assets/b7081df71e62a84f.svg'
+import triangle from '../assets/13e50b63430479ad.svg'
+import circle from '../assets/52b0b5a77bfb806d.svg'
+import square from '../assets/053bec2b28402821.svg'
+
+const symbols = {
+  blue: { src: cross, name: 'Cross' },
+  green: { src: triangle, name: 'Triangle' },
+  red: { src: circle, name: 'Circle' },
+  pink: { src: square, name: 'Square' }
+}
+
+export type BindingReading = Readonly<{
+  input: 'key' | 'chord' | 'gamepad' | 'midi'
+  keys: readonly string[]
+  face: Face
+}>
+export type BindingOM = {
+  channel?: Part<BindingReading, string | LabelProps>
+  action?: Part<BindingReading, string | LabelProps>
+}
+export type BindingProps = RootProps & Regions<BindingReading> & {
+  input: BindingReading['input']
+  keys: readonly string[]
+  face?: Face
+  om?: false | BindingOM
+}
+
+function caption(name: keyof BindingOM, om: BindingProps['om'], reading: BindingReading) {
+  const part = om && om[name]
+  if (!part) return null
+  return (
+    <div className="tt-Binding caption" data-part={name}>
+      {typeof part === 'function' ? part(reading)
+        : <Label tone={name === 'channel' ? 'muted' : 'paper'} {...(typeof part === 'string' ? { text: part } : part)} />}
+    </div>
+  )
+}
+
+function Binding({ input, keys, face = 'blue', om, ...rest }: BindingProps) {
+  const reading: BindingReading = { input, keys, face }
+
+  return (
+    <Frame {...rest} family="Binding" reading={reading} data-input={input} data-face={face}>
+      <div className="tt-Binding binding">
+        {caption('channel', om, reading)}
+        {input === 'gamepad'
+          ? <img className="tt-Binding" src={symbols[face].src} width="22" height="22"
+              alt={keys.join(' ') || symbols[face].name} />
+          : input === 'midi'
+            ? keys.length > 0 && <Keycap text={keys.join(' ')} face={face} />
+            : keys.map((text, index) => (
+              <Fragment key={index}>
+                {input === 'chord' && index > 0 && <span className="tt-Binding">+</span>}
+                <Keycap text={text} face={input === 'chord' && index < keys.length - 1 ? undefined : face} />
+              </Fragment>
+            ))}
+        {caption('action', om, reading)}
+      </div>
+    </Frame>
+  )
+}
+
+export default memo(Binding)

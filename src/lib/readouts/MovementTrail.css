@@ -1,0 +1,3 @@
+.trail.tt-MovementTrail { position: relative; width: 128px; height: 128px; overflow: hidden; }
+svg.tt-MovementTrail, [data-part="grid"].tt-MovementTrail { position: absolute; inset: 0; display: flex; }
+.marker.tt-MovementTrail { position: absolute; display: flex; transform: translate(-50%, -50%); }

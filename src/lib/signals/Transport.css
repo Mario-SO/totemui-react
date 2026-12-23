@@ -1,0 +1,41 @@
+.stack.tt-Transport, [data-part].tt-Transport, .duration.tt-Transport { display: flex; align-items: center; gap: 6px; }
+.stack.tt-Transport { flex-direction: column; align-items: start; --tt-label-tracking: 1px; }
+.square.tt-Transport { width: 7px; height: 7px; background: var(--tt-red); }
+[data-part="control"].tt-Transport { gap: 4px; }
+button.tt-Transport {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.tt-Transport:disabled { filter: opacity(44%); cursor: default; }
+button.tt-Transport:focus-visible { outline: 1px solid var(--tt-blue); outline-offset: -1px; }
+button.tt-Transport:enabled:active { outline: none; }
+.key.tt-Transport { width: 21px; height: 21px; background: var(--normal); }
+.stop.tt-Transport { outline-color: var(--tt-red); }
+.stop.tt-Transport span:where(.tt-Transport) { width: 7px; height: 7px; box-sizing: content-box; border: 1px solid var(--tt-red); }
+.stop.tt-Transport .filled:where(.tt-Transport) { background: var(--tt-red); }
+@media (hover: hover) {
+  button.tt-Transport:enabled:hover:where(:where(.tt-Transport):not(:focus-visible)) .key:where(.tt-Transport) { background-image: var(--hover); }
+  .stop.tt-Transport:enabled:hover:where(:where(.tt-Transport):not(:focus-visible)) span:where(.tt-Transport) { box-shadow: 0 0 0 2px var(--tt-red); }
+}
+button.tt-Transport:enabled:active .key:where(.tt-Transport) { background-image: var(--pressed); }
+.stop.tt-Transport:enabled:active span:where(.tt-Transport) { background: var(--tt-paper); border-color: var(--tt-paper); transform: translateY(1px); }
+
+.separator.tt-Transport { position: relative; top: 1px; color: var(--tt-line); }
+.duration.tt-Transport [data-part="reading"] > img { display: none; }
+[data-part="progress"].tt-Transport { gap: 8px; }
+.segments.tt-Transport {
+  width: 98px;
+  height: 5px;
+  background: linear-gradient(to right, var(--tt-blue) var(--fill), var(--tt-line) var(--fill));
+  mask: repeating-linear-gradient(to right, black 0 8px, transparent 8px 10px);
+}

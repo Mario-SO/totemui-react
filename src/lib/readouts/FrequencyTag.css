@@ -1,0 +1,35 @@
+.tag.tt-FrequencyTag {
+  position: relative;
+  padding: 0 1px 0 16px;
+}
+
+[data-part="leader"].tt-FrequencyTag {
+  position: absolute;
+  inset: 0 auto 0 11px;
+  width: 1px;
+  background: var(--tt-muted);
+}
+
+[data-part="frequency"].tt-FrequencyTag {
+  display: block;
+  box-sizing: border-box;
+  min-width: 53px;
+  height: 15px;
+  padding: 0 1px 0 2px;
+  white-space: pre;
+  letter-spacing: .875px; line-height: 13px;
+  border: 1px solid var(--tt-muted);
+  background: var(--tt-ink);
+}
+
+.selected.tt-FrequencyTag {
+  height: 14px;
+  border: none;
+  color: var(--tt-ink);
+  background: var(--tt-paper);
+}
+
+.live.tt-FrequencyTag {
+  color: var(--tt-green);
+  border-color: currentColor;
+}

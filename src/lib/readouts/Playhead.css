@@ -1,0 +1,62 @@
+.playhead.tt-Playhead {
+  --cursor: 79px;
+  position: relative;
+  width: 144px;
+  height: 56px;
+  overflow: hidden;
+}
+
+.overlay.tt-Playhead {
+  --cursor: 24px;
+  width: 56px;
+  height: var(--tt-playhead-height, 80px);
+  overflow: visible;
+}
+
+[data-part="dither"].tt-Playhead {
+  position: absolute;
+  top: 0;
+  left: calc(var(--cursor) - 24px);
+  width: 24px;
+  height: 100%;
+  background-repeat: repeat-y;
+}
+
+[data-part="cursor"].tt-Playhead {
+  position: absolute;
+  top: 0;
+  left: var(--cursor);
+  width: 1px;
+  height: 100%;
+  background: var(--tt-paper);
+}
+
+[data-part="cursor"].tt-Playhead::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  width: 5px;
+  height: 3px;
+  background: inherit;
+}
+
+[data-part="baseline"].tt-Playhead {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--tt-line);
+}
+
+[data-part="now"].tt-Playhead {
+  position: absolute;
+  top: 2px;
+  left: var(--tt-playhead-now-left, calc(var(--cursor) + 4px));
+  box-sizing: border-box;
+  width: 28px;
+  height: 13px;
+  padding-left: 2px;
+  line-height: 13px;
+  color: var(--tt-ink);
+  background: var(--tt-green);
+}
+.overlay.tt-Playhead [data-part="now"]:where(.tt-Playhead) { letter-spacing: .875px; }

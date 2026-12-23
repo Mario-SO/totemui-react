@@ -1,0 +1,84 @@
+.fader.tt-Fader, .group.tt-Fader, [data-part="output"].tt-Fader {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+}
+.fader.tt-Fader { gap: 6px 12px; --tt-label-tracking: 1px; }
+.fader.tt-Fader:not(.vertical) { width: 181px; flex-flow: row wrap; }
+.group.tt-Fader { gap: 2px; flex: none; }
+.vertical.tt-Fader .group:where(.tt-Fader) { flex-direction: row; }
+[data-part="control"].tt-Fader {
+  position: relative;
+  width: 181px;
+  height: 20px;
+  color: var(--tt-muted);
+  --art: var(--idle);
+}
+.vertical.tt-Fader [data-part="control"]:where(.tt-Fader) { width: 20px; height: 181px; }
+input.tt-Fader {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  appearance: none;
+  cursor: pointer;
+  direction: ltr;
+  touch-action: none;
+}
+input.tt-Fader::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; }
+input.tt-Fader::-moz-range-thumb { border: 0; width: 1px; height: 1px; }
+.vertical.tt-Fader input:where(.tt-Fader) { writing-mode: vertical-lr; direction: rtl; }
+input.tt-Fader:disabled { cursor: default; }
+[data-part="control"].tt-Fader:hover {
+  --art: var(--hover);
+  color: var(--tt-paper);
+  background: var(--tt-panel);
+}
+[data-part="control"].tt-Fader:has(input:where(.tt-Fader):focus-visible) {
+  --art: var(--focus);
+  color: var(--tt-muted);
+  background: transparent;
+  outline: 1px solid var(--tt-pink);
+  outline-offset: -1px;
+}
+[data-part="control"].active.tt-Fader, [data-part="control"].tt-Fader:has(input:where(.tt-Fader):disabled) {
+  --art: var(--active);
+  color: var(--tt-muted);
+  background: transparent;
+  outline: none;
+}
+[data-part="control"].tt-Fader:has(input:where(.tt-Fader):disabled) { --art: var(--disabled); }
+input.tt-Fader:disabled + [data-part="rail"]:where(.tt-Fader) { opacity: .44; }
+[data-part="rail"].tt-Fader, [data-part="handle"].tt-Fader { position: absolute; pointer-events: none; }
+[data-part="rail"].tt-Fader {
+  inset: 8px 0 7px;
+  border-inline: 1px solid;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  mask: linear-gradient(to right, black calc(var(--offset) - 7px), transparent 0 calc(var(--offset) + 8px), black 0);
+}
+.vertical.tt-Fader [data-part="rail"]:where(.tt-Fader) {
+  inset: 0 7px 0 8px;
+  border-inline: 0;
+  border-block: 1px solid;
+  background-size: 1px 100%;
+  mask-image: linear-gradient(to top, black calc(var(--offset) - 7px), transparent 0 calc(var(--offset) + 8px), black 0);
+}
+/* Each 15px crop includes the diamond, its cutout and the rail through its center. */
+[data-part="handle"].tt-Fader {
+  width: 15px;
+  height: 15px;
+  left: calc(var(--offset) - 7px);
+  top: 3px;
+  background: var(--art) -119px -3px no-repeat;
+}
+.vertical.tt-Fader [data-part="handle"]:where(.tt-Fader) {
+  left: 3px;
+  top: auto;
+  bottom: calc(var(--offset) - 7px);
+  background-position: -3px -47px;
+}

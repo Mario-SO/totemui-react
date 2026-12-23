@@ -1,0 +1,37 @@
+[data-part="plot"].tt-Scope {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  overflow: hidden;
+  background: var(--tt-ink);
+  --tt-gap: 0px;
+}
+[data-part="plot"].tt-Scope::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--tt-line);
+  pointer-events: none;
+}
+svg.tt-Scope { position: absolute; inset: 0; }
+img.tt-Scope { position: absolute; inset: 1px; image-rendering: pixelated; }
+[data-part="blip"].tt-Scope { position: absolute; display: grid; place-content: center; width: 1px; height: 1px; }
+[data-part="tag"].tt-Scope {
+  position: absolute;
+  left: 8px;
+  height: 15px;
+  padding: 0 2px;
+  color: var(--tt-ink);
+  white-space: nowrap;
+}
+[data-part="tag"].left.tt-Scope { left: auto; right: 8px; }
+[data-part="caption"].tt-Scope {
+  position: absolute;
+  left: 3px;
+  top: 111px;
+  min-width: 42px;
+  height: 15px;
+  padding-left: 1px;
+  background: var(--tt-ink);
+  color: var(--tt-muted);
+}

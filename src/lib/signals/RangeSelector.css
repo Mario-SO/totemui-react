@@ -1,0 +1,69 @@
+.range.tt-RangeSelector { display: flex; flex-wrap: wrap; align-items: flex-start; width: 181px; gap: 6px 12px; --tt-label-tracking: 1px; }
+.track.tt-RangeSelector { display: flex; flex-direction: column; gap: 2px; }
+[data-part="control"].tt-RangeSelector {
+  position: relative;
+  overflow: hidden;
+  width: 181px;
+  height: 20px;
+  color: var(--tt-muted);
+  --bracket: var(--tt-pink);
+  --interval: var(--tt-blue);
+  --top: 4px;
+  --width: 5px;
+  --stroke: 1px;
+  --offset: 0px;
+}
+input.tt-RangeSelector {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: none;
+  direction: ltr;
+  cursor: pointer;
+}
+input.tt-RangeSelector:disabled { cursor: default; }
+span.tt-RangeSelector { position: absolute; pointer-events: none; }
+[data-part="rail"].tt-RangeSelector {
+  inset: 8px 0 7px;
+  border-inline: 1px solid;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+[data-part="interval"].tt-RangeSelector {
+  top: 10px;
+  height: 1px;
+  left: var(--start);
+  width: calc(var(--end) - var(--start) + 1px);
+  background: var(--interval);
+}
+[data-part="start"].tt-RangeSelector, [data-part="end"].tt-RangeSelector {
+  top: var(--top);
+  bottom: calc(var(--top) - 1px);
+  box-sizing: border-box;
+  width: var(--width);
+  color: var(--bracket);
+  border-block: 1px solid;
+}
+[data-part="start"].tt-RangeSelector { left: calc(var(--start) - var(--offset)); border-left: var(--stroke) solid; }
+[data-part="end"].tt-RangeSelector { right: calc(180px - var(--end) - var(--offset)); border-right: var(--stroke) solid; }
+[data-part="control"].disabled.tt-RangeSelector { opacity: .44; }
+[data-part="control"].tt-RangeSelector:not(.disabled, .active):has(:where(.tt-RangeSelector):focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--tt-pink);
+}
+[data-part="control"].tt-RangeSelector:hover:not(.disabled, .active, :has(:focus-visible)) {
+  color: var(--tt-paper);
+  background: var(--tt-panel);
+  --bracket: var(--tt-paper);
+  --top: 3px;
+  --width: 7px;
+}
+[data-part="control"].active.tt-RangeSelector {
+  --bracket: var(--tt-paper);
+  --interval: var(--tt-paper);
+  --top: 6px;
+  --width: 6px;
+  --stroke: 3px;
+  --offset: 1px;
+}

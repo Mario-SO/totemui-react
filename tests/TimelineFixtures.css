@@ -1,0 +1,4 @@
+#timeline.test-TimelineFixtures { display: flex; gap: 16px; align-items: start; flex-wrap: wrap; }
+#timeline.test-TimelineFixtures form:where(.test-TimelineFixtures) { display: grid; justify-items: start; }
+#models > [data-totem="TextInput"] input { caret-animation: manual; }
+.recipe.test-TimelineFixtures { display: flex; width: max-content; gap: 40px; background: var(--tt-ink); }

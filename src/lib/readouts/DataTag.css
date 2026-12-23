@@ -1,0 +1,41 @@
+.tag.tt-DataTag {
+  display: flex;
+  padding-right: 1px;
+  line-height: 11px;
+}
+
+[data-part="leader"].tt-DataTag {
+  width: 1px;
+  margin: 0 6px 0 9px;
+  background: var(--tt-muted);
+}
+
+.content.tt-DataTag {
+  display: grid;
+  justify-items: start;
+}
+
+[data-part="title"].tt-DataTag {
+  letter-spacing: 0.875px;
+  padding: 1px 1.875px 1px 2px;
+  white-space: pre;
+  border: 1px solid var(--tt-muted);
+  background: var(--tt-ink);
+}
+
+.selected.tt-DataTag { padding-right: 3px; }
+.selected.tt-DataTag [data-part="title"]:where(.tt-DataTag) {
+  border: none;
+  color: var(--tt-ink);
+  background: var(--tt-paper);
+}
+
+.pinned.tt-DataTag [data-part="title"]:where(.tt-DataTag) {
+  color: var(--tt-pink);
+  border-color: currentColor;
+}
+
+span[data-part="value"].tt-DataTag {
+  padding-block: 1px;
+  white-space: pre;
+}

@@ -1,0 +1,19 @@
+.lamp.tt-StateLamp, [role="img"].tt-StateLamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-part="indicator"].tt-StateLamp {
+  width: 11px;
+  height: 13px;
+  background: currentColor;
+  mask-size: 100% 100%;
+}
+
+[data-part="word"].tt-StateLamp {
+  position: relative;
+  top: 1px;
+}
+
+[data-part="elapsed"].tt-StateLamp:empty { display: none; }

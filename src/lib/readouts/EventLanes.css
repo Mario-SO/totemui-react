@@ -1,0 +1,29 @@
+[data-part="labels"].tt-EventLanes {
+  width: 26px;
+  color: var(--tt-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+[data-part="labels"].tt-EventLanes > div:where(.tt-EventLanes) { box-sizing: border-box; padding-top: 4px; letter-spacing: .875px; }
+.plot.tt-EventLanes { position: relative; overflow: hidden; }
+[data-part="track"].tt-EventLanes { position: relative; }
+[data-part="rule"].tt-EventLanes {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--tt-line);
+}
+
+[data-part="event"].tt-EventLanes {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-part="event"].tick.tt-EventLanes { top: 1px; }
+[data-part="playhead"].tt-EventLanes { position: absolute; top: 0; left: 0; }

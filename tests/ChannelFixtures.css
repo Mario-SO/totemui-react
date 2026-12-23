@@ -1,0 +1,2 @@
+.recipe.test-ChannelFixtures { display: flex; width: max-content; gap: 40px; background: var(--tt-ink); }
+#study.test-ChannelFixtures { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }

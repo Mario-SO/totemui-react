@@ -1,0 +1,13 @@
+[role="img"].tt-Live {
+  display: flex;
+  height: 15px;
+  gap: 4px;
+}
+
+[data-part="strip"].tt-Live { margin-top: 1px; }
+[data-part="word"].tt-Live {
+  position: relative;
+  top: 1px;
+  letter-spacing: 0.875px;
+  width: 32px;
+}

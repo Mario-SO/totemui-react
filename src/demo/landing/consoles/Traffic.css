@@ -1,0 +1,29 @@
+.radar.demo-Traffic { position: relative; overflow: hidden; }
+.pad.demo-Traffic { zoom: 1.35; max-width: 100%; }
+.altitude.demo-Traffic { gap: 2px; }
+.issue.demo-Traffic { width: max-content; }
+@media (min-width: 1200px) {
+  .deck.demo-Traffic {
+    grid-template-columns: 392px 176px 214px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "radar telemetry cursor filters"
+      "radar clear clear comms";
+  }
+}
+.overlay.demo-Traffic { position: absolute; inset: 0; pointer-events: none; }
+.corridor.demo-Traffic { fill: none; stroke: var(--tt-line); stroke-dasharray: 2 2; }
+.vector.demo-Traffic { stroke: var(--tt-muted); }
+.vector.chosen.demo-Traffic { stroke: var(--tt-pink); }
+.vector.dim.demo-Traffic { stroke: var(--tt-line); }
+.conflict.demo-Traffic { stroke: var(--tt-red); stroke-dasharray: 1 2; }
+.leader.demo-Traffic, .lock.demo-Traffic { stroke: var(--tt-paper); }
+.lock.demo-Traffic { stroke: var(--tt-blue); stroke-dasharray: 2 2; }
+.target.demo-Traffic {
+  all: unset; position: absolute; display: grid; place-content: center;
+  width: 11px; height: 11px; translate: -5px -5px; cursor: pointer;
+}
+.target.demo-Traffic:focus-visible { outline: 1px solid var(--tt-blue); }
+.target.dim.demo-Traffic { opacity: .35; }
+.tag.demo-Traffic, .cursor.demo-Traffic, .callout.demo-Traffic, .alert.demo-Traffic { position: absolute; pointer-events: none; }
+.cursor.demo-Traffic { translate: -50% -50%; }

@@ -1,0 +1,33 @@
+h2.demo-Recipes { margin: 0; font: inherit; text-transform: uppercase; }
+.heading.demo-Recipes, .budgets.demo-Recipes { display: flex; align-items: center; gap: 8px; }
+.heading.demo-Recipes { margin-bottom: 8px; min-height: 28px; flex-wrap: wrap; }
+h2.demo-Recipes { margin-inline-end: auto; }
+label.demo-Recipes { cursor: pointer; }
+.recipes.demo-Recipes {
+  display: grid;
+  grid-template-columns: 430px 254px;
+  justify-content: space-between;
+  gap: 60px 0;
+  margin-top: clamp(36px, 6vh, 72px);
+}
+.budgets.demo-Recipes { flex-wrap: wrap; gap: 20px 40px; }
+.parameter.demo-Recipes { display: flex; gap: 24px; align-items: center; }
+.recipes.spatial.demo-Recipes { grid-template-columns: 362px 284px; }
+.spatial.demo-Recipes [data-part="axisLabels"] { padding-block: 8px 9px; }
+.spatial.demo-Recipes [data-totem="Selector"] { --tt-gap: 9px; }
+.positions.demo-Recipes {
+  --tt-option-width: 150px;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.axis.demo-Recipes { margin-left: 23px; }
+.text.demo-Recipes section:where(.demo-Recipes) { container-type: inline-size; min-width: 0; }
+.text.demo-Recipes [data-totem="ChatOutput"] { --tt-chat-width: min(392px, 100cqi); }
+.text.demo-Recipes .reading:where(.demo-Recipes) { grid-column: 1 / -1; }
+.text.demo-Recipes .reading:where(.demo-Recipes) [data-totem="ChatOutput"] { --tt-chat-width: min(768px, 100cqi); }
+@media (max-width: 775px) {
+  .recipes.demo-Recipes, .recipes.spatial.demo-Recipes { grid-template-columns: 100%; gap: 36px; margin-top: 36px; }
+}

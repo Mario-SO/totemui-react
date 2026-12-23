@@ -1,0 +1,75 @@
+@font-face {
+  font-family: DotGothic16;
+  src: url('./fonts/dotgothic16.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('./fonts/ibm-plex-mono.woff2') format('woff2');
+  font-display: swap;
+}
+body { margin: 0; background: var(--tt-ink); }
+main.demo-Board {
+  box-sizing: border-box;
+  width: 1248px;
+  margin: auto;
+  padding: 32px;
+  display: grid;
+  gap: 20px;
+  color: var(--tt-muted);
+  background: var(--tt-ink);
+  font: 12px/16px 'IBM Plex Mono', monospace;
+  letter-spacing: 1px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.row.demo-Board, .edition.demo-Board, .selection.demo-Board { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+header.demo-Board { height: 58px; }
+h1.demo-Board, h2.demo-Board, span.demo-Board { margin: 0; white-space: pre; }
+h1.demo-Board { font: 32px/40px DotGothic16, monospace; color: var(--tt-paper); }
+.edition.demo-Board { font-size: 14px; line-height: 20px; letter-spacing: 0; }
+i.demo-Board { width: 16px; height: 16px; }
+.rule.demo-Board { height: 1px; background: var(--tt-line); }
+.panels.demo-Board { display: grid; grid-template-columns: 540px 624px; gap: 20px; }
+section.demo-Board {
+  background: var(--tt-panel);
+  display: grid;
+  align-content: center;
+  row-gap: 12px;
+  padding: 22px 16px;
+}
+section.demo-Board .row:where(.demo-Board) { height: 28px; }
+h2.demo-Board { font: 16px/20px DotGothic16, monospace; color: var(--tt-ink); background: var(--tt-paper); padding: 2px 5px 2px 6px; }
+.signal.demo-Board { padding-block: 18px; }
+.sample.demo-Board { display: flex; justify-content: center; }
+.sample.demo-Board, .settings.demo-Board > [data-totem], footer.demo-Board [data-totem="FaceKeys"],
+.selection.demo-Board [data-totem="WheelSlot"] { zoom: 2; }
+/* The board uses a 22 px text baseline and twice the master artwork size. */
+@font-face {
+  font-family: 'Departure Mono Board';
+  src: url('../../lib/fonts/DepartureMono-Regular.woff2') format('woff2');
+  ascent-override: 82%;
+  font-display: swap;
+}
+@media (min-width: 1248px) {
+  main.demo-Board { --tt-font: 'Departure Mono Board', monospace; }
+  main.demo-Board [data-part="status"],
+  main.demo-Board [data-totem="WheelSlot"] [data-part="label"],
+  main.demo-Board [data-totem="DataTag"] [data-part="title"],
+  main.demo-Board [data-part="frequency"] { letter-spacing: 1px; }
+  main.demo-Board [data-totem="DataTag"] [data-part="title"] { padding-right: .875px; }
+  main.demo-Board [data-totem="Header"] [data-part="readouts"] { position: relative; left: .5px; }
+  main.demo-Board [data-totem="Status"] [data-part="value"] { padding-right: 1.5px; }
+  main.demo-Board [data-part="pinned"] { position: relative; left: -.5px; }
+  .history.demo-Board [data-shape="tick"] { margin-left: 1px; }
+  .history.demo-Board [data-shape="dot"] { margin: 1px 0 0 1px; }
+}
+@media (max-width: 1247px) {
+  main.demo-Board { zoom: .5; }
+}
+@media (max-width: 623px) {
+  main.demo-Board { width: 640px; padding: 8px; }
+  .panels.demo-Board { grid-template-columns: 100%; }
+  .row.demo-Board { flex-wrap: wrap; }
+  header.demo-Board { height: auto; }
+}

@@ -1,0 +1,43 @@
+h2.demo-ParallaxTrial { margin: 0; font: inherit; text-transform: uppercase; }
+.heading.demo-ParallaxTrial { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; min-height: 28px; }
+h2.demo-ParallaxTrial { margin-inline-end: auto; }
+label.demo-ParallaxTrial { cursor: pointer; }
+.note.demo-ParallaxTrial { margin: 0 0 16px; color: var(--tt-muted); max-width: 72ch; }
+.pair.demo-ParallaxTrial { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+.pair.compare.demo-ParallaxTrial { grid-template-columns: 1fr; }
+.copy.demo-ParallaxTrial { display: grid; gap: 8px; justify-items: start; }
+.frame.demo-ParallaxTrial {
+  position: relative;
+  padding: 12px;
+  min-width: 280px;
+  overflow: visible;
+}
+.backdrop.demo-ParallaxTrial {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--tt-line);
+  background:
+    linear-gradient(var(--tt-line) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, var(--tt-line) 1px, transparent 1px) 0 0 / 16px 16px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.marks.demo-ParallaxTrial { position: absolute; inset: -4px; pointer-events: none; }
+.tick.demo-ParallaxTrial { position: absolute; width: 8px; height: 8px; border: 1px solid var(--tt-pink); }
+.nw.demo-ParallaxTrial { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.ne.demo-ParallaxTrial { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.sw.demo-ParallaxTrial { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.se.demo-ParallaxTrial { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.strip.demo-ParallaxTrial { display: flex; flex-wrap: wrap; align-items: start; gap: 24px 32px; --tt-label-tracking: 1px; }
+.gain.demo-ParallaxTrial, .monitor.demo-ParallaxTrial, .level.demo-ParallaxTrial { display: grid; gap: 8px; justify-items: start; }
+.monitor.demo-ParallaxTrial { gap: 24px; }
+.level.demo-ParallaxTrial { gap: 4px; }
+.reading.demo-ParallaxTrial { display: flex; align-items: start; gap: 4px; }
+.reading.demo-ParallaxTrial [data-totem="Value"] { margin-top: 6px; }
+.moving.demo-ParallaxTrial .parallax { position: relative; }
+.moving.demo-ParallaxTrial [data-parallax-layer]:not([data-interactive]) { position: absolute; inset: 0; }
+.live.demo-ParallaxTrial [data-interactive] { position: relative; }
+@media (min-width: 1100px) {
+  .pair.compare.demo-ParallaxTrial { grid-template-columns: 1fr 1fr; }
+  .pair.compare.demo-ParallaxTrial .copy:where(.demo-ParallaxTrial):last-child { grid-column: 1 / -1; }
+}

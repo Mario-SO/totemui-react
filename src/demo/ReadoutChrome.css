@@ -1,0 +1,10 @@
+.chrome.demo-ReadoutChrome { display: grid; gap: 4px; width: 100%; max-width: 100%; }
+.chrome.demo-ReadoutChrome .om { justify-self: start; }
+.options.demo-ReadoutChrome {
+  --tt-option-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 0 8px;
+  width: 100%;
+  max-width: 100%;
+}

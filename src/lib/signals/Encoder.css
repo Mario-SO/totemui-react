@@ -1,0 +1,38 @@
+.encoder.tt-Encoder {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  --tt-label-tracking: 1px;
+}
+[data-part="limits"].tt-Encoder { display: flex; gap: 12px; }
+[data-part="control"].tt-Encoder {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+  --art: var(--idle);
+  --cap: var(--tt-panel);
+  color: var(--tt-pink);
+}
+[data-part="rotor"].tt-Encoder { background: var(--art) no-repeat; pointer-events: none; }
+[aria-disabled="true"].tt-Encoder { filter: opacity(44%); cursor: default; }
+[aria-disabled="false"].tt-Encoder:hover:not(:focus-visible, .active) {
+  background: var(--tt-panel);
+  --art: var(--hover);
+  color: var(--tt-paper);
+}
+[aria-disabled="false"].tt-Encoder:focus-visible:not(.active) {
+  outline: 1px solid var(--tt-pink);
+  outline-offset: -1px;
+}
+[data-part="control"].active.tt-Encoder {
+  --art: var(--pressed);
+  --cap: var(--tt-ink);
+  color: var(--tt-paper);
+}
+.active.tt-Encoder [data-part="rotor"]:where(.tt-Encoder) { position: relative; top: 2px; }

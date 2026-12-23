@@ -1,0 +1,41 @@
+.slot.tt-WheelSlot {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 15px;
+  padding: 0 2.5px 0 2px;
+  background: var(--tt-paper);
+  color: var(--tt-ink);
+  line-height: 11px;
+  letter-spacing: .875px;
+  white-space: pre;
+}
+
+[data-part="label"].tt-WheelSlot { position: relative; top: 1px; }
+
+.idle.tt-WheelSlot {
+  padding: 0 1.5px 0 2px;
+  border: 1px solid var(--tt-muted);
+  background: var(--tt-ink);
+  color: var(--tt-paper);
+}
+
+[data-part="pinned"].tt-WheelSlot {
+  width: 5px;
+  height: 5px;
+  background: var(--tt-pink);
+}
+
+.notched.tt-WheelSlot::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -4px;
+  width: 2px;
+  height: 2px;
+  background: var(--tt-ink);
+}
+
+.idle.notched.tt-WheelSlot::after { top: -1px; right: -5px; }

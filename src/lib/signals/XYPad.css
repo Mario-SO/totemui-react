@@ -1,0 +1,40 @@
+.pad.tt-XYPad { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+[data-part="axisLabels"].tt-XYPad { display: flex; gap: 16px; --tt-label-tracking: 1px; }
+[data-part="control"].tt-XYPad {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  overflow: hidden;
+  --boundary: var(--tt-line);
+  background:
+    linear-gradient(var(--tt-line), var(--tt-line)) 1px 64px / 126px 1px no-repeat,
+    linear-gradient(var(--tt-line), var(--tt-line)) 64px 1px / 1px 126px no-repeat;
+}
+[data-part="trail"].tt-XYPad, [data-part="boundary"].tt-XYPad, input.tt-XYPad { position: absolute; inset: 0; }
+[data-part="boundary"].tt-XYPad { border: 1px solid var(--boundary); }
+[data-part="point"].tt-XYPad {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  background: var(--tt-paper);
+}
+img.tt-XYPad { display: none; position: absolute; inset: -4px; }
+input.tt-XYPad {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: none;
+  direction: ltr;
+  cursor: pointer;
+}
+input.tt-XYPad:disabled { cursor: default; }
+.disabled.tt-XYPad { filter: opacity(44%); }
+[data-part="control"].tt-XYPad:not(.disabled, .active):has(:where(.tt-XYPad):focus-visible) { --boundary: var(--tt-blue); }
+[data-part="control"].tt-XYPad:hover:not(.disabled, .active, :has(:focus-visible)) {
+  --boundary: var(--tt-muted);
+  background-color: var(--tt-panel);
+}
+.active.tt-XYPad img:where(.tt-XYPad), [data-part="control"].tt-XYPad:hover:not(.disabled, :has(:focus-visible)) img:where(.tt-XYPad) { display: block; }
+.active.tt-XYPad [data-part="point"]:where(.tt-XYPad) { box-shadow: 0 0 0 2px var(--tt-blue); }

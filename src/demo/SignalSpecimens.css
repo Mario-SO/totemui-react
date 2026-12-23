@@ -1,0 +1,42 @@
+.entry.demo-SignalSpecimens, .specimen.demo-SignalSpecimens, .output.demo-SignalSpecimens { display: grid; gap: 6px; justify-items: start; min-width: 0; max-width: 100%; width: 100%; }
+.entry.demo-SignalSpecimens [data-catalog-axis] { width: 100%; max-width: 100%; min-width: 0; }
+.entry.demo-SignalSpecimens [data-catalog-axis] [data-totem="Selector"] {
+  display: grid !important;
+  grid-template-areas: "core" !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto !important;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  justify-items: start;
+}
+.entry.demo-SignalSpecimens [data-catalog-axis] [data-part="core"],
+.entry.demo-SignalSpecimens [data-catalog-axis] .selector,
+.entry.demo-SignalSpecimens [data-catalog-axis] [role="radiogroup"] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.entry.demo-SignalSpecimens [data-catalog-axis] [data-part="core"] { grid-area: core; }
+.entry.demo-SignalSpecimens [data-catalog-axis] .selector { align-items: start; }
+.entry.demo-SignalSpecimens [data-catalog-axis] [role="radiogroup"] {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.row.demo-SignalSpecimens, .difference.demo-SignalSpecimens { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px; width: 100%; max-width: 100%; }
+.row.demo-SignalSpecimens [data-catalog-axis] { width: max-content; max-width: 100%; }
+.status.demo-SignalSpecimens { margin: 0; color: var(--tt-muted); }
+.options.demo-SignalSpecimens {
+  --tt-option-width: 96px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+}
+.specimen.demo-SignalSpecimens { margin-top: 6px; }
+.difference.demo-SignalSpecimens { gap: 4px; }
+@media (max-width: 420px) {
+  .options.demo-SignalSpecimens { --tt-option-width: 96px; }
+}

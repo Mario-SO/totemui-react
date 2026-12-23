@@ -1,0 +1,2 @@
+.editor.demo-SampleEditor { display: flex; flex-wrap: wrap; align-items: start; gap: 24px 32px; }
+.timeline.demo-SampleEditor { display: grid; gap: 12px; }

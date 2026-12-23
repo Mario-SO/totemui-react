@@ -1,0 +1,17 @@
+.delta.tt-Delta, [data-part].tt-Delta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stacked.tt-Delta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+[data-part="difference"].tt-Delta {
+  gap: 0;
+  color: var(--tt-muted);
+}
+[data-part="difference"].tt-Delta > span:where(.tt-Delta) { position: relative; top: 1px; }
