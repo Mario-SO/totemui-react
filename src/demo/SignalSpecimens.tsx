@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import {
-  Button, Delta, Encoder, Fader, Label, OptionRow, RangeSelector, Scrubber, Selector, Stepper,
-  Switch, TextInput, Transport, TriggerPad, XYPad,
-  type SelectorOption, type TransportCommand, type TransportReading
+  Button, Delta, Dropdown, Encoder, Fader, Label, OptionRow, RangeSelector, Scrubber, Selector, Stepper,
+  StepGrid, Switch, TextInput, Transport, TriggerPad, WheelSelector, XYPad,
+  type SelectorOption, type StepPattern, type StepTrack, type TransportCommand, type TransportReading
 } from 'totemui-react'
 import Choices from './Choices.js'
+import { useMediaQuery } from './landing/consoles/motion.js'
 import SignalChrome from './SignalChrome.js'
+import { directions } from './instrument/data.js'
 import type { SharedCatalog } from './shared.js'
 import './SignalSpecimens.css'
 
@@ -14,6 +16,12 @@ const sources: SelectorOption[] = [
   { id: 'B', code: 'B', label: 'MIC' },
   { id: 'C', code: 'C', label: 'AUX' }
 ]
+const drums: StepTrack[] = [
+  { id: 'kick', label: 'KCK', name: 'KICK', tone: 'red' }, { id: 'snare', label: 'SNR', name: 'SNARE', tone: 'pink' },
+  { id: 'hat', label: 'HAT', tone: 'blue' }
+]
+const beat: StepPattern = ['1000100010001010', '0000100000001000', '1010101110101011'].map(row => [...row].map(c => c === '1'))
+const rates = ['44.1 KHZ', '48 KHZ', '88.2 KHZ', '96 KHZ'].map(label => ({ id: label, label }))
 const faderDetails = ['Label', 'Value', 'Scale', 'Meter', 'Peak', 'History', 'Binding', 'Custom'] as const
 type Detail = typeof faderDetails[number]
 const presets = {
@@ -34,6 +42,9 @@ export default function SignalSpecimens({ family, shared }: { family: string; sh
   const [choice, setChoice] = useState('A')
   const [selected, setSelected] = useState(true)
   const [confidenceZero, setConfidenceZero] = useState(false)
+  const narrow = useMediaQuery('(max-width: 479px)')
+  const [pattern, setPattern] = useState(beat)
+  const [rate, setRate] = useState('48 KHZ')
   const [padPlot, setPadPlot] = useState(false)
   const [padSolid, setPadSolid] = useState(false)
   const [padTrail, setPadTrail] = useState(false)
@@ -275,6 +286,26 @@ export default function SignalSpecimens({ family, shared }: { family: string; sh
               status: om.Status, clock: om.Clock, speed: om.Speed && 1, progress: om.Progress,
               binding: om.Binding && { input: 'key', keys: ['SPACE'], face: 'green' }
             }} />
+        </div>
+      </>}
+      {family === 'StepGrid' && <>
+        <SignalChrome disabled={disabled} onDisabledChange={setDisabled} omKeys={['Labels', 'Lamps', 'Playhead']} om={om} onOmChange={setOm} idPrefix="steps" />
+        <div className="demo-SignalSpecimens specimen" data-catalog-live="">
+          <StepGrid label="Pattern" tracks={drums} value={pattern} onValueChange={setPattern} disabled={disabled} cell={narrow ? 14 : 18}
+            step={Math.floor(shared.playhead) % 16} om={{ labels: om.Labels !== false, lamps: om.Lamps !== false, playhead: om.Playhead }} />
+        </div>
+      </>}
+      {family === 'WheelSelector' && <>
+        <SignalChrome disabled={disabled} onDisabledChange={setDisabled} omKeys={['Slots', 'Needle', 'Caption']} om={om} onOmChange={setOm} idPrefix="wsel" />
+        <div className="demo-SignalSpecimens specimen" data-catalog-live="">
+          <WheelSelector label="Direction" items={directions} value={shared.wheelSelection} onValueChange={shared.setWheelSelection}
+            disabled={disabled} om={{ slots: om.Slots !== false, needle: om.Needle !== false, caption: om.Caption }} />
+        </div>
+      </>}
+      {family === 'Dropdown' && <>
+        <SignalChrome disabled={disabled} onDisabledChange={setDisabled} omKeys={['Label']} om={om} onOmChange={setOm} idPrefix="drop" />
+        <div className="demo-SignalSpecimens specimen" data-catalog-live="">
+          <Dropdown label="RATE" options={rates} value={rate} onValueChange={setRate} disabled={disabled} om={{ label: om.Label }} />
         </div>
       </>}
     </div>

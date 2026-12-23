@@ -1,7 +1,7 @@
 [data-part="plot"].tt-Scope {
   position: relative;
-  width: 128px;
-  height: 128px;
+  width: var(--plot);
+  height: var(--plot);
   overflow: hidden;
   background: var(--tt-ink);
   --tt-gap: 0px;
@@ -14,7 +14,7 @@
   pointer-events: none;
 }
 svg.tt-Scope { position: absolute; inset: 0; }
-img.tt-Scope { position: absolute; inset: 1px; image-rendering: pixelated; }
+[data-part="overlay"].tt-Scope { position: absolute; inset: 0; pointer-events: none; }
 [data-part="blip"].tt-Scope { position: absolute; display: grid; place-content: center; width: 1px; height: 1px; }
 [data-part="tag"].tt-Scope {
   position: absolute;
@@ -24,14 +24,31 @@ img.tt-Scope { position: absolute; inset: 1px; image-rendering: pixelated; }
   color: var(--tt-ink);
   white-space: nowrap;
 }
-[data-part="tag"].left.tt-Scope { left: auto; right: 8px; }
+[data-part="tag"].tt--left.tt-Scope { left: auto; right: 8px; }
 [data-part="caption"].tt-Scope {
   position: absolute;
   left: 3px;
-  top: 111px;
+  bottom: 2px;
   min-width: 42px;
   height: 15px;
   padding-left: 1px;
   background: var(--tt-ink);
   color: var(--tt-muted);
+}
+button.tt-Scope {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+button[aria-pressed="true"].tt-Scope { box-shadow: 0 0 0 1px var(--tt-pink); }
+@media (hover: hover) {
+  button[aria-pressed="false"].tt-Scope:hover { box-shadow: 0 0 0 1px var(--tt-muted); }
+}
+button.tt-Scope:focus-visible { box-shadow: 0 0 0 1px var(--tt-blue); }
+@media (forced-colors: active) {
+  button.tt-Scope:focus-visible { outline: 1px solid Highlight; }
 }

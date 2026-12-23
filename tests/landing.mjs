@@ -2,6 +2,9 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { publicExports } from './catalog.mjs'
 
+// Too large to share the opening screen with everything else. The consoles below run on them.
+const below = ['StepGrid', 'Log', 'Table']
+
 async function checkMagnification(page) {
   const header = page.locator('main > header')
   assert.doesNotMatch(await header.innerText(), /GLACIER|PX 1/)
@@ -154,7 +157,7 @@ async function checkConsoles(page) {
   assert.match(await intercept.locator('[data-totem=Live]').textContent(), /LIVE/)
 
   const traffic = page.locator('#console-traffic')
-  await traffic.getByRole('button', { name: 'Select KR07' }).click()
+  await traffic.getByRole('button', { name: 'Select KR07', exact: true }).click()
   assert.match(await traffic.locator('[data-totem=Panel]').filter({ hasText: 'TELEMETRY' }).first().textContent(), /KR07/)
   await traffic.getByRole('button', { name: 'ISSUE' }).click()
   assert.match(await traffic.locator('[data-totem=ChatOutput]').textContent(), /KR07 CLB FL320/)
@@ -284,7 +287,7 @@ export async function checkLanding(browser, root) {
         }
       })
       assert.deepEqual(layout.overflow, [], 'overflow at ' + width)
-      if (width >= 768) assert.deepEqual(layout.names, [...publicExports].sort(), 'above fold at ' + width)
+      if (width >= 768) assert.deepEqual(layout.names, publicExports.filter(name => !below.includes(name)).sort(), 'above fold at ' + width)
     }
 
     const fader = page.locator('[data-totem="Fader"]').first()
@@ -295,6 +298,7 @@ export async function checkLanding(browser, root) {
     assert.notEqual(updated, initial)
     assert.equal(await fader.locator('[data-totem="Value"] [data-part="value"]').first().textContent(), updated)
 
+    for (const name of below) assert.ok(await page.locator(`.consoles [data-totem="${name}"]`).count(), name + ' in a console')
     await checkWheels(page, article)
     await checkSpirals(page)
     await checkConsoles(page)
@@ -324,6 +328,6 @@ export async function checkLanding(browser, root) {
     assert.equal(await catalogRepo.getAttribute('href'), repo)
     assert.ok(await catalogRepo.isVisible())
     assert.deepEqual(errors, [])
-    console.log('Landing: 44 families above the fold, responsive layout, live fader, wheels, README examples, three consoles and routes passed')
+    console.log('Landing: 47 families above the fold, 3 more in the consoles, responsive layout, live fader, wheels, README examples, three consoles and routes passed')
   } finally { await page.close() }
 }

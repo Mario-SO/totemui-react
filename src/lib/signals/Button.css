@@ -1,5 +1,5 @@
-.stack.tt-Button { display: flex; flex-direction: column; align-items: start; gap: 6px; }
-.group.tt-Button { display: flex; align-items: center; gap: 8px; }
+.tt--stack.tt-Button { display: flex; flex-direction: column; align-items: start; gap: 6px; }
+.tt--group.tt-Button { display: flex; align-items: center; gap: 8px; }
 [data-part="binding"].tt-Button { padding-bottom: 1px; }
 [data-part="count"].tt-Button, [data-part="last-trigger"].tt-Button { display: flex; gap: 6px; align-items: center; }
 [data-part="target"].tt-Button { min-height: 28px; padding-inline: 16px 1px; }
@@ -42,15 +42,15 @@ button.tt-Button {
   content: '';
   width: 6px;
   height: 15px;
-  background: center / 6px 15px no-repeat;
+  background: var(--bracket, var(--tt-pink));
+  mask: center / 6px 15px no-repeat;
 }
-[data-part="face"].tt-Button::before { background-image: var(--left, var(--open)); }
-[data-part="face"].tt-Button::after { background-image: var(--right, var(--close)); }
+[data-part="face"].tt-Button::before { mask-image: var(--open); }
+[data-part="face"].tt-Button::after { mask-image: var(--close); }
 
 @media (hover: hover) {
   button.tt-Button:enabled:hover:where(:where(.tt-Button):not(:focus-visible)) [data-part="face"]:where(.tt-Button) {
-    --left: var(--hover-open);
-    --right: var(--hover-close);
+    --bracket: var(--tt-paper);
     background: var(--tt-panel);
     color: var(--tt-pink);
   }
@@ -59,8 +59,7 @@ button.tt-Button {
 button.tt-Button:focus-visible { outline: 1px solid var(--tt-pink); outline-offset: -1px; }
 button.tt-Button:enabled:active { outline: none; }
 button.tt-Button:enabled:active [data-part="face"]:where(.tt-Button) {
-  --left: var(--active-open);
-  --right: var(--active-close);
+  --bracket: var(--tt-ink);
   background: var(--tt-pink);
   color: var(--tt-ink);
   padding-block: 4px 2px;

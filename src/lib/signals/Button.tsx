@@ -7,12 +7,8 @@ import Label, { type LabelProps } from '../readouts/Label.js'
 import Live, { type LiveProps } from '../readouts/Live.js'
 import Time, { type TimeProps } from '../readouts/Time.js'
 import Value, { type ValueProps } from '../readouts/Value.js'
-import open from '../assets/19c912f19e7a9245.svg'
-import close from '../assets/91f61b402e37f16d.svg'
-import hoverOpen from '../assets/f3981a00abf5312f.svg'
-import hoverClose from '../assets/a40105392ef6f3ef.svg'
-import activeOpen from '../assets/43d283ab1378ccdb.svg'
-import activeClose from '../assets/6b54431ecb64828b.svg'
+import open from '../assets/bracket-open.svg'
+import close from '../assets/bracket-close.svg'
 
 export type ButtonReading = Readonly<{
   action: string
@@ -36,11 +32,7 @@ export type ButtonProps = Native & RootProps & Regions<ButtonReading> & {
   om?: false | ButtonOM
 }
 
-const art = {
-  '--open': `url("${open}")`, '--close': `url("${close}")`,
-  '--hover-open': `url("${hoverOpen}")`, '--hover-close': `url("${hoverClose}")`,
-  '--active-open': `url("${activeOpen}")`, '--active-close': `url("${activeClose}")`
-} as CSSProperties
+const art = { '--open': `url("${open}")`, '--close': `url("${close}")` } as CSSProperties
 
 function Button({
   action, type = 'button', disabled = false, om, className, style,
@@ -52,11 +44,11 @@ function Button({
   return (
     <Frame className={className} style={style} above={above} below={below} leading={leading} trailing={trailing}
       family="Button" reading={reading}>
-      <div className="tt-Button stack">
+      <div className="tt-Button tt--stack">
         {typeof parts.id === 'function' ? parts.id(reading)
           : parts.id &&
             <Label tone="blue" om={{ rule: true }} {...typeof parts.id === 'string' ? { text: parts.id } : parts.id} />}
-        <div className="tt-Button group">
+        <div className="tt-Button tt--group">
           <button {...native} className="tt-Button" type={type} disabled={disabled} data-part="control">
             <span className="tt-Button" data-part="face" style={art}><span className="tt-Button">{action}</span></span>
           </button>

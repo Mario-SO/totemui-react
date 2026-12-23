@@ -1,12 +1,13 @@
 import { memo, Fragment } from 'react'
 import type { Face, Part, Regions, RootProps } from '../types.js'
 import Frame from '../internal/Frame.js'
+import Glyph from '../internal/Glyph.js'
 import Keycap from '../internal/Keycap.js'
 import Label, { type LabelProps } from './Label.js'
-import cross from '../assets/b7081df71e62a84f.svg'
-import triangle from '../assets/13e50b63430479ad.svg'
-import circle from '../assets/52b0b5a77bfb806d.svg'
-import square from '../assets/053bec2b28402821.svg'
+import cross from '../assets/face-cross.svg'
+import triangle from '../assets/face-triangle.svg'
+import circle from '../assets/face-circle.svg'
+import square from '../assets/face-square.svg'
 
 const symbols = {
   blue: { src: cross, name: 'Cross' },
@@ -35,7 +36,7 @@ function caption(name: keyof BindingOM, om: BindingProps['om'], reading: Binding
   const part = om && om[name]
   if (!part) return null
   return (
-    <div className="tt-Binding caption" data-part={name}>
+    <div className="tt-Binding tt--caption" data-part={name}>
       {typeof part === 'function' ? part(reading)
         : <Label tone={name === 'channel' ? 'muted' : 'paper'} {...(typeof part === 'string' ? { text: part } : part)} />}
     </div>
@@ -47,11 +48,13 @@ function Binding({ input, keys, face = 'blue', om, ...rest }: BindingProps) {
 
   return (
     <Frame {...rest} family="Binding" reading={reading} data-input={input} data-face={face}>
-      <div className="tt-Binding binding">
+      <div className="tt-Binding tt--binding">
         {caption('channel', om, reading)}
         {input === 'gamepad'
-          ? <img className="tt-Binding" src={symbols[face].src} width="22" height="22"
-              alt={keys.join(' ') || symbols[face].name} />
+          ? <span className="tt-Binding tt--symbol" role="img" aria-label={keys.join(' ') || symbols[face].name}
+              style={{ background: `var(--tt-${face})` }}>
+              <Glyph src={symbols[face].src} width={22} height={22} color="var(--tt-ink)" />
+            </span>
           : input === 'midi'
             ? keys.length > 0 && <Keycap text={keys.join(' ')} face={face} />
             : keys.map((text, index) => (

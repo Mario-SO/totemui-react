@@ -8,11 +8,12 @@ export const publicExports = [...indexSource.matchAll(/export \{ default as (\w+
 
 export const signalExports = [
   'Button', 'Switch', 'Fader', 'Encoder', 'XYPad', 'TextInput', 'Selector',
-  'TriggerPad', 'Stepper', 'OptionRow', 'Scrubber', 'RangeSelector', 'Transport'
+  'TriggerPad', 'Stepper', 'OptionRow', 'Scrubber', 'RangeSelector', 'Transport',
+  'StepGrid', 'WheelSelector', 'Dropdown'
 ]
 const readoutExports = publicExports.filter(name => !signalExports.includes(name))
-const helperExports = ['ParallaxContext', 'Layer']
-const helperIds = { ParallaxContext: 'pctx', Layer: 'layer' }
+const helperExports = ['ParallaxContext', 'Layer', 'useBindings']
+const helperIds = { ParallaxContext: 'pctx', Layer: 'layer', useBindings: 'keys' }
 
 export const familyIds = {
   Button: 'btn', Switch: 'switch', Fader: 'fader', Encoder: 'enc', XYPad: 'pad', TextInput: 'input',
@@ -23,7 +24,8 @@ export const familyIds = {
   Status: 'stat', Chip: 'chip', FrequencyTag: 'ftag', Marker: 'mark', EventLanes: 'lane',
   Playhead: 'play', TimeAxis: 'axis', Callout: 'call', Live: 'live', WheelSlot: 'wslot',
   IdeaWheel: 'wheel', FaceKeys: 'face', Scope: 'scope', DataTag: 'dtag', Blip: 'blip',
-  Controls: 'ctrl', ChatOutput: 'chat'
+  Controls: 'ctrl', ChatOutput: 'chat',
+  StepGrid: 'steps', WheelSelector: 'wsel', Dropdown: 'drop', Spectrum: 'spec', Log: 'log', Table: 'table'
 }
 
 export function parseVariant(variant) {
@@ -32,22 +34,22 @@ export function parseVariant(variant) {
 
 export function assertCatalogIndex(ids, exports = publicExports) {
   const unique = new Set(ids)
-  assert.equal(ids.length, 44, 'catalog index must list 44 component entries')
-  assert.equal(unique.size, 44, 'catalog entry IDs must be unique')
-  assert.equal(exports.length, 44)
+  assert.equal(ids.length, 50, 'catalog index must list 50 component entries')
+  assert.equal(unique.size, 50, 'catalog entry IDs must be unique')
+  assert.equal(exports.length, 50)
   assert.deepEqual([...unique].sort(), Object.values(familyIds).sort())
   assert.ok(ids.includes('opt'), 'OPT needs its own index entry even if OptionRow renders inside Fader')
   assert.ok(!ids.includes('recipes'))
   assert.ok(!ids.includes('pctx'))
   assert.ok(!ids.includes('layer'))
-  assert.equal(signalExports.length, 13)
-  assert.equal(readoutExports.length, 31)
+  assert.equal(signalExports.length, 16)
+  assert.equal(readoutExports.length, 34)
 }
 
 export function assertHelperIndex(ids) {
   const unique = new Set(ids)
-  assert.equal(ids.length, 2, 'catalog index must list 2 helper entries')
-  assert.equal(unique.size, 2, 'helper entry IDs must be unique')
+  assert.equal(ids.length, 3, 'catalog index must list 3 helper entries')
+  assert.equal(unique.size, 3, 'helper entry IDs must be unique')
   assert.deepEqual([...unique].sort(), Object.values(helperIds).sort())
 }
 
@@ -75,6 +77,9 @@ export function liveTarget(section, family) {
     OptionRow: section.getByRole('button', { name: 'KICK 03' }),
     Scrubber: section.getByRole('slider', { name: 'SEEK' }),
     RangeSelector: section.locator('[data-totem="RangeSelector"] [data-part="control"]'),
+    StepGrid: section.getByRole('button', { name: 'KICK step 2', exact: true }),
+    WheelSelector: section.getByRole('slider', { name: 'Direction' }),
+    Dropdown: section.getByRole('combobox', { name: 'RATE' }),
     Transport: section.getByRole('button', { name: 'Play' }).or(section.getByRole('button', { name: 'Pause' }))
   }
   return targets[family]
@@ -136,7 +141,7 @@ async function applySignalState(page, section, family, state) {
     const box = await live.boundingBox()
     await page.mouse.move(box.x + Math.min(12, box.width / 2), box.y + box.height / 2)
     await page.mouse.down()
-    assert.ok(await live.evaluate(node => node.matches(':active') || node.parentElement?.matches(':active') || !!node.closest('.active, [data-active="true"]') || !!node.querySelector(':active, .active, [data-active="true"]')), family + ' active')
+    assert.ok(await live.evaluate(node => node.matches(':active') || node.parentElement?.matches(':active') || !!node.closest('.tt--active, [data-active="true"]') || !!node.querySelector(':active, .active, [data-active="true"]')), family + ' active')
     await page.mouse.up()
   }
 }
@@ -144,7 +149,7 @@ async function applySignalState(page, section, family, state) {
 async function assertReadout(section, family, axes) {
   const root = section.locator(`[data-totem="${family}"]`).first()
   if (family === 'Label') {
-    assert.match(await root.locator('.label').getAttribute('style'), new RegExp(axes.Tone.toLowerCase()))
+    assert.match(await root.locator('.tt--label').getAttribute('style'), new RegExp(axes.Tone.toLowerCase()))
   } else if (family === 'Binding') {
     assert.equal(await root.getAttribute('data-input'), axes.Input === 'MIDI' ? 'midi' : axes.Input.toLowerCase())
     assert.equal(await root.getAttribute('data-face'), axes.Face.toLowerCase())
@@ -155,12 +160,12 @@ async function assertReadout(section, family, axes) {
   } else if (family === 'StateLamp' || family === 'Live' || family === 'FrequencyTag' || family === 'DataTag') {
     assert.equal(await section.locator('[data-state]').first().getAttribute('data-state'), axes.State.toLowerCase())
   } else if (family === 'Scale') {
-    assert.equal(await root.locator('.scale').evaluate(node => node.classList.contains('vertical')), axes.Layout === 'Vertical')
+    assert.equal(await root.locator('.tt--scale').evaluate(node => node.classList.contains('tt--vertical')), axes.Layout === 'Vertical')
   } else if (family === 'Grid') {
     assert.equal(await section.locator('[data-system]').first().getAttribute('data-system'), axes.System.toLowerCase())
     assert.equal(await section.locator('[data-display]').first().getAttribute('data-display'), axes.Display.toLowerCase())
   } else if (family === 'Meter') {
-    assert.equal(await root.locator('.meter').evaluate(node => node.classList.contains('vertical')), axes.Orientation === 'Vertical')
+    assert.equal(await root.locator('.tt--meter').evaluate(node => node.classList.contains('tt--vertical')), axes.Orientation === 'Vertical')
     const mask = await root.locator('[data-part=track]').evaluate(node => node.style.maskImage || getComputedStyle(node).maskImage)
     assert.equal(axes.Fill === 'Segmented', mask !== 'none' && mask !== '')
   } else if (family === 'Sparkline') {
@@ -198,6 +203,13 @@ async function assertReadout(section, family, axes) {
     const kind = axes.Kind.toLowerCase()
     if (kind === 'tick' || kind === 'chevron') assert.equal(await section.locator('[data-kind]').getAttribute('data-kind'), kind)
     else assert.equal(await section.locator('[data-shape]').getAttribute('data-shape'), kind)
+  } else if (family === 'Spectrum') {
+    const labels = (await root.locator('.tt--numbers span').allTextContents()).join()
+    assert.equal(labels, axes.Curve === 'Log' ? '20,100,1K,20K' : '20,5K,10K,15K,20K')
+  } else if (family === 'Log') {
+    assert.equal(await root.locator('[data-part=level]').count() > 0, axes.Detail === 'Full')
+  } else if (family === 'Table') {
+    assert.equal(await root.getByRole('button').count(), axes.Rows === 'Selectable' ? 5 : 0)
   } else if (family === 'ChatOutput') {
     assert.equal(await root.getAttribute('data-highlight'), axes.Highlight.toLowerCase())
     assert.equal(await root.getAttribute('data-size'), axes.Size.toLowerCase())
@@ -311,6 +323,33 @@ async function checkSharedState(page) {
   await page.getByRole('button', { name: 'Reset IdeaWheel' }).click()
 }
 
+/** Load and reload every entry's link. The entries are independent, so several pages share them. */
+export async function checkDeepLinks(browser, root) {
+  const queue = Object.entries(familyIds)
+  await Promise.all(Array.from({ length: 5 }, async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+    page.setDefaultTimeout(20000)
+    const issues = []
+    page.on('pageerror', e => issues.push(e.message))
+    page.on('console', msg => { if (['error','warning'].includes(msg.type())) issues.push(msg.text()) })
+    for (let entry; (entry = queue.shift());) {
+      const [exportName, id] = entry
+      const arrive = async () => {
+        await page.locator(`[data-catalog-specimen="${exportName}"] [data-totem="${exportName}"]`).first().waitFor()
+        assert.equal(await page.locator(`[data-catalog-entry="${id}"]`).getAttribute('aria-current'), 'page')
+        await sectionInView(page, id)
+      }
+      await page.goto(root + '#component/' + id, { waitUntil: 'networkidle' })
+      await arrive()
+      await page.reload({ waitUntil: 'networkidle' })
+      await arrive()
+    }
+    assert.deepEqual(issues, [])
+    await page.close()
+  }))
+  console.log('Every catalog link opens its entry, and again after a reload')
+}
+
 export async function checkCatalogEntries(page, root) {
   await page.goto(root + '#catalog', { waitUntil: 'networkidle' })
   const ids = await page.locator('[data-catalog-entry]').evaluateAll(nodes => nodes.map(node => node.dataset.catalogEntry))
@@ -319,20 +358,20 @@ export async function checkCatalogEntries(page, root) {
   const helperEntryIds = ids.filter((_, index) => streams[index] === 'helper')
   assertCatalogIndex(familyEntryIds)
   assertHelperIndex(helperEntryIds)
-  assert.equal(streams.filter(stream => stream === 'signal').length, 13)
-  assert.equal(streams.filter(stream => stream === 'readout').length, 31)
-  assert.equal(streams.filter(stream => stream === 'helper').length, 2)
+  assert.equal(streams.filter(stream => stream === 'signal').length, 16)
+  assert.equal(streams.filter(stream => stream === 'readout').length, 34)
+  assert.equal(streams.filter(stream => stream === 'helper').length, 3)
   assert.equal(await page.locator('[data-catalog-recipes][data-catalog-entry]').count(), 0)
   assert.ok(await page.locator('[data-catalog-recipes]').count())
   const specimens = await page.locator('[data-catalog-specimen]').evaluateAll(nodes => nodes.map(node => node.dataset.catalogSpecimen))
   const familySpecimens = specimens.filter(name => publicExports.includes(name))
   const helperSpecimens = specimens.filter(name => helperExports.includes(name))
-  assert.equal(familySpecimens.length, 44)
-  assert.equal(helperSpecimens.length, 2)
+  assert.equal(familySpecimens.length, 50)
+  assert.equal(helperSpecimens.length, 3)
   assert.deepEqual([...familySpecimens].sort(), [...publicExports].sort())
   assert.deepEqual([...helperSpecimens].sort(), [...helperExports].sort())
-  assert.deepEqual(familySpecimens.slice(0, 13), signalExports)
-  assert.equal(familySpecimens.filter(name => readoutExports.includes(name)).length, 31)
+  assert.deepEqual(familySpecimens.slice(0, 16), signalExports)
+  assert.equal(familySpecimens.filter(name => readoutExports.includes(name)).length, 34)
   assert.equal(await page.locator('.stage').getByText('Keep the individual parts minimal.', { exact: false }).count(), 0)
   const visualOrder = await page.evaluate(() => {
     const reading = nodes => [...nodes].sort((a, b) => {
@@ -362,18 +401,6 @@ export async function checkCatalogEntries(page, root) {
 
   for (const id of familyEntryIds) {
     await openEntry(page, id)
-  }
-
-  for (const id of familyEntryIds) {
-    await page.goto(root + '#component/' + id, { waitUntil: 'networkidle' })
-    const exportName = Object.entries(familyIds).find(([, value]) => value === id)[0]
-    await page.locator(`[data-catalog-specimen="${exportName}"] [data-totem="${exportName}"]`).first().waitFor()
-    assert.equal(await page.locator(`[data-catalog-entry="${id}"]`).getAttribute('aria-current'), 'page')
-    await sectionInView(page, id)
-    await page.reload({ waitUntil: 'networkidle' })
-    await page.locator(`[data-catalog-specimen="${exportName}"] [data-totem="${exportName}"]`).first().waitFor()
-    assert.equal(await page.locator(`[data-catalog-entry="${id}"]`).getAttribute('aria-current'), 'page')
-    await sectionInView(page, id)
   }
 
   await checkHelperEntries(page, root)
@@ -442,17 +469,17 @@ export async function checkCatalogEntries(page, root) {
   await page.getByRole('button', { name: 'Reset catalog' }).click()
 
   const pairs = manifestPairs()
-  assert.equal(pairs.length, 227)
-  assert.equal(pairs.filter(pair => signalExports.includes(pair.family)).length, 100)
-  assert.equal(pairs.filter(pair => !signalExports.includes(pair.family)).length, 127)
+  assert.equal(pairs.length, 248)
+  assert.equal(pairs.filter(pair => signalExports.includes(pair.family)).length, 115)
+  assert.equal(pairs.filter(pair => !signalExports.includes(pair.family)).length, 133)
   const seen = new Set()
   for (const pair of pairs) {
     await driveVariant(page, pair.family, pair.axes)
     seen.add(pair.family + '|' + pair.variant)
   }
-  assert.equal(seen.size, 227)
+  assert.equal(seen.size, 248)
   for (const pair of pairs) assert.ok(seen.has(pair.family + '|' + pair.variant), pair.family + ' ' + pair.variant)
-  console.log('Catalog entries, deep links, OPT, reset, shared state and 227 variants passed')
+  console.log('Catalog entries, OPT, reset, shared state and 248 variants passed')
 }
 
 async function checkHelperEntries(page, root) {
@@ -471,7 +498,7 @@ async function checkHelperEntries(page, root) {
   }
 
   const context = specimen(page, 'ParallaxContext')
-  const field = context.locator('.parallax')
+  const field = context.locator('.tt--parallax')
   const back = context.locator('[data-parallax-layer]').nth(0)
   const front = context.locator('[data-parallax-layer]').nth(1)
   const box = await field.boundingBox()
@@ -503,7 +530,7 @@ async function checkHelperEntries(page, root) {
   assert.equal(await layer.locator('[data-parallax-layer]').getAttribute('aria-hidden'), 'true')
   assert.equal(await layer.locator('[data-parallax-layer]').evaluate(node => getComputedStyle(node).pointerEvents), 'none')
   await choose(layer, 'Depth', 'Back')
-  const layerBox = await layer.locator('.parallax').boundingBox()
+  const layerBox = await layer.locator('.tt--parallax').boundingBox()
   await page.mouse.move(layerBox.x + layerBox.width - 6, layerBox.y + 8)
   await page.waitForTimeout(250)
   assert.match(await layer.locator('[data-parallax-layer]').getAttribute('style'), /translate\((-?\d+)px, (-?\d+)px\)/)

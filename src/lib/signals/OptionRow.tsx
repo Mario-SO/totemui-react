@@ -42,7 +42,7 @@ function OptionRow({
   return (
     <Frame className={className} style={style} above={above} below={below} leading={leading} trailing={trailing}
       family="OptionRow" reading={reading}>
-      <div className="tt-OptionRow stack">
+      <div className="tt-OptionRow tt--stack">
         <button
           {...native} className="tt-OptionRow" type="button" disabled={disabled} aria-pressed={current}
           onClick={event => {
@@ -54,7 +54,7 @@ function OptionRow({
             onCommit?.(next, { source: event.detail === 0 ? 'keyboard' : 'pointer', originalEvent: event.nativeEvent })
           }}
         >
-          <span className="tt-OptionRow option">
+          <span className="tt-OptionRow tt--option">
             <span className="tt-OptionRow" aria-hidden="true">
               <StateLamp state={current ? 'selected' : 'off'} om={{ word: false }} />
             </span>

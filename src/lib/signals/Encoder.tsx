@@ -1,16 +1,15 @@
-import { memo, type ComponentProps, type CSSProperties } from 'react'
-import type { Edit, Owned, Part, Regions, RootProps } from '../types.js'
+import { memo, useRef, useState, type ComponentProps } from 'react'
+import type { Curve, Edit, Owned, Part, Regions, RootProps } from '../types.js'
+import FormValue from '../internal/FormValue.js'
 import Frame from '../internal/Frame.js'
 import { cx, renderPart } from '../internal/part.js'
-import { setting } from '../internal/range.js'
-import { useBindable, useIsomorphicLayoutEffect, useLive } from '../internal/state.js'
+import { fine, nudge, setting, toFraction } from '../internal/range.js'
+import { useBindable, useIsomorphicLayoutEffect, useLive, useMergedRef } from '../internal/state.js'
+import { useWheel } from '../internal/wheel.js'
 import Binding, { type BindingProps } from '../readouts/Binding.js'
 import Delta, { type DeltaProps } from '../readouts/Delta.js'
 import Label, { type LabelProps } from '../readouts/Label.js'
 import Value, { type ValueProps } from '../readouts/Value.js'
-import rotor from '../assets/3d43cb9d16488871.svg'
-import hover from '../assets/b10374f22624d60c.svg'
-import pressed from '../assets/51bee2a1b314e556.svg'
 
 export type EncoderReading = Readonly<{
   label: string
@@ -32,7 +31,7 @@ export type EncoderOM = {
   delta?: Part<EncoderReading, Owned<DeltaProps, 'current'>>
   binding?: Part<EncoderReading, BindingProps>
 }
-type Native = Omit<ComponentProps<'div'>, keyof RootProps | 'children' | 'role' |
+type Native = Omit<ComponentProps<'div'>, keyof RootProps | 'children' | 'role' | 'defaultValue' |
   'aria-valuemin' | 'aria-valuemax' | 'aria-valuenow' | 'aria-disabled'>
 export type EncoderProps = Native & RootProps & Regions<EncoderReading> & {
   label: string
@@ -42,17 +41,24 @@ export type EncoderProps = Native & RootProps & Regions<EncoderReading> & {
   max?: number
   step?: number
   sensitivity?: number
+  /** Double-click, or press Delete, to return here. */
+  defaultValue?: number
+  curve?: Curve
+  /** Scroll over the control to change it. This holds the page still, so it is off by default. */
+  wheel?: boolean
+  /** Submit the value with a form under this name. */
+  name?: string
+  form?: string
   disabled?: boolean
   om?: false | EncoderOM
   onCommit?: (value: number, edit: Edit) => void
 }
 
-type Drag = { id: number; target: HTMLDivElement; origin: number }
-type Gesture = { start: number; drag?: Drag }
+type Drag = { id: number; target: HTMLDivElement; origin: number; last: number }
+type Gesture = { start: number; source: 'pointer' | 'keyboard' | 'wheel'; drag?: Drag }
 
-const art = {
-  '--idle': `url("${rotor}")`, '--hover': `url("${hover}")`, '--pressed': `url("${pressed}")`
-} as CSSProperties
+const rim = 'M14 0h16v2h4v2h4v4h2v2h2v4h2v16h-2v4h-2v2h-2v4h-4v2h-4v2h-16v-2h-4v-2h-4v-4h-2v-2h-2v-4h-2v-16h2v-4h2v-2h2v-4h4v-2h4Z'
+const cap = 'M14 2h16v2h4v2h2v4h4v4h2v16h-2v4h-4v4h-2v2h-4v2h-16v-2h-4v-2h-2v-4h-4v-4h-2v-16h2v-4h4v-4h2v-2h4Z'
 
 // Sample the 270° sweep in the same 2px blocks as the original indicator.
 function indicator(fraction: number) {
@@ -74,9 +80,9 @@ function detail(options: Display, prefix: string, number: number) {
 
 function Encoder({
   label, value, onValueChange, min = 0, max = 100, step = 1, sensitivity = 4,
-  disabled = false, om, onCommit, className, style, above, below, leading, trailing,
+  defaultValue, curve = 'linear', wheel = false, name, form, disabled = false, om, onCommit, className, style, above, below, leading, trailing,
   onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture,
-  onKeyDown, onKeyUp, onBlur, ...native
+  onDoubleClick, onKeyDown, onKeyUp, onBlur, ref, ...native
 }: EncoderProps) {
   if (!Number.isFinite(sensitivity) || sensitivity <= 0) {
     throw new RangeError('Encoder requires a positive finite sensitivity')
@@ -84,8 +90,11 @@ function Encoder({
   const [bound, setValue, getValue] = useBindable(value, onValueChange)
   const [gesture, setGesture, getGesture] = useLive<Gesture | undefined>(undefined)
   const current = setting(bound, min, max, step)
+  const [initial] = useState(current)
+  const control = useRef<HTMLDivElement>(null)
+  const attach = useMergedRef(control, ref)
   const active = !!gesture && !disabled
-  const fraction = (current - min) / (max - min)
+  const fraction = toFraction(current, min, max, curve)
   const mark = indicator(fraction)
   const reading: EncoderReading = { label, value: current, min, max, step, fraction, active, disabled }
   const parts = om || {}
@@ -96,10 +105,10 @@ function Encoder({
 
   function target(key: string) {
     switch (key) {
-      case 'ArrowLeft': case 'ArrowDown': return live() - step
-      case 'ArrowRight': case 'ArrowUp': return live() + step
-      case 'PageUp': return live() + 10 * step
-      case 'PageDown': return live() - 10 * step
+      case 'ArrowLeft': case 'ArrowDown': return nudge(live(), -1, min, max, step, curve)
+      case 'ArrowRight': case 'ArrowUp': return nudge(live(), 1, min, max, step, curve)
+      case 'PageUp': return nudge(live(), 10, min, max, step, curve)
+      case 'PageDown': return nudge(live(), -10, min, max, step, curve)
       case 'Home': return min
       case 'End': return max
     }
@@ -109,15 +118,29 @@ function Encoder({
   function finish(originalEvent?: Event) {
     const edit = getGesture()
     if (!edit) return
-    const { start, drag } = edit
+    const { start, drag, source } = edit
     setGesture(undefined)
     if (drag?.target.hasPointerCapture(drag.id)) drag.target.releasePointerCapture(drag.id)
     const settled = live()
     if (!originalEvent || disabled) setValue(start)
     else if (settled !== start) {
-      onCommit?.(settled, { originalEvent, source: drag ? 'pointer' : 'keyboard' })
+      onCommit?.(settled, { originalEvent, source })
     }
   }
+
+  function restore(originalEvent: Event, source: 'pointer' | 'keyboard') {
+    if (disabled || defaultValue === undefined || getGesture()) return
+    setGesture({ start: live(), source })
+    setValue(setting(defaultValue, min, max, step))
+    finish(originalEvent)
+  }
+
+  useWheel(control, wheel && !disabled, count => {
+    const edit = getGesture()
+    if (edit && edit.source !== 'wheel') return
+    if (!edit) setGesture({ start: live(), source: 'wheel' })
+    setValue(nudge(live(), count, min, max, step, curve))
+  }, event => { if (getGesture()?.source === 'wheel') finish(event) })
 
   useIsomorphicLayoutEffect(() => {
     const edit = getGesture()
@@ -131,31 +154,33 @@ function Encoder({
   return (
     <Frame className={className} style={style} above={above} below={below} leading={leading} trailing={trailing}
       family="Encoder" reading={reading}>
-      <div className="tt-Encoder encoder">
+      <div className="tt-Encoder tt--encoder">
         {renderPart(parts.label, reading, props => <Label {...props} text={label} />)}
 
-        <div {...native} className={cx('tt-Encoder', active && 'active')} data-part="control" role="slider"
+        <div {...native} ref={attach} className={cx('tt-Encoder', active && 'tt--active')} data-part="control" role="slider"
           tabIndex={disabled ? -1 : native.tabIndex ?? 0}
           aria-label={native['aria-label'] ?? label}
           aria-disabled={disabled} aria-valuemin={min} aria-valuemax={max} aria-valuenow={current}
-          style={art}
           onPointerDown={event => {
             onPointerDown?.(event)
-            if (disabled || event.defaultPrevented || event.button !== 0 || getGesture()) return
+            if (disabled || event.defaultPrevented || event.button !== 0 || getGesture()?.drag) return
+            if (getGesture()) finish(event.nativeEvent)
             const target = event.currentTarget
             target.focus({ preventScroll: true })
             target.setPointerCapture(event.pointerId)
             setGesture({
-              start: live(),
-              drag: { id: event.pointerId, target, origin: event.clientX - event.clientY }
+              start: live(), source: 'pointer',
+              drag: { id: event.pointerId, target, origin: event.clientX - event.clientY, last: event.clientX - event.clientY }
             })
           }}
           onPointerMove={event => {
             onPointerMove?.(event)
             const edit = getGesture()
             if (disabled || event.defaultPrevented || edit?.drag?.id !== event.pointerId) return
-            const pixels = event.clientX - event.clientY - edit.drag.origin
-            setValue(setting(edit.start + Math.trunc(pixels / sensitivity) * step, min, max, step))
+            const last = event.clientX - event.clientY
+            const origin = edit.drag.origin + (event.shiftKey ? (last - edit.drag.last) * (1 - fine) : 0)
+            setGesture({ ...edit, drag: { ...edit.drag, origin, last } })
+            setValue(nudge(edit.start, Math.trunc((last - origin) / sensitivity), min, max, step, curve))
           }}
           onPointerUp={event => {
             if (getGesture()?.drag?.id === event.pointerId) finish(event.nativeEvent)
@@ -169,6 +194,10 @@ function Encoder({
             if (getGesture()?.drag?.id === event.pointerId) finish()
             onLostPointerCapture?.(event)
           }}
+          onDoubleClick={event => {
+            onDoubleClick?.(event)
+            if (!event.defaultPrevented) restore(event.nativeEvent, 'pointer')
+          }}
           onKeyDown={event => {
             onKeyDown?.(event)
             if (disabled || event.defaultPrevented) return
@@ -178,15 +207,20 @@ function Encoder({
               finish()
               return
             }
+            if (event.key === 'Delete' || event.key === 'Backspace') {
+              restore(event.nativeEvent, 'keyboard')
+              return
+            }
             const next = target(event.key)
             if (next === undefined) return
             event.preventDefault()
             if (edit?.drag) return
-            if (!edit) setGesture({ start: live() })
-            setValue(setting(next, min, max, step))
+            if (edit?.source === 'wheel') finish(event.nativeEvent)
+            if (edit?.source !== 'keyboard') setGesture({ start: live(), source: 'keyboard' })
+            setValue(next)
           }}
           onKeyUp={event => {
-            if (!getGesture()?.drag && target(event.key) !== undefined) finish(event.nativeEvent)
+            if (getGesture()?.source === 'keyboard' && target(event.key) !== undefined) finish(event.nativeEvent)
             onKeyUp?.(event)
           }}
           onBlur={event => {
@@ -194,15 +228,14 @@ function Encoder({
             onBlur?.(event)
           }}
         >
-          <svg className="tt-Encoder" data-part="rotor" width="44" height="44" aria-hidden="true">
-            {Math.abs(fraction - 0.72) > 1e-12 && <>
-              {/* Cover the baked MIX index inside the cap, keeping the pixel rim stationary. */}
-              <rect className="tt-Encoder" x="22" y="10" width="18" height="12" fill="var(--cap)" />
-              <path className="tt-Encoder" d={mark.path} fill="var(--tt-pink)" />
-              <rect className="tt-Encoder" x={mark.x} y={mark.y} width="4" height="4" fill="currentColor" />
-            </>}
+          <svg className="tt-Encoder" data-part="rotor" width="44" height="44" aria-hidden="true" shapeRendering="crispEdges">
+            <path className="tt-Encoder" d={rim} fill="var(--rim)" />
+            <path className="tt-Encoder" d={cap} fill="var(--cap)" />
+            <path className="tt-Encoder" d={mark.path} fill="var(--tt-pink)" />
+            <rect className="tt-Encoder" x={mark.x} y={mark.y} width="4" height="4" fill="currentColor" />
           </svg>
         </div>
+        {name && <FormValue name={name} form={form} value={current} disabled={disabled} onReset={() => setValue(initial)} />}
 
         {renderPart(parts.value, reading, props => <Value {...props} value={current} />)}
         {typeof parts.secondaryValue === 'number' ? <Value treatment="plain" value={parts.secondaryValue} />

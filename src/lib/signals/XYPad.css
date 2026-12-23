@@ -1,14 +1,14 @@
-.pad.tt-XYPad { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.tt--pad.tt-XYPad { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 [data-part="axisLabels"].tt-XYPad { display: flex; gap: 16px; --tt-label-tracking: 1px; }
 [data-part="control"].tt-XYPad {
   position: relative;
-  width: 128px;
-  height: 128px;
+  width: var(--plot);
+  height: var(--plot);
   overflow: hidden;
   --boundary: var(--tt-line);
   background:
-    linear-gradient(var(--tt-line), var(--tt-line)) 1px 64px / 126px 1px no-repeat,
-    linear-gradient(var(--tt-line), var(--tt-line)) 64px 1px / 1px 126px no-repeat;
+    linear-gradient(var(--tt-line), var(--tt-line)) 1px calc(var(--plot) / 2) / calc(100% - 2px) 1px no-repeat,
+    linear-gradient(var(--tt-line), var(--tt-line)) calc(var(--plot) / 2) 1px / 1px calc(100% - 2px) no-repeat;
 }
 [data-part="trail"].tt-XYPad, [data-part="boundary"].tt-XYPad, input.tt-XYPad { position: absolute; inset: 0; }
 [data-part="boundary"].tt-XYPad { border: 1px solid var(--boundary); }
@@ -19,7 +19,7 @@
   margin: -2px;
   background: var(--tt-paper);
 }
-img.tt-XYPad { display: none; position: absolute; inset: -4px; }
+.tt--grip.tt-XYPad { display: none; position: absolute; inset: -4px; }
 input.tt-XYPad {
   margin: 0;
   width: 100%;
@@ -30,11 +30,11 @@ input.tt-XYPad {
   cursor: pointer;
 }
 input.tt-XYPad:disabled { cursor: default; }
-.disabled.tt-XYPad { filter: opacity(44%); }
-[data-part="control"].tt-XYPad:not(.disabled, .active):has(:where(.tt-XYPad):focus-visible) { --boundary: var(--tt-blue); }
-[data-part="control"].tt-XYPad:hover:not(.disabled, .active, :has(:focus-visible)) {
+.tt--disabled.tt-XYPad { filter: opacity(44%); }
+[data-part="control"].tt-XYPad:not(.tt--disabled, .tt--active):has(:where(.tt-XYPad):focus-visible) { --boundary: var(--tt-blue); }
+[data-part="control"].tt-XYPad:hover:not(.tt--disabled, .tt--active, :has(:focus-visible)) {
   --boundary: var(--tt-muted);
   background-color: var(--tt-panel);
 }
-.active.tt-XYPad img:where(.tt-XYPad), [data-part="control"].tt-XYPad:hover:not(.disabled, :has(:focus-visible)) img:where(.tt-XYPad) { display: block; }
-.active.tt-XYPad [data-part="point"]:where(.tt-XYPad) { box-shadow: 0 0 0 2px var(--tt-blue); }
+.tt--active.tt-XYPad .tt--grip:where(.tt-XYPad), [data-part="control"].tt-XYPad:hover:not(.tt--disabled, :has(:focus-visible)) .tt--grip:where(.tt-XYPad) { display: block; }
+.tt--active.tt-XYPad [data-part="point"]:where(.tt-XYPad) { box-shadow: 0 0 0 2px var(--tt-blue); }

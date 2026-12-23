@@ -1,9 +1,10 @@
 import { memo } from 'react'
 import type { Owned, Part, Regions, RootProps } from '../types.js'
 import Frame from '../internal/Frame.js'
+import Glyph from '../internal/Glyph.js'
 import { cx, renderPart } from '../internal/part.js'
 import Value, { type ValueProps } from './Value.js'
-import arrow from '../assets/b6cdd0bb104b5d99.svg'
+import arrow from '../assets/arrow.svg'
 
 export type DeltaReading = Readonly<{
   baseline: number
@@ -50,12 +51,12 @@ function Delta({
 
   return (
     <Frame {...rest} family="Delta" reading={reading} data-layout={layout}>
-      <div className={cx('tt-Delta delta', layout === 'stacked' && 'stacked')}>
+      <div className={cx('tt-Delta tt--delta', layout === 'stacked' && 'tt--stacked')}>
         <div className="tt-Delta" data-part="comparison">
           <Value treatment="plain" value={format(baseline)} />
           {detail && (
             <div className="tt-Delta" data-part="current">
-              <img className="tt-Delta" src={arrow} width="9" height="7" alt="" />
+              <Glyph src={arrow} width={9} height={7} color="var(--tt-muted)" />
               {renderPart(detail, reading, props =>
                 <Value {...props} treatment={props.treatment ?? 'plain'} value={current}
                   format={props.format ?? (() => format(current))} />)}

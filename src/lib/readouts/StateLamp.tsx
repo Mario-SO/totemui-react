@@ -2,10 +2,10 @@ import { memo } from 'react'
 import type { Part, Regions, RootProps } from '../types.js'
 import Frame from '../internal/Frame.js'
 import Time, { type TimeProps } from './Time.js'
-import on from '../assets/4439470c6b9081d4.svg'
-import off from '../assets/e6ac696c76cd7dcd.svg'
-import selected from '../assets/3b3e3ba6c4e94266.svg'
-import pending from '../assets/04c342fb14e2889d.svg'
+import on from '../assets/lamp-on.svg'
+import off from '../assets/lamp-off.svg'
+import selected from '../assets/lamp-selected.svg'
+import pending from '../assets/lamp-pending.svg'
 
 const indicators = {
   on: { asset: on, tone: 'green' },
@@ -31,7 +31,7 @@ function StateLamp({ state, om, ...rest }: StateLampProps) {
 
   return (
     <Frame {...rest} family="StateLamp" reading={reading}>
-      <div className="tt-StateLamp lamp" data-state={state}>
+      <div className="tt-StateLamp tt--lamp" data-state={state}>
         <span className="tt-StateLamp" role="img" aria-label={state} style={{ color: `var(--tt-${indicator.tone})` }}>
           <span className="tt-StateLamp" data-part="indicator" style={{ maskImage: `url("${indicator.asset}")` }} />
           {om !== false && om?.word !== false &&

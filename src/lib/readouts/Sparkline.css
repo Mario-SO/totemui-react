@@ -1,21 +1,21 @@
-.sparkline.tt-Sparkline {
+.tt--sparkline.tt-Sparkline {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  width: 165px;
+  width: var(--plot);
   column-gap: var(--tt-gap);
   --tt-label-tracking: 1px;
 }
-svg.tt-Sparkline { flex: none; background: center no-repeat; }
+svg.tt-Sparkline { flex: none; background: repeating-linear-gradient(to right, var(--tt-line) 0 1px, transparent 0 4px) center / 100% 1px no-repeat; }
 [data-part="low"].tt-Sparkline, [data-part="high"].tt-Sparkline {
   stroke: var(--tt-ink);
   stroke-width: 2;
   paint-order: stroke;
 }
-.sparkline.tt-Sparkline > div:where(.tt-Sparkline) {
+.tt--sparkline.tt-Sparkline > div:where(.tt-Sparkline) {
   display: flex;
   align-items: center;
   gap: 4px;
   padding-top: 6px;
 }
-.sparkline.tt-Sparkline > div:where(.tt-Sparkline):empty { display: none; }
+.tt--sparkline.tt-Sparkline > div:where(.tt-Sparkline):empty { display: none; }

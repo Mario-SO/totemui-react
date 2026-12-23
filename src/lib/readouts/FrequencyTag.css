@@ -1,4 +1,4 @@
-.tag.tt-FrequencyTag {
+.tt--tag.tt-FrequencyTag {
   position: relative;
   padding: 0 1px 0 16px;
 }
@@ -22,14 +22,14 @@
   background: var(--tt-ink);
 }
 
-.selected.tt-FrequencyTag {
+.tt--selected.tt-FrequencyTag {
   height: 14px;
   border: none;
   color: var(--tt-ink);
   background: var(--tt-paper);
 }
 
-.live.tt-FrequencyTag {
+.tt--live.tt-FrequencyTag {
   color: var(--tt-green);
   border-color: currentColor;
 }

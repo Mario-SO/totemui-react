@@ -1,0 +1,2 @@
+.tt--spectrum.tt-Spectrum { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: var(--plot); }
+svg.tt-Spectrum { flex: none; }

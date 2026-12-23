@@ -6,7 +6,7 @@
 [![MIT license](https://img.shields.io/badge/License-MIT-ecebe6?style=flat-square&labelColor=101015)](https://github.com/Mario-SO/totemui-react/blob/main/LICENSE)
 [![Original project by Iltimas Doha](https://img.shields.io/badge/Original-TOTEMui-f08ccc?style=flat-square&labelColor=101015)](https://github.com/iltimasd/totemui)
 
-Build a mixing desk, track a flight, or give one very important number its own little console. **13 Signals** take input. **31 Readouts** show what changed.
+Build a mixing desk, track a flight, or give one very important number its own little console. **16 Signals** take input. **34 Readouts** show what changed.
 
 **[TOTEMui](https://github.com/iltimasd/totemui) is the work of Iltimas Doha**, who created the concept, design and components for Svelte 5. This is an unofficial community port for React 19.
 
@@ -57,7 +57,7 @@ The Fader is a **Signal**. It sends each edit to `setGain`. The Meter is a **Rea
 
 - **Controlled** — Pass `value` and `onValueChange` together. Your state decides where the Fader lands.
 - **Uncontrolled** — Pass `<Fader label="GAIN" value={70} />`. The Fader keeps its own edits and follows `value` when that prop changes.
-- **On commit** — Use `onCommit={(value, edit) => …}` for work that should happen once when a gesture ends with a changed value. The Fader reports `edit.source` as `'pointer'` or `'keyboard'`.
+- **On commit** — Use `onCommit={(value, edit) => …}` for work that should happen once when a gesture ends with a changed value. The Fader reports `edit.source` as `'pointer'`, `'keyboard'` or `'wheel'`.
 
 ## Optionally Maximal
 
@@ -107,6 +107,76 @@ export function Send() {
         active ? <Label text="ADJUSTING" tone="green" /> : null
       }
     />
+  )
+}
+```
+
+### Control feel
+
+Hold **Shift** while dragging a `Fader`, `Encoder` or `XYPad` to move at a tenth of the speed. **Escape** puts back the value you started from.
+
+- `defaultValue` — Double-click, or press Delete, to return here.
+- `curve="log"` — Give every octave equal room on a `Fader`, `Encoder`, `Scale` or `Spectrum`. The range must start above zero.
+- `wheel` — Change a `Fader` or `Encoder` by scrolling over it. This is off by default because it holds the page still.
+
+```tsx
+import { Fader } from 'totemui-react'
+
+export function Cutoff() {
+  return (
+    <Fader
+      label="CUTOFF"
+      value={440}
+      min={20}
+      max={20000}
+      defaultValue={440}
+      curve="log"
+      length={240}
+      wheel
+      om={{ label: true, value: { om: { unit: 'HZ' } }, scale: true }}
+    />
+  )
+}
+```
+
+### Size and theme
+
+Set `length` on rails, meters, scales and timelines. Set `size` on `Grid`, `MovementTrail`, `XYPad` and `Scope`, and `width` and `height` on `Sparkline` and `Spectrum`. All of them take whole pixels, so lines and dithers stay sharp.
+
+Everything is drawn from the theme tokens. Override them on `:root`, or on any element to restyle what is inside it.
+
+```css
+.night {
+  --tt-ink: #0b0500;
+  --tt-panel: #170c02;
+  --tt-line: #4a2a08;
+  --tt-muted: #a8621c;
+  --tt-paper: #ffd9a0;
+  --tt-blue: #ffb454;
+}
+```
+
+### Forms
+
+Give a `Fader`, `Encoder`, `Stepper`, `Switch`, `Selector`, `WheelSelector`, `Dropdown` or `TextInput` a `name` and its value submits with the form. A form reset puts the control back too.
+
+### Keyboard shortcuts
+
+`useBindings` runs actions from keys and chords. It stays quiet while someone types, and a focused control keeps the keys it uses. Pass a ref as the second argument to listen only while focus is inside that element.
+
+```tsx
+import { useState } from 'react'
+import { Binding, StateLamp, useBindings } from 'totemui-react'
+
+export function Arm() {
+  const [armed, setArmed] = useState(false)
+  useBindings({ 'Shift+A': () => setArmed(on => !on) })
+
+  return (
+    <>
+      <Binding input="chord" keys={['SHIFT', 'A']} face="red" />
+      <StateLamp state={armed ? 'on' : 'off'} />
+    </>
   )
 }
 ```
@@ -171,7 +241,7 @@ export function FloatingChannel() {
 
 ## Components
 
-### Signals · 13
+### Signals · 16
 
 | Signal | Input |
 | --- | --- |
@@ -188,8 +258,11 @@ export function FloatingChannel() {
 | `Scrubber` | Seek along a timeline |
 | `RangeSelector` | Set the start and end of an interval |
 | `Transport` | Issue playback commands |
+| `StepGrid` | Paint a pattern of steps |
+| `WheelSelector` | Aim at one of the choices around a dial |
+| `Dropdown` | Pick from a native menu |
 
-### Readouts · 31
+### Readouts · 34
 
 | Readout | Output |
 | --- | --- |
@@ -199,6 +272,7 @@ export function FloatingChannel() {
 | `Scale` | Tick marks and graduations |
 | `Delta` | Change from a baseline |
 | `Sparkline` | Recent samples in a compact plot |
+| `Spectrum` | Levels across a range, with a waterfall |
 | `Counter` | Current count against a total |
 | `StateLamp` | Status light |
 | `Live` | Live, held or idle indicator |
@@ -208,7 +282,7 @@ export function FloatingChannel() {
 | `EventLanes` | Events arranged by track |
 | `Grid` | Cartesian or polar reference grid |
 | `MovementTrail` | Path through recent points |
-| `Scope` | Radar sweep and targets |
+| `Scope` | Radar sweep and selectable targets |
 | `Blip` | Single target symbol |
 | `DataTag` | Target name and reading |
 | `FrequencyTag` | Frequency and tuning state |
@@ -224,6 +298,8 @@ export function FloatingChannel() {
 | `Panel` | Titled frame for child content |
 | `Callout` | Multiline annotation |
 | `ChatOutput` | Message display |
+| `Log` | Timed lines that follow the newest |
+| `Table` | Aligned rows, selectable if you like |
 
 ## Consoles
 
@@ -260,10 +336,6 @@ These recordings come from the React demo. Run `npm run dev` and scroll down the
 
 The built JavaScript modules carry the `'use client'` directive. In the Next.js App Router, put state, event handlers and region functions in a Client Component. Import the theme once in your root layout. Keep props crossing from the server serializable.
 
-### How the 1:1 port is checked
-
-The [parity suite](https://github.com/Mario-SO/totemui-react/blob/main/tests/parity.mjs) opens both implementations in Chromium, controls time and randomness, and compares DOM trees and screenshot pixels. It covers routes, catalog variants, option toggles, motion and scripted interactions. The comparison accounts for framework-specific copy and links, code examples and the port’s credit line.
-
 ## Development
 
 Use Node.js 20.19 or later. Run each command from the repository root.
@@ -278,11 +350,7 @@ npm run build:demo  # Static demo in build/
 npm test            # Build, browser tests and packed-package consumer
 ```
 
-For parity checks, install dependencies in a separate checkout of the [original repository](https://github.com/iltimasd/totemui), then point to its root.
-
-```sh
-TOTEMUI_UPSTREAM=/path/to/totemui npm run parity
-```
+Run one group of browser tests with `node tests/check.mjs controls`. CI runs everything on each pull request, including an accessibility check.
 
 ## Credits and license
 

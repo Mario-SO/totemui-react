@@ -1,26 +1,26 @@
-.counter.tt-Counter, [data-part].tt-Counter {
+.tt--counter.tt-Counter, [data-part].tt-Counter {
   display: flex;
   align-items: center;
   gap: 2px;
 }
 
-.counter.tt-Counter { gap: 12px; }
+.tt--counter.tt-Counter { gap: 12px; }
 [data-part="remaining"].tt-Counter { gap: 4px; }
 [data-part="remaining"].tt-Counter:empty { display: none; }
 
-.stacked.tt-Counter {
+.tt--stacked.tt-Counter {
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
 }
 
-.stacked.tt-Counter [data-part="count"]:where(.tt-Counter) {
+.tt--stacked.tt-Counter [data-part="count"]:where(.tt-Counter) {
   flex-direction: column;
   align-items: flex-end;
   gap: 0;
 }
 
-.stacked.tt-Counter [data-part="remaining"]:where(.tt-Counter) { padding-bottom: 1px; }
+.tt--stacked.tt-Counter [data-part="remaining"]:where(.tt-Counter) { padding-bottom: 1px; }
 
 span.tt-Counter {
   position: relative;

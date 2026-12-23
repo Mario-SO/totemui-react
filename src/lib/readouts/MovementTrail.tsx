@@ -1,8 +1,9 @@
-import { memo } from 'react'
+import { memo, type CSSProperties } from 'react'
 import type { AxisRange, Owned, Part, Point, Regions, RootProps } from '../types.js'
 import Frame from '../internal/Frame.js'
 import { renderPart } from '../internal/part.js'
-import { padRange, pixelPath, project } from '../internal/position.js'
+import { padRange, pixelPath, plotSize, project } from '../internal/position.js'
+import { pixels } from '../internal/range.js'
 import Grid, { type GridProps } from './Grid.js'
 import Marker, { type MarkerProps } from './Marker.js'
 
@@ -14,7 +15,7 @@ export type MovementTrailReading = Readonly<{
   previous: Point | undefined
   latest: Point | undefined
 }>
-type Backdrop = Owned<GridProps, 'display' | 'point' | 'previous' | 'trail' | 'xRange' | 'yRange'>
+type Backdrop = Owned<GridProps, 'display' | 'point' | 'previous' | 'trail' | 'xRange' | 'yRange' | 'size'>
 export type MovementTrailOM = {
   grid?: Part<MovementTrailReading, Backdrop>
   points?: boolean
@@ -25,6 +26,8 @@ export type MovementTrailProps = RootProps & Regions<MovementTrailReading> & {
   path?: MovementTrailReading['path']
   xRange?: AxisRange
   yRange?: AxisRange
+  /** Side of the square plot in whole pixels. */
+  size?: number
   om?: false | MovementTrailOM
 }
 
@@ -38,15 +41,16 @@ function opacity(fraction: number) {
 }
 
 function MovementTrail({
-  points, path = 'fading', xRange = padRange, yRange = padRange, om, ...rest
+  points, path = 'fading', xRange = padRange, yRange = padRange, size = plotSize, om, ...rest
 }: MovementTrailProps) {
   const reading: MovementTrailReading = {
     points, path, xRange, yRange, previous: points.at(-2), latest: points.at(-1)
   }
+  const side = pixels(size, 32)
   const grid = om && om.grid
   const showPoints = om === false ? false : om?.points ?? true
   const previous = om === false ? false : om?.previous ?? true
-  const projected = points.map(point => project(point, xRange, yRange))
+  const projected = points.map(point => project(point, xRange, yRange, side))
   const prior = projected.at(-2)
   const latest = projected.at(-1)
   const segments = projected.slice(0, -1).map((start, i, starts) => ({
@@ -60,15 +64,15 @@ function MovementTrail({
 
   return (
     <Frame {...rest} family="MovementTrail" reading={reading} data-path={path}>
-      <div className="tt-MovementTrail trail">
+      <div className="tt-MovementTrail tt--trail" style={{ '--plot': side + 'px' } as CSSProperties}>
         {grid &&
           <div className="tt-MovementTrail" data-part="grid">
             {renderPart(grid, reading, backdrop =>
-              <Grid {...backdrop} display="grid" xRange={xRange} yRange={yRange}
+              <Grid {...backdrop} size={side} display="grid" xRange={xRange} yRange={yRange}
                 point={undefined} previous={undefined} trail={undefined}
                 om={backdrop.om === false ? false : { center: false, ...backdrop.om }} />)}
           </div>}
-        <svg className="tt-MovementTrail" width="128" height="128" role="img" aria-label={summary}
+        <svg className="tt-MovementTrail" width={side} height={side} role="img" aria-label={summary}
           shapeRendering="crispEdges">
           <g className="tt-MovementTrail" data-part="trace"
             fill={path === 'solid' ? 'var(--tt-blue)' : 'var(--tt-green)'}>
@@ -84,12 +88,12 @@ function MovementTrail({
             </g>}
         </svg>
         {previous && prior &&
-          <div className="tt-MovementTrail marker" data-part="previous"
+          <div className="tt-MovementTrail tt--marker" data-part="previous"
             style={{ left: `${prior.x}px`, top: `${prior.y}px` }}>
             {renderPart(previous, reading, props => <Marker {...props} shape="outline" />)}
           </div>}
         {latest &&
-          <div className="tt-MovementTrail marker" data-part="latest"
+          <div className="tt-MovementTrail tt--marker" data-part="latest"
             style={{ left: `${latest.x}px`, top: `${latest.y}px` }}>
             <Marker shape="square" />
           </div>}

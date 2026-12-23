@@ -2,7 +2,7 @@ import { memo, useRef, type ComponentProps, type CSSProperties, type PointerEven
 import type { Edit, Interval, Owned, Part, Regions, RootProps } from '../types.js'
 import Frame from '../internal/Frame.js'
 import { cx, renderPart } from '../internal/part.js'
-import { setting } from '../internal/range.js'
+import { pixels, setting } from '../internal/range.js'
 import { useBindable, useIsomorphicLayoutEffect, useLive } from '../internal/state.js'
 import { durationText, timePixel } from '../internal/timeline.js'
 import Binding, { type BindingProps } from '../readouts/Binding.js'
@@ -40,6 +40,8 @@ export type RangeSelectorProps = Native & RootProps & Regions<RangeSelectorReadi
   max?: number
   step?: number
   minSpan?: number
+  /** Travel in whole pixels. */
+  length?: number
   disabled?: boolean
   om?: false | RangeSelectorOM
   onCommit?: (value: Interval, edit: Edit) => void
@@ -58,7 +60,7 @@ function same(a: Interval, b: Interval) {
 }
 
 function RangeSelector({
-  label, value, onValueChange, min = 0, max = 100, step = 1, minSpan = 0,
+  label, value, onValueChange, min = 0, max = 100, step = 1, minSpan = 0, length = 181,
   disabled = false, om, onCommit, className, style, above, below, leading, trailing,
   ...native
 }: RangeSelectorProps) {
@@ -80,7 +82,8 @@ function RangeSelector({
     label, value: current, min, max, step, minSpan, span, active, disabled
   }
   const parts = om || {}
-  const pixel = (n: number) => timePixel(n, [min, max], 181)
+  const travel = pixels(length, 24)
+  const pixel = (n: number) => timePixel(n, [min, max], travel)
   const name = native['aria-label'] ?? label
 
   function change(thumb: Thumb, next: number) {
@@ -103,7 +106,7 @@ function RangeSelector({
 
   function position(event: PointerEvent<HTMLInputElement>) {
     const rect = event.currentTarget.getBoundingClientRect()
-    return min + ((event.clientX - rect.left) * 181 / rect.width - 0.5) / 180 * (max - min)
+    return min + ((event.clientX - rect.left) * travel / rect.width - 0.5) / (travel - 1) * (max - min)
   }
 
   function press(event: PointerEvent<HTMLInputElement>) {
@@ -146,11 +149,12 @@ function RangeSelector({
   return (
     <Frame className={className} style={style} above={above} below={below} leading={leading} trailing={trailing}
       family="RangeSelector" reading={reading}>
-      <div {...native} className="tt-RangeSelector range" role="group" aria-label={name}>
+      <div {...native} className="tt-RangeSelector tt--range" role="group" aria-label={name}
+        style={{ '--rail': travel + 'px' } as CSSProperties}>
         {renderPart(parts.label, reading, props => <Label {...props} text={label} />)}
         {renderPart(parts.span, reading, props => <Value om={{ prefix: 'SPAN', unit: 's' }} {...props} value={span} />)}
-        <div className="tt-RangeSelector track">
-          <div className={cx('tt-RangeSelector', active && 'active', disabled && 'disabled')} data-part="control"
+        <div className="tt-RangeSelector tt--track">
+          <div className={cx('tt-RangeSelector', active && 'tt--active', disabled && 'tt--disabled')} data-part="control"
             style={{ '--start': pixel(start) + 'px', '--end': pixel(end) + 'px' } as CSSProperties}>
             {thumbs.map(thumb => (
               <input key={thumb} className="tt-RangeSelector" type="range"
@@ -193,14 +197,14 @@ function RangeSelector({
             <span className="tt-RangeSelector" data-part="end" />
           </div>
           {renderPart(parts.scale, reading, props =>
-            <Scale {...props} min={min} max={max} orientation="horizontal" />)}
+            <Scale length={travel} {...props} min={min} max={max} orientation="horizontal" />)}
         </div>
         {renderPart(parts.endpoints, reading, props => <>
           <Value treatment="plain" format={timestamp} om={{ prefix: 'IN' }} {...props.start} value={start} />
           <Value treatment="plain" format={timestamp} om={{ prefix: 'OUT' }} {...props.end} value={end} />
         </>)}
         {renderPart(parts.distribution, reading, props =>
-          <Sparkline plot="bars" {...props} om={props.om === false ? false : {
+          <Sparkline plot="bars" width={travel - 16} {...props} om={props.om === false ? false : {
             ...props.om, latest: props.om?.latest ?? false
           }} />)}
         {renderPart(parts.binding, reading, props => <Binding {...props} />)}

@@ -49,15 +49,15 @@ function ChatOutput({
 
   return (
     <Frame {...rest} family="ChatOutput" reading={reading} data-size={size} data-highlight={highlight}>
-      <div className={cx('tt-ChatOutput chat', size === 'compact' && 'compact')}>
+      <div className={cx('tt-ChatOutput tt--chat', size === 'compact' && 'tt--compact')}>
         {(header || timed) &&
-          <div className="tt-ChatOutput row">
+          <div className="tt-ChatOutput tt--row">
             {header &&
               <div className="tt-ChatOutput" data-part="header">
                 {typeof header === 'function' ? header(reading)
                   : <span className="tt-ChatOutput">{header}</span>}
               </div>}
-            <div className="tt-ChatOutput divider" />
+            <div className="tt-ChatOutput tt--divider" />
             {timed &&
               <div className="tt-ChatOutput" data-part="time">
                 {typeof time === 'function' ? time(reading)
@@ -69,9 +69,9 @@ function ChatOutput({
             <span key={i}
               className={cx(
                 'tt-ChatOutput',
-                part.blank && 'blank',
-                !part.blank && part.face && highlight === 'marker' && 'marker',
-                part.face && highlight === 'ink' && 'ink'
+                part.blank && 'tt--blank',
+                !part.blank && part.face && highlight === 'marker' && 'tt--marker',
+                part.face && highlight === 'ink' && 'tt--ink'
               )}
               style={part.face && { '--face': `var(--tt-${part.face})` } as CSSProperties}
             >{part.text}</span>)}

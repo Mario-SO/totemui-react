@@ -2,14 +2,14 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSP
 import {
   Binding, Button, Callout, ChatOutput, Controls, Counter, DataTag, Delta, Encoder,
   EventLanes, Fader, FrequencyTag, Header, Label, Live, Marker, Meter, OptionRow,
-  Panel, RangeSelector, Scope, Scrubber, Selector, Sparkline, StateLamp, Status,
-  Stepper, Switch, TextInput, Time, TimeAxis, Transport, TriggerPad, Value, useClockFps,
+  Panel, RangeSelector, Scope, Scrubber, Selector, Sparkline, Spectrum, StateLamp, Status,
+  Stepper, Switch, TextInput, Time, TimeAxis, Transport, TriggerPad, Value, WheelSelector, useBindings,
+  useClockFps,
   type FaceKeysReading, type Track, type TransportCommand
 } from 'totemui-react'
 import { usePrefersReducedMotion } from '../../lib/internal/state.js'
 import { useSharedCatalog } from '../shared.js'
 import { directions, targets } from '../instrument/data.js'
-import Direction from '../instrument/Direction.js'
 import { clock, useSweep } from '../motion.js'
 import Fps from '../Fps.js'
 import Readme from './Readme.js'
@@ -70,11 +70,12 @@ export default function Landing() {
     volume * shared.output / 100 * (.8 + .2 * Math.sin(i * 1.8 + frame)) * (knobs[0].value / 100))
   const mixLevel = levels.reduce((sum, level) => sum + level, 0) / levels.length
   const history = shared.samples.map(n => Math.round(n * shared.output / 100))
-  const spectrum = Array.from({ length: 82 }, (_, i) => {
+  const spectra = Array.from({ length: 10 }, (_, age) => Array.from({ length: 82 }, (_, i) => {
     const d = (i - knobs[1].value * .8) / 7
     const envelope = .16 + .7 * Math.exp(-d * d) + .3 * Math.exp(-((d - 4) ** 2))
-    return shared.gain * envelope * (.82 + .28 * Math.sin(i * 3.2 + frame * .6))
-  })
+    return shared.gain * envelope * (.82 + .28 * Math.sin(i * 3.2 + (frame - age) * .6))
+  }))
+  const tuned = 110 + knobs[1].value * .32
 
   // Ticks advance this copy, so a late render never drops one.
   const playhead = useRef(shared.playhead)
@@ -121,12 +122,7 @@ export default function Landing() {
     else if (next >= steps) seek(steps)
     else setPlayhead(next)
   })
-  const shortcut = useEffectEvent((e: KeyboardEvent) => {
-    if (e.defaultPrevented || e.repeat || e.metaKey || e.altKey || e.ctrlKey || e.isComposing ||
-        e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
-    const i = keys.findIndex(k => k.key === e.key.toUpperCase())
-    if (i >= 0) hit(i)
-  })
+  useBindings(Object.fromEntries(keys.map(({ key }, i) => [key, () => hit(i)])))
 
   const pulsing = shared.active && !reducedMotion
   useEffect(() => {
@@ -136,11 +132,6 @@ export default function Landing() {
   useEffect(() => {
     if (playing) return clock.subscribe('motion', ms => advance(ms))
   }, [playing])
-  useEffect(() => {
-    const down = (event: KeyboardEvent) => shortcut(event)
-    window.addEventListener('keydown', down)
-    return () => window.removeEventListener('keydown', down)
-  }, [])
   useEffect(() => { document.title = 'TOTEMui' }, [])
 
   return <>
@@ -163,7 +154,6 @@ export default function Landing() {
           <Controls palette="" motion={fps + ' FPS'} variants="" layout="inline" motionControl={
             <div className="demo-Landing fps">
               <Fps />
-              <span className="demo-Landing" aria-hidden="true"><Marker shape="chevron" tone="paper" /></span>
             </div>
           } />
         </div>
@@ -250,7 +240,8 @@ export default function Landing() {
           </section>
 
           <section className="demo-Landing wheel stack" aria-label="Idea wheel">
-            <Direction items={wheel} slot={slot} onSlotChange={setSlot} />
+            <WheelSelector label="Idea direction" items={wheel} value={wheel[slot - 1].id}
+              onValueChange={id => setSlot(wheel.findIndex(item => item.id === id) + 1)} />
             <div className="demo-Landing line">
               <Stepper label="Slot" min={1} max={8} value={slot} onValueChange={setSlot} />
               <OptionRow name="PIN" selected={pins[slot - 1]} onSelectedChange={on => setPins(replace(pins, slot - 1, on))} />
@@ -258,10 +249,10 @@ export default function Landing() {
           </section>
 
           <section className="demo-Landing spectrum stack" aria-label="Spectrum">
-            <Sparkline samples={spectrum} min={0} max={100} plot="bars" om={{ latest: false }} />
+            <Spectrum samples={spectra[0]} height={29} range={[110, 142]} cursor={tuned} om={{ waterfall: spectra.slice(1) }} />
             <div className="demo-Landing line spread">
               <FrequencyTag frequency="134.95" state="idle" />
-              <FrequencyTag frequency={(110 + knobs[1].value * .32).toFixed(2)} state="live" />
+              <FrequencyTag frequency={tuned.toFixed(2)} state="live" />
             </div>
           </section>
           <section className="demo-Landing values stack" aria-label="Parameter readings">

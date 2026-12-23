@@ -313,5 +313,38 @@
   "Scope": [
     "Sweep=Scanning",
     "Sweep=Still"
+  ],
+  "StepGrid": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "WheelSelector": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Dropdown": [
+    "State=Default",
+    "State=Hover",
+    "State=Focus",
+    "State=Active",
+    "State=Disabled"
+  ],
+  "Spectrum": [
+    "Curve=Linear",
+    "Curve=Log"
+  ],
+  "Log": [
+    "Detail=Full",
+    "Detail=Bare"
+  ],
+  "Table": [
+    "Rows=Selectable",
+    "Rows=Static"
   ]
 }

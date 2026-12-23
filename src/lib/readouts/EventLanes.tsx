@@ -2,6 +2,7 @@ import { memo, type CSSProperties } from 'react'
 import type { Interval, Owned, Part, Regions, RootProps, Tone } from '../types.js'
 import Frame from '../internal/Frame.js'
 import { cx } from '../internal/part.js'
+import { pixels } from '../internal/range.js'
 import { timePixel } from '../internal/timeline.js'
 import Marker, { type MarkerShape } from './Marker.js'
 import Playhead, { type PlayheadProps } from './Playhead.js'
@@ -22,16 +23,18 @@ export type EventLanesProps = RootProps & Regions<EventLanesReading> & {
   window: Interval
   /** Sparse hides only events the host flagged as secondary detail. */
   density?: EventLanesReading['density']
+  /** Width of the plot in whole pixels, without its labels. */
+  length?: number
   om?: false | EventLanesOM
 }
 
-const width = 174
 const rowHeight = 20
 
 function EventLanes({
-  tracks, window: interval, density = 'full', om, ...rest
+  tracks, window: interval, density = 'full', length = 174, om, ...rest
 }: EventLanesProps) {
   const reading: EventLanesReading = { tracks, window: interval, density }
+  const width = pixels(length, 24)
   const labels = om !== false && om?.labels !== false
   const playhead = om && om.playhead
 
@@ -65,7 +68,7 @@ function EventLanes({
           {tracks.map(track =>
             <div key={track.id} className="tt-EventLanes" style={{ height: `${rowHeight}px` }}>{track.label}</div>)}
         </div>}
-      <div className="tt-EventLanes plot" style={{ width: `${width}px` }}>
+      <div className="tt-EventLanes tt--plot" style={{ width: `${width}px` }}>
         {lanes.map(track => {
           const events = track.events.map(e => `${e.shape} at ${e.time}s`).join(', ')
           return (
@@ -73,7 +76,7 @@ function EventLanes({
               style={{ height: `${rowHeight}px` }} role="img" aria-label={`${track.label}, ${events || 'no events'}`}>
               <div className="tt-EventLanes" data-part="rule" />
               {track.events.map((event, i) =>
-                <div key={i} className={cx('tt-EventLanes', event.shape === 'tick' && 'tick')} data-part="event"
+                <div key={i} className={cx('tt-EventLanes', event.shape === 'tick' && 'tt--tick')} data-part="event"
                   style={{ left: `${timePixel(event.time, interval, width)}px` }}>
                   <Marker shape={event.shape} tone={event.tone} />
                 </div>)}

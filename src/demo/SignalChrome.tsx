@@ -22,7 +22,7 @@ export default function SignalChrome({
       <Switch id={idPrefix + '-DISABLED'} label="DISABLED" checked={disabled} onCheckedChange={onDisabledChange}
         leading={settingLabel} om={{ state: true }} />
       {omKeys.length > 0 && <>
-        <Button className="om" action={expanded ? 'OM −' : 'OM +'} aria-label="Optionally maximal settings"
+        <Button className="om" action={expanded ? 'OM −' : 'OM +'} aria-label={(expanded ? 'OM −' : 'OM +') + ' Optionally maximal settings'}
           aria-expanded={expanded} onClick={() => setExpanded(!expanded)} />
         {expanded &&
           <div className="demo-SignalChrome options">

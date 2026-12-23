@@ -45,6 +45,9 @@ export const catalog: readonly CatalogEntry[] = [
   { exportName: 'Transport', code: 'TRANS', stream: 'signal', id: 'trans', name: 'Transport', choices: [
     { axis: 'Playback', values: ['Paused', 'Playing', 'Stopped'] }, interaction
   ] },
+  { exportName: 'StepGrid', code: 'STEPS', stream: 'signal', id: 'steps', name: 'StepGrid', choices: [interaction], span: 2 },
+  { exportName: 'WheelSelector', code: 'WSEL', stream: 'signal', id: 'wsel', name: 'WheelSelector', choices: [interaction], span: 2 },
+  { exportName: 'Dropdown', code: 'DROP', stream: 'signal', id: 'drop', name: 'Dropdown', choices: [interaction] },
   { exportName: 'Label', code: 'LABEL', stream: 'readout', id: 'label', name: 'Label', choices: [
     { axis: 'Tone', values: ['Paper', 'Muted', 'Blue', 'Green', 'Red', 'Pink'] }
   ] },
@@ -142,7 +145,16 @@ export const catalog: readonly CatalogEntry[] = [
   { exportName: 'ChatOutput', code: 'CHAT', stream: 'readout', id: 'chat', name: 'ChatOutput', choices: [
     { axis: 'Highlight', values: ['Marker', 'Ink', 'Off'] },
     { axis: 'Size', values: ['Reading', 'Compact'] }
-  ], span: 'full' }
+  ], span: 'full' },
+  { exportName: 'Spectrum', code: 'SPEC', stream: 'readout', id: 'spec', name: 'Spectrum', choices: [
+    { axis: 'Curve', values: ['Linear', 'Log'] }
+  ] },
+  { exportName: 'Log', code: 'LOG', stream: 'readout', id: 'log', name: 'Log', choices: [
+    { axis: 'Detail', values: ['Full', 'Bare'] }
+  ], span: 2 },
+  { exportName: 'Table', code: 'TABLE', stream: 'readout', id: 'table', name: 'Table', choices: [
+    { axis: 'Rows', values: ['Selectable', 'Static'] }
+  ], span: 2 }
 ]
 
 export const helpers: readonly CatalogEntry[] = [
@@ -153,6 +165,9 @@ export const helpers: readonly CatalogEntry[] = [
   { exportName: 'Layer', code: 'LAYER', stream: 'helper', id: 'layer', name: 'Layer', choices: [
     { axis: 'Depth', values: ['Back', 'Flat', 'Front'] },
     { axis: 'Role', values: ['Decorative', 'Interactive'] }
+  ], span: 2 },
+  { exportName: 'useBindings', code: 'KEYS', stream: 'helper', id: 'keys', name: 'useBindings', choices: [
+    { axis: 'Target', values: ['Page', 'Field'] }
   ], span: 2 }
 ]
 

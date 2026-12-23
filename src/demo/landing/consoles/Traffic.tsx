@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'react'
 import {
-  Binding, Blip, Callout, ChatOutput, Counter, DataTag, Delta, FaceKeys, Header, Label, Marker,
-  Meter, MovementTrail, OptionRow, Panel, Scale, Selector, Status, TriggerPad, Value, WheelSlot,
-  XYPad, useClockFps, type BlipKind, type Face, type FaceKeysReading, type Point, type WheelItem
+  Callout, ChatOutput, Counter, DataTag, Delta, FaceKeys, Header, Label, Marker,
+  Meter, OptionRow, Panel, Scale, Scope, Selector, Status, Table, TriggerPad, Value, WheelSelector,
+  WheelSlot, XYPad, useClockFps, type BlipKind, type Face, type FaceKeysReading, type Point,
+  type ScopePlot, type TableColumn, type WheelItem
 } from 'totemui-react'
 import { cx } from '../../../lib/internal/part.js'
-import Direction from '../../instrument/Direction.js'
 import { clock } from '../../motion.js'
-import { consoleKeys, useConsoleMotion, useConsoleState, useMediaQuery } from './motion.js'
+import { useConsoleKeys, useConsoleMotion, useConsoleState, useMediaQuery } from './motion.js'
 import './Traffic.css'
 
 type Target = {
@@ -31,6 +31,10 @@ const seed: [string, number, number, number, number, number, string, BlipKind][]
   ['VL22', -12, -38, 20, 180, 120, '7012', 'dot'], ['MN63', 50, -20, 290, 250, 310, '5520', 'diamond'],
   ['PQ18', -54, -10, 75, 150, 60, '1200', 'tick'], ['ZB90', 6, 12, 160, 210, 240, '6644', 'plus']
 ]
+const strips: TableColumn[] = [
+  { id: 'id', label: 'TRK' }, { id: 'alt', label: 'FL', align: 'end' }, { id: 'hdg', label: 'HDG', align: 'end' },
+  { id: 'spd', label: 'KT', align: 'end' }, { id: 'state', label: 'STATE' }
+]
 const exit: Point = { x: 64, y: 40 }
 
 type State = {
@@ -42,7 +46,7 @@ type State = {
   corridor: boolean
   alerts: boolean
   filter: string
-  slot: number
+  clear: string
   issued: number
   sample: number
   messages: Message[]
@@ -59,7 +63,7 @@ const initial: State = {
   corridor: true,
   alerts: true,
   filter: 'ALL',
-  slot: 1,
+  clear: 'CLB',
   issued: 0,
   sample: 0,
   messages: [
@@ -103,19 +107,15 @@ export default function Traffic() {
   const wide = useMediaQuery('(min-width: 1200px)')
   const narrow = useMediaQuery('(max-width: 359px)')
   const [state, edit, get] = useConsoleState(initial)
-  const { targets, selected, cursor, transponder, vector, corridor, alerts, filter, slot, issued, messages } = state
+  const { targets, selected, cursor, transponder, vector, corridor, alerts, filter, clear, issued, messages } = state
 
   const span = wide ? 384 : 256
   const current = targets[selected]
-  const clearance = clearances[slot - 1]
   const conflicts = findConflicts(targets)
   const inSector = targets.filter(t => !t.handed).length
 
-  const px = (p: Point) => ({ left: (p.x + 64) * span / 128, top: (64 - p.y) * span / 128 })
   const dimmed = (t: Target) => t.handed || (filter !== 'ALL' && t.kind !== filter)
   const conflicted = (t: Target) => conflicts.some(pair => pair.includes(t))
-  const here = px(current)
-  const aim = px(cursor)
 
   const observe = useConsoleMotion(true, dt => {
     const { sample, targets, vector, selected, cursor } = get()
@@ -127,8 +127,7 @@ export default function Traffic() {
   })
 
   function issue() {
-    const { targets, selected, slot, issued, messages } = get()
-    const { id } = clearances[slot - 1]
+    const { targets, selected, clear: id, issued, messages } = get()
     const t = targets[selected]
     const next = { ...t, hold: false }
     switch (id) {
@@ -156,14 +155,64 @@ export default function Traffic() {
     if (i === 0) edit({ selected: (selected + 1) % targets.length })
     else if (i === 1) edit({ selected: (selected + targets.length - 1) % targets.length })
     else {
-      if (i === 3) edit({ slot: 7 })
+      if (i === 3) edit({ clear: 'HDOF' })
       issue()
     }
   }
 
+  const root = useConsoleKeys(keys, hotkey, observe)
+
+  function overlay({ size, project }: ScopePlot) {
+    const here = project(current), aim = project(cursor)
+    const corridorPoints = [[-64, -21], [-64, -11], [64, 29], [64, 19]]
+      .map(([x, y]) => project({ x, y })).map(p => p.x + ',' + p.y).join(' ')
+    return <>
+      <svg className="demo-Traffic overlay" width={size} height={size} shapeRendering="crispEdges" aria-hidden="true">
+        {corridor && <polygon points={corridorPoints} className="demo-Traffic corridor" />}
+        {targets.map(t => {
+          const from = project(t), a = t.hdg * Math.PI / 180
+          return <line key={t.id} x1={from.x} y1={from.y}
+            x2={from.x + Math.sin(a) * t.spd / 12} y2={from.y - Math.cos(a) * t.spd / 12}
+            className={cx('demo-Traffic vector', t === current && 'chosen', dimmed(t) && 'dim')} />
+        })}
+        {conflicts.map(([a, b]) => {
+          const from = project(a), to = project(b)
+          return <line key={a.id + b.id} x1={from.x} y1={from.y} x2={to.x} y2={to.y} className="demo-Traffic conflict" />
+        })}
+        <line x1={here.x + 4} y1={here.y + 4} x2={here.x + 18} y2={here.y + 18} className="demo-Traffic leader" />
+        {vector && <line x1={here.x} y1={here.y} x2={aim.x} y2={aim.y} className="demo-Traffic lock" />}
+      </svg>
+      {transponder && targets.filter(t => !dimmed(t) && t !== current).map(t => {
+        const at = project(t)
+        return (
+          <div key={t.id} className="demo-Traffic tag" 
+            style={{ top: at.y - 17, ...at.x > size - 64 ? { right: size - at.x + 10 } : { left: at.x + 6 } }}>
+            <DataTag title={t.id} value={'FL' + Math.round(t.alt)} state={conflicted(t) ? 'selected' : 'idle'} />
+          </div>
+        )
+      })}
+      <div className="demo-Traffic cursor" style={{ left: aim.x, top: aim.y }}><Marker shape="plus" tone="blue" /></div>
+      <div className="demo-Traffic callout" style={{ left: Math.min(here.x + 18, size - 70), top: Math.min(here.y + 18, size - 40) }}>
+        <Callout accent="signal" om={{ third: true }} lines={[
+          current.id + ' ' + current.squawk, 'FL' + Math.round(current.alt) + ' ' + three(current.hdg),
+          current.spd + 'KT ' + (current.hold ? 'HOLD' : current.handed ? 'HDOF' : 'S12')
+        ]} />
+      </div>
+      {alerts && conflicts.slice(0, 1).map(([a, b]) => {
+        const at = project(a)
+        return (
+          <div key={a.id + b.id} className="demo-Traffic alert"
+            style={{ left: Math.max(2, Math.min(at.x - 30, size - 66)), top: Math.max(2, at.y - 40) }}>
+            <Callout accent="secondary" lines={['CONFLICT', a.id + ' ' + b.id]} />
+          </div>
+        )
+      })}
+    </>
+  }
+
   return (
     <section className="demo-Traffic console" id="console-traffic" aria-labelledby="traffic-title"
-      tabIndex={-1} ref={observe} onKeyDown={consoleKeys(keys, hotkey)}>
+      tabIndex={-1} ref={root}>
       <div className="demo-Traffic masthead">
         <h2 className="demo-Traffic" id="traffic-title"><span className="demo-Traffic">02</span> SECTOR TRAFFIC / TELEMETRY</h2>
         <Header title="SECTOR 12" om={{
@@ -174,53 +223,18 @@ export default function Traffic() {
 
       <div className="demo-Traffic deck">
         <Panel style={{ gridArea: 'radar' }} title="SECTOR 12">
-          <div className="demo-Traffic radar" style={{ width: span, height: span }}>
-            <div className="demo-Traffic plot" style={{ zoom: span / 128 }}>
-              <MovementTrail points={current.trail.length > 1 ? current.trail : [current.trail[0], current.trail[0]]}
-                om={{
-                  grid: { om: { divisions: true, quadrants: { upperLeft: 'N W', upperRight: 'N E', lowerLeft: 'S W', lowerRight: 'S E' } } },
-                  points: true
-                }} />
-            </div>
-            <svg className="demo-Traffic overlay" viewBox={`0 0 ${span} ${span}`} width={span} height={span} shapeRendering="crispEdges" aria-hidden="true">
-              {corridor && <polygon points="0,170 0,150 256,70 256,90" className="demo-Traffic corridor" />}
-              {targets.map(t => {
-                const from = px(t), a = t.hdg * Math.PI / 180
-                return <line key={t.id} x1={from.left} y1={from.top}
-                  x2={from.left + Math.sin(a) * t.spd / 12} y2={from.top - Math.cos(a) * t.spd / 12}
-                  className={cx('demo-Traffic vector', t === current && 'chosen', dimmed(t) && 'dim')} />
-              })}
-              {conflicts.map(([a, b]) =>
-                <line key={a.id + b.id} x1={px(a).left} y1={px(a).top} x2={px(b).left} y2={px(b).top} className="demo-Traffic conflict" />)}
-              <line x1={here.left + 4} y1={here.top + 4} x2={here.left + 18} y2={here.top + 18} className="demo-Traffic leader" />
-              {vector && <line x1={here.left} y1={here.top} x2={aim.left} y2={aim.top} className="demo-Traffic lock" />}
-            </svg>
-            {targets.flatMap((t, i) => {
-              const at = px(t)
-              return [
-                <button key={t.id} className={cx('demo-Traffic target', dimmed(t) && 'dim')} style={at}
-                  aria-label={'Select ' + t.id} aria-pressed={i === selected} onClick={() => edit({ selected: i })}>
-                  <Blip kind={t.kind} tone={t === current ? 'pink' : conflicted(t) ? 'red' : undefined} />
-                </button>,
-                transponder && !dimmed(t) && t !== current &&
-                  <div key={t.id + ' tag'} className="demo-Traffic tag" style={{ left: Math.min(at.left + 6, span - 52), top: at.top - 17 }}>
-                    <DataTag title={t.id} value={'FL' + Math.round(t.alt)} state={conflicted(t) ? 'selected' : 'idle'} />
-                  </div>
-              ]
-            })}
-            <div className="demo-Traffic cursor" style={aim}><Marker shape="plus" tone="blue" /></div>
-            <div className="demo-Traffic callout" style={{ left: Math.min(here.left + 18, span - 70), top: Math.min(here.top + 18, span - 40) }}>
-              <Callout accent="signal" om={{ third: true }} lines={[
-                current.id + ' ' + current.squawk, 'FL' + Math.round(current.alt) + ' ' + three(current.hdg),
-                current.spd + 'KT ' + (current.hold ? 'HOLD' : current.handed ? 'HDOF' : 'S12')
-              ]} />
-            </div>
-            {alerts && conflicts.slice(0, 1).map(([a, b]) =>
-              <div key={a.id + b.id} className="demo-Traffic alert"
-                style={{ left: Math.max(2, Math.min(px(a).left - 30, span - 66)), top: Math.max(2, px(a).top - 40) }}>
-                <Callout accent="secondary" lines={['CONFLICT', a.id + ' ' + b.id]} />
-              </div>)}
-          </div>
+          <Scope size={span} sweep="off" selected={current.id} overlay={overlay}
+            onSelectedChange={id => edit({ selected: targets.findIndex(t => t.id === id) })}
+            blips={targets.map(t => ({
+              id: t.id, point: t, kind: t.kind,
+              tone: t === current ? 'pink' : dimmed(t) ? 'muted' : conflicted(t) ? 'red' : undefined
+            }))}
+            om={{
+              rangeGrid: {
+                system: 'cartesian', trail: current.trail,
+                om: { center: false, quadrants: { upperLeft: 'N W', upperRight: 'N E', lowerLeft: 'S W', lowerRight: 'S E' } }
+              }
+            }} />
           <div className="demo-Traffic cx-row">
             <Scale min={0} max={128} ticks={[0, 64, 128]} format={n => n + (n === 128 ? 'NM' : '')} om={{ labels: true }} />
             <Value value={String(targets.length)} om={{ prefix: 'TRK' }} />
@@ -256,7 +270,7 @@ export default function Traffic() {
           <Value value={three(bearing(current, cursor))} treatment="accent" om={{ prefix: 'BRG', unit: 'DEG' }} />
           <Status treatment="accent" items={[
             { label: 'TFC', value: inSector }, { label: 'CONF', value: conflicts.length },
-            { label: 'HDOF', value: targets.length - inSector }, { label: 'CLR', value: clearance.id }
+            { label: 'HDOF', value: targets.length - inSector }, { label: 'CLR', value: clear }
           ]} />
         </Panel>
 
@@ -281,9 +295,9 @@ export default function Traffic() {
 
         <Panel style={{ gridArea: 'clear' }} title="CLEAR">
           <div className="demo-Traffic cx-row cx-top">
-            <Direction items={clearances} slot={slot} onSlotChange={slot => edit({ slot })} label="Clearance" showSlots={!narrow} />
+            <WheelSelector label="Clearance" items={clearances} value={clear} onValueChange={clear => edit({ clear })} om={{ slots: !narrow }} />
             <div className="demo-Traffic cx-col issue">
-              <WheelSlot label={clearance.label} state="selected" />
+              <WheelSlot label={clear} state="selected" />
               <TriggerPad action="ISSUE" onHit={issue} om={{ binding: { input: 'key', keys: ['D'], face: 'red' } }} />
               <Label text={current.id} tone="pink" />
             </div>
@@ -296,10 +310,19 @@ export default function Traffic() {
               runs={messages.slice(-4).map((m, i, all) => ({ text: m.text + (i < all.length - 1 ? '  /  ' : ''), highlight: m.highlight }))}
               om={{ header: 'S12 / 128.40', time: issued }} />
             <FaceKeys keys={keys} layout="inline" />
-            <div className="demo-Traffic cx-row">
-              {keys.map(k => <Binding key={k.key} input="key" keys={[k.key]} face={k.face} om={{ action: k.action }} />)}
-            </div>
           </div>
+        </Panel>
+
+        <Panel style={{ gridArea: 'strips' }} title="STRIPS">
+          <Table label="Flight strips" columns={strips} selected={current.id}
+            onSelectedChange={id => edit({ selected: targets.findIndex(t => t.id === id) })}
+            rows={targets.map(t => ({
+              id: t.id, label: t.id + ' strip', tone: conflicted(t) ? 'red' : dimmed(t) ? 'muted' : undefined,
+              cells: {
+                id: t.id, alt: Math.round(t.alt), hdg: three(t.hdg), spd: t.spd,
+                state: t.handed ? 'HDOF' : t.hold ? 'HOLD' : conflicted(t) ? 'CNF' : 'S12'
+              }
+            }))} />
         </Panel>
       </div>
     </section>

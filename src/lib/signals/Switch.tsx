@@ -1,5 +1,6 @@
-import { memo, type ComponentProps, type CSSProperties, type MouseEvent } from 'react'
+import { memo, useState, type ComponentProps, type CSSProperties, type MouseEvent } from 'react'
 import type { Edit, Owned, Part, Region, Regions, RootProps } from '../types.js'
+import FormValue from '../internal/FormValue.js'
 import Frame from '../internal/Frame.js'
 import { renderPart } from '../internal/part.js'
 import { useBindable } from '../internal/state.js'
@@ -8,9 +9,7 @@ import Label, { type LabelProps } from '../readouts/Label.js'
 import Live, { type LiveProps } from '../readouts/Live.js'
 import StateLamp, { type StateLampProps } from '../readouts/StateLamp.js'
 import Time, { type TimeProps } from '../readouts/Time.js'
-import contact from '../assets/16b0b14303b51fc1.svg'
-import hoverContact from '../assets/9a71016ac14c09c8.svg'
-import activeContact from '../assets/1b111d24fe5b9e87.svg'
+import contact from '../assets/contact.svg'
 
 export type SwitchReading = Readonly<{ label: string; checked: boolean; disabled: boolean }>
 type Detail = false | Region<SwitchReading>
@@ -22,27 +21,29 @@ export type SwitchOM = {
   effect?: Detail | string | LabelProps
   lastChange?: Part<SwitchReading, TimeProps>
 }
-type Native = Omit<ComponentProps<'button'>, keyof RootProps | 'children' | 'type' | 'disabled' | 'role' | 'aria-checked'>
+type Native = Omit<ComponentProps<'button'>, keyof RootProps | 'children' | 'type' | 'disabled' | 'role' | 'aria-checked' | 'name' | 'form' | 'value'>
 export type SwitchProps = Native & RootProps & Regions<SwitchReading> & {
   label: string
   checked: boolean
   onCheckedChange?: (checked: boolean) => void
+  /** Submit with a form under this name, only while on. */
+  name?: string
+  form?: string
+  /** The submitted value. */
+  value?: string
   disabled?: boolean
   om?: false | SwitchOM
   onCommit?: (checked: boolean, edit: Edit) => void
 }
 
-const art = {
-  '--contact': `url("${contact}")`,
-  '--hover-contact': `url("${hoverContact}")`,
-  '--active-contact': `url("${activeContact}")`
-} as CSSProperties
+const art = { '--contact': `url("${contact}")` } as CSSProperties
 
 function Switch({
-  label, checked, onCheckedChange, disabled = false, om, onCommit, onClick,
+  label, checked, onCheckedChange, name, form, value = 'on', disabled = false, om, onCommit, onClick,
   className, style, above, below, leading, trailing, ...native
 }: SwitchProps) {
   const [current, setChecked, getChecked] = useBindable(checked, onCheckedChange)
+  const [initial] = useState(current)
   const reading: SwitchReading = { label, checked: current, disabled }
   const parts = om || {}
 
@@ -57,8 +58,8 @@ function Switch({
   return (
     <Frame className={className} style={style} above={above} below={below} leading={leading} trailing={trailing}
       family="Switch" reading={reading}>
-      <div className="tt-Switch stack">
-        <div className="tt-Switch row">
+      <div className="tt-Switch tt--stack">
+        <div className="tt-Switch tt--row">
           <label className="tt-Switch">
             {parts.label &&
               <div className="tt-Switch" data-part="label">
@@ -68,11 +69,13 @@ function Switch({
               aria-label={native['aria-label'] ?? label} aria-checked={current} disabled={disabled} onClick={toggle}
               style={art}>
               <span className="tt-Switch" data-part="contact" />
-              <span className="tt-Switch input" />
-              <span className="tt-Switch output" />
-              <span className="tt-Switch hint" />
+              <span className="tt-Switch tt--input" />
+              <span className="tt-Switch tt--output" />
+              <span className="tt-Switch tt--hint" />
             </button>
           </label>
+          {name && <FormValue name={name} form={form} value={current ? value : undefined} disabled={disabled}
+            onReset={() => setChecked(initial)} />}
           {parts.binding &&
             <div className="tt-Switch" data-part="binding">
               {renderPart(parts.binding, reading, props => <Binding {...props} />)}

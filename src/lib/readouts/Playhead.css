@@ -1,4 +1,4 @@
-.playhead.tt-Playhead {
+.tt--playhead.tt-Playhead {
   --cursor: 79px;
   position: relative;
   width: 144px;
@@ -6,7 +6,7 @@
   overflow: hidden;
 }
 
-.overlay.tt-Playhead {
+.tt--overlay.tt-Playhead {
   --cursor: 24px;
   width: 56px;
   height: var(--tt-playhead-height, 80px);
@@ -19,7 +19,7 @@
   left: calc(var(--cursor) - 24px);
   width: 24px;
   height: 100%;
-  background-repeat: repeat-y;
+  background: repeating-conic-gradient(var(--tt-line) 0 25%, transparent 0 50%) 0 0 / 4px 4px;
 }
 
 [data-part="cursor"].tt-Playhead {
@@ -59,4 +59,4 @@
   color: var(--tt-ink);
   background: var(--tt-green);
 }
-.overlay.tt-Playhead [data-part="now"]:where(.tt-Playhead) { letter-spacing: .875px; }
+.tt--overlay.tt-Playhead [data-part="now"]:where(.tt-Playhead) { letter-spacing: .875px; }

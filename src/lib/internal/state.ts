@@ -67,7 +67,7 @@ export function useMergedRef<T>(own: RefObject<T | null>, outer: Ref<T> | undefi
 }
 
 /** Run after a parent form resets, as native controls do. */
-export function useFormReset(control: RefObject<HTMLInputElement | null>, onReset: () => void) {
+export function useFormReset(control: RefObject<HTMLInputElement | HTMLSelectElement | null>, onReset: () => void) {
   const latest = useRef(onReset)
   useIsomorphicLayoutEffect(() => { latest.current = onReset })
   useEffect(() => {

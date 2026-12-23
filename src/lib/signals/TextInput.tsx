@@ -94,14 +94,14 @@ function TextInput({
   return (
     <Frame className={className} style={style} above={above} below={below} leading={leading} trailing={trailing}
       family="TextInput" reading={reading}>
-      <div className="tt-TextInput stack">
-        <label className="tt-TextInput input">
+      <div className="tt-TextInput tt--stack">
+        <label className="tt-TextInput tt--input">
           {parts.label &&
             <span className="tt-TextInput" data-part="label">
               {renderPart(parts.label, reading, props => <Label tone="muted" {...props} text={label} />)}
             </span>}
-          <span className={cx('tt-TextInput field', status === 'DRAFT' && 'draft')}>
-            <span className="tt-TextInput line">
+          <span className={cx('tt-TextInput tt--field', status === 'DRAFT' && 'tt--draft')}>
+            <span className="tt-TextInput tt--line">
               <input
                 {...native} ref={attach} className="tt-TextInput" type="text" data-part="control"
                 aria-label={native['aria-label'] ?? label} value={current} disabled={disabled}

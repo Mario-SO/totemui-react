@@ -1,16 +1,16 @@
-.value.tt-Value {
+.tt--value.tt-Value {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   --tt-label-tracking: 1px;
 }
 
-.caption.tt-Value {
+.tt--caption.tt-Value {
   display: flex;
   padding-bottom: 2px;
 }
 
-.caption.tt-Value:empty {
+.tt--caption.tt-Value:empty {
   display: none;
 }
 

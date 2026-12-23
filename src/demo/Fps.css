@@ -1,12 +1,5 @@
-select.demo-Fps {
-  appearance: none;
-  border: 0;
-  padding: 0;
-  background: var(--tt-ink);
-  font: inherit;
-  letter-spacing: inherit;
-  color: var(--tt-blue);
-  cursor: pointer;
-}
-select.demo-Fps:hover { color: var(--tt-paper); }
-select.demo-Fps:focus-visible { outline: 1px solid var(--tt-blue); outline-offset: 2px; }
+/* Read as text beside the other settings. */
+.fps-select.demo-Fps select { height: 13px; padding: 0 14px 0 0; border: 0; color: var(--tt-blue); }
+.fps-select.demo-Fps select:hover { color: var(--tt-paper); }
+.fps-select.demo-Fps select:focus-visible { outline: 1px solid var(--tt-blue); outline-offset: 2px; }
+.fps-select.demo-Fps [data-part="arrow"] { right: 0; }

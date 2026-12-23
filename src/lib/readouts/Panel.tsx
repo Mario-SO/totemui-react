@@ -24,8 +24,8 @@ function Panel({ title, titleStyle = 'tab', children, om, ...rest }: PanelProps)
 
   return (
     <Frame {...rest} family="Panel" reading={reading} data-title-style={titleStyle}>
-      <div className="tt-Panel panel">
-        <span className={cx('tt-Panel', titleStyle === 'tab' && 'tab')} data-part="title">{title}</span>
+      <div className="tt-Panel tt--panel">
+        <span className={cx('tt-Panel', titleStyle === 'tab' && 'tt--tab')} data-part="title">{title}</span>
         {typeof content === 'function'
           ? <div className="tt-Panel" data-part="content">{content(reading)}</div>
           : content !== false && filled && <div className="tt-Panel" data-part="content">{children}</div>}

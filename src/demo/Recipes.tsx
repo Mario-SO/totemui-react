@@ -214,7 +214,7 @@ export default function Recipes({ resetCount = 0, anchor }: { resetCount?: numbe
             {title('Chat output')}
             <Selector label="Highlight" options={highlights} value={highlight}
               onValueChange={id => setHighlight(id as ChatOutputReading['highlight'])} />
-            <Button action={reading ? 'SM' : 'LG'} aria-label="Large text" aria-pressed={reading}
+            <Button action={reading ? 'SM' : 'LG'} aria-label={(reading ? 'SM' : 'LG') + ' Large text'} aria-pressed={reading}
               onClick={() => setReading(!reading)} />
           </div>
           <ChatOutput runs={response.slice(0, revealed)} size={reading ? 'reading' : 'compact'} highlight={highlight}

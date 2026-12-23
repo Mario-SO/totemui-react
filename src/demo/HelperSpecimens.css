@@ -29,3 +29,6 @@
 .note.demo-HelperSpecimens { margin: 0; color: var(--tt-muted); max-width: 36ch; }
 .trial.demo-HelperSpecimens { color: var(--tt-blue); }
 label.demo-HelperSpecimens { cursor: pointer; }
+.keys.demo-HelperSpecimens { display: flex; flex-wrap: wrap; gap: 6px 16px; width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--tt-line); }
+.keys.demo-HelperSpecimens:focus-visible { outline: none; border-color: var(--tt-blue); }
+.key.demo-HelperSpecimens { display: flex; align-items: center; gap: 6px; }

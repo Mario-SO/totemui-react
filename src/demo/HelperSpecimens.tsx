@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
-  Fader, Label, Layer, ParallaxContext, Switch, Value,
+  Binding, Fader, Label, Layer, ParallaxContext, StateLamp, Switch, Value, useBindings,
   type ParallaxInput, type SwitchReading
 } from 'totemui-react'
 import Choices from './Choices.js'
@@ -12,6 +12,38 @@ const manual = { x: 0.6, y: -0.4 }
 
 const settingLabel = (r: SwitchReading) =>
   <label className="demo-HelperSpecimens" htmlFor={r.label}><Label text={r.label} tone="muted" /></label>
+
+const chords = [
+  { keys: ['1'], chord: '1', face: 'blue' }, { keys: ['2'], chord: '2', face: 'green' },
+  { keys: ['SHIFT', '3'], chord: 'Shift+Digit3', face: 'pink' }
+] as const
+
+function Bindings() {
+  const [target, setTarget] = useState('Page')
+  const [counts, setCounts] = useState([0, 0, 0])
+  const [last, setLast] = useState(-1)
+  const field = useRef<HTMLDivElement>(null)
+  const press = (i: number) => { setLast(i); setCounts(counts => counts.map((n, j) => n + Number(i === j))) }
+  const shortcuts = { 1: () => press(0), 2: () => press(1), 'Shift+Digit3': () => press(2) }
+  useBindings(target === 'Page' ? shortcuts : {})
+  useBindings(target === 'Field' ? shortcuts : {}, field)
+
+  return <>
+    <Choices axis="Target" values={['Page', 'Field']} value={target} onValueChange={setTarget} />
+    <div ref={field} className="demo-HelperSpecimens keys" data-catalog-live="" tabIndex={target === 'Field' ? 0 : undefined}
+      role="group" aria-label="Shortcuts">
+      {chords.map((item, i) =>
+        <div key={item.chord} className="demo-HelperSpecimens key">
+          <StateLamp state={last === i ? 'on' : 'off'} om={false} />
+          <Binding input={item.keys.length > 1 ? 'chord' : 'key'} keys={[...item.keys]} face={item.face} />
+          <Value value={counts[i]} treatment="plain" />
+        </div>)}
+    </div>
+    <p className="demo-HelperSpecimens note">
+      {target === 'Page' ? 'Press a key anywhere on the page.' : 'Click the field first. Its keys work only while it holds focus.'}
+    </p>
+  </>
+}
 
 export default function HelperSpecimens({ family }: { family: string }) {
   const [motion, setMotion] = useState('On')
@@ -53,7 +85,7 @@ export default function HelperSpecimens({ family }: { family: string }) {
         </div>
         <p className="demo-HelperSpecimens note">Hover the field. Unwrapped children stay put. Decorative layers shift by whole pixels.</p>
         <a className="demo-HelperSpecimens trial" href="#parallax">Open parallax trial</a>
-      </> : family === 'Layer' && <>
+      </> : family === 'useBindings' ? <Bindings /> : family === 'Layer' && <>
         <Choices axis="Depth" values={['Back', 'Flat', 'Front']} value={depthChoice} onValueChange={setDepthChoice} />
         <Choices axis="Role" values={['Decorative', 'Interactive']} value={role} onValueChange={setRole} />
         <div className="demo-HelperSpecimens field" data-catalog-live="">

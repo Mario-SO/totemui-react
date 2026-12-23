@@ -1,16 +1,16 @@
 import { useState, type CSSProperties } from 'react'
 import {
   Binding, Blip, Callout, ChatOutput, Chip, Controls, Counter, DataTag, Delta, EventLanes, FaceKeys,
-  FrequencyTag, Grid, Header, Label, Live, Marker, Meter, MovementTrail, Panel, Playhead,
-  Scale, Scope, Sparkline, StateLamp, Status, Switch, Time, TimeAxis, Value, WheelSlot, useClockFps,
-  type BlipKind, type ChatOutputReading, type Face, type GridReading, type MarkerShape, type Tone,
+  FrequencyTag, Grid, Header, Label, Live, Log, Marker, Meter, MovementTrail, Panel, Playhead,
+  Scale, Scope, Sparkline, Spectrum, StateLamp, Status, Switch, Table, Time, TimeAxis, Value, WheelSelector,
+  WheelSlot, useClockFps,
+  type BlipKind, type ChatOutputReading, type Face, type GridReading, type LogEntry, type MarkerShape, type TableColumn, type Tone,
   type Treatment, type Track
 } from 'totemui-react'
 import Choices from './Choices.js'
 import Fps from './Fps.js'
 import ReadoutChrome from './ReadoutChrome.js'
 import { response } from './example.js'
-import Direction from './instrument/Direction.js'
 import { directions, keys, parameters, targets } from './instrument/data.js'
 import { clock, useSweep } from './motion.js'
 import type { SharedCatalog } from './shared.js'
@@ -26,6 +26,18 @@ const tracks: Track[] = [
     time: 2 * (i + 1), shape: 'tick', detail: i % 4 !== 3
   })) },
   { id: 'cue', label: 'CUE', events: [12, 36, 53].map(time => ({ time, shape: 'dot', tone: 'green' })) }
+]
+const entries: LogEntry[] = [
+  { id: 1, time: 0, source: 'RX', text: 'LINK UP', level: 'good' },
+  { id: 2, time: 4, source: 'RX', text: 'BURST 433.920' },
+  { id: 3, time: 9, source: 'DEC', text: 'WEAK SYNC', level: 'warn' },
+  { id: 4, time: 11, source: 'DEC', text: 'CRC MISMATCH', level: 'error' },
+  { id: 5, time: 14, source: 'RX', text: 'BURST 434.150' },
+  { id: 6, time: 15, source: 'DEC', text: 'PACKET OK', level: 'good' }
+]
+const columns: TableColumn[] = [
+  { id: 'id', label: 'TRK' }, { id: 'kind', label: 'KIND' }, { id: 'x', label: 'X', align: 'end' },
+  { id: 'y', label: 'Y', align: 'end' }, { id: 'value', label: 'SNR', align: 'end' }
 ]
 const stamp = new Date('2026-12-19T13:04:32Z')
 const bounds = { min: -64, max: 64 }
@@ -64,6 +76,10 @@ export default function ReadoutSpecimens({ family, shared }: { family: string; s
   const [ctrl, setCtrl] = useState('Panel')
   const [highlightChoice, setHighlightChoice] = useState('Marker')
   const [sizePick, setSizePick] = useState('Compact')
+  const [curve, setCurve] = useState('Linear')
+  const [detail, setDetail] = useState('Full')
+  const [rows, setRows] = useState('Selectable')
+  const [track, setTrack] = useState('02')
   const [divisions, setDivisions] = useState(false)
   const [showId, setShowId] = useState(true)
   const [segmented, setSegmented] = useState(false)
@@ -101,6 +117,10 @@ export default function ReadoutSpecimens({ family, shared }: { family: string; s
   const liveFollow = shared.liveFromPlayback === 'live' ? 'Live' : shared.liveFromPlayback === 'offline' ? 'Offline' : 'Held'
   const live = livePick ?? liveFollow
   const slotItem = directions.find(item => item.id === shared.wheelSelection) ?? directions[2]
+  const spectra = Array.from({ length: 16 }, (_, age) => Array.from({ length: 80 }, (_, i) => {
+    const near = (at: number, width: number) => Math.exp(-(((i - at) / width) ** 2))
+    return shared.gain * (.12 + near(22, 3) + .7 * near(48 + age / 3, 2) + .35 * near(66, 5)) * (.8 + .2 * Math.sin(i * 2.3 + age * 1.7))
+  }))
   const counterCurrent = shared.hits > 0 ? shared.hits : shared.used
 
   return (
@@ -330,8 +350,8 @@ export default function ReadoutSpecimens({ family, shared }: { family: string; s
           value={wheelChoice} onValueChange={next => shared.setWheelSelection(next.toLowerCase())} />
         <ReadoutChrome omKeys={['Needle', 'Caption']} om={om} onOmChange={setOm} />
         <div className="demo-ReadoutSpecimens specimen">
-          <Direction showSlots={false} om={{ needle: om.Needle !== false, caption: om.Caption !== false }}
-            slot={directions.indexOf(slotItem) + 1} onSlotChange={slot => shared.setWheelSelection(directions[slot - 1].id)} />
+          <WheelSelector label="Idea direction" items={directions} value={slotItem.id} onValueChange={shared.setWheelSelection}
+            om={{ slots: false, needle: om.Needle !== false, caption: om.Caption !== false }} />
         </div>
       </>}
       {family === 'FaceKeys' && <>
@@ -380,6 +400,40 @@ export default function ReadoutSpecimens({ family, shared }: { family: string; s
         <div className={'demo-ReadoutSpecimens chat specimen' + (size === 'reading' ? ' reading' : '')}>
           <ChatOutput runs={response} highlight={highlight} size={size}
             om={{ header: om.Header === false ? false : 'TOTEMUI', time: om.Time === false ? false : 12, streaming: om.Streaming }} />
+        </div>
+      </>}
+      {family === 'Spectrum' && <>
+        <Choices axis="Curve" values={['Linear', 'Log']} value={curve} onValueChange={setCurve} />
+        <ReadoutChrome omKeys={['Peaks', 'Axis', 'Waterfall', 'Band', 'Cursor']} om={om} onOmChange={setOm} />
+        <div className="demo-ReadoutSpecimens specimen">
+          <Spectrum samples={spectra[0]} range={[20, 20000]} curve={curve.toLowerCase() as 'linear' | 'log'} width={200}
+            band={om.Band === false ? undefined : [4000, 8000]} cursor={om.Cursor === false ? undefined : 5600}
+            om={{
+              peaks: om.Peaks !== false && spectra[0].map((_, i) => Math.max(...spectra.map(row => row[i]))),
+              axis: om.Axis !== false && { format: hz => hz < 1000 ? String(hz) : Math.round(hz / 1000) + 'K' },
+              waterfall: om.Waterfall !== false && spectra
+            }} />
+        </div>
+      </>}
+      {family === 'Log' && <>
+        <Choices axis="Detail" values={['Full', 'Bare']} value={detail} onValueChange={setDetail} />
+        <ReadoutChrome omKeys={['Time', 'Level', 'Source']} om={om} onOmChange={setOm} />
+        <div className="demo-ReadoutSpecimens specimen">
+          <Log label="Decoder log" entries={entries} lines={5} data-detail={detail.toLowerCase()} style={{ '--tt-log-width': '260px' } as CSSProperties}
+            om={detail === 'Full' && { time: om.Time !== false, level: om.Level !== false, source: om.Source !== false }} />
+        </div>
+      </>}
+      {family === 'Table' && <>
+        <Choices axis="Rows" values={['Selectable', 'Static']} value={rows} onValueChange={setRows} />
+        <ReadoutChrome omKeys={['Header', 'Rules']} om={om} onOmChange={setOm} />
+        <div className="demo-ReadoutSpecimens specimen">
+          <Table label="Targets" columns={columns} selected={rows === 'Selectable' ? track : undefined}
+            onSelectedChange={rows === 'Selectable' ? setTrack : undefined}
+            rows={targets.map(target => ({
+              id: target.id, tone: target.value < 50 ? 'red' : undefined,
+              cells: { id: target.id, kind: target.kind.toUpperCase(), x: target.point.x, y: target.point.y, value: target.value }
+            }))}
+            om={{ header: om.Header !== false, rules: om.Rules }} />
         </div>
       </>}
     </div>

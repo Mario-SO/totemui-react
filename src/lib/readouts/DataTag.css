@@ -1,4 +1,4 @@
-.tag.tt-DataTag {
+.tt--tag.tt-DataTag {
   display: flex;
   padding-right: 1px;
   line-height: 11px;
@@ -10,7 +10,7 @@
   background: var(--tt-muted);
 }
 
-.content.tt-DataTag {
+.tt--content.tt-DataTag {
   display: grid;
   justify-items: start;
 }
@@ -23,14 +23,14 @@
   background: var(--tt-ink);
 }
 
-.selected.tt-DataTag { padding-right: 3px; }
-.selected.tt-DataTag [data-part="title"]:where(.tt-DataTag) {
+.tt--selected.tt-DataTag { padding-right: 3px; }
+.tt--selected.tt-DataTag [data-part="title"]:where(.tt-DataTag) {
   border: none;
   color: var(--tt-ink);
   background: var(--tt-paper);
 }
 
-.pinned.tt-DataTag [data-part="title"]:where(.tt-DataTag) {
+.tt--pinned.tt-DataTag [data-part="title"]:where(.tt-DataTag) {
   color: var(--tt-pink);
   border-color: currentColor;
 }

@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Button, Controls, Header, Label, Live, Selector, Stepper, Switch, useClockFps, type Treatment } from 'totemui-react'
+import { Button, Controls, Header, Label, Live, Selector, Stepper, Switch, WheelSelector, useClockFps, type Treatment } from 'totemui-react'
 import Fps from '../Fps.js'
 import { clock } from '../motion.js'
-import Direction from './Direction.js'
 import Tracking from './Tracking.js'
 import Scanner from './Scanner.js'
 import Channel from './Channel.js'
@@ -46,7 +45,8 @@ export default function Instrument() {
           <Button action={selected.pinned ? 'UNPIN' : 'PIN'} aria-label="Pin slot" aria-pressed={selected.pinned}
             onClick={() => setPins(pins.map((pin, i) => i === slot - 1 ? !pin : pin))} />
         </div>
-        <Direction items={items} slot={slot} onSlotChange={setSlot} />
+        <WheelSelector label="Idea direction" items={items} value={items[slot - 1].id}
+          onValueChange={id => setSlot(items.findIndex(item => item.id === id) + 1)} />
       </section>
       <section className="demo-Instrument" aria-label="Scope">
         <div className="demo-Instrument heading">

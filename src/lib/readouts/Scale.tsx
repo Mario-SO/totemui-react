@@ -1,14 +1,8 @@
-import { memo, Fragment, type CSSProperties } from 'react'
-import type { Orientation, Regions, RootProps } from '../types.js'
+import { memo, type CSSProperties } from 'react'
+import type { Curve, Orientation, Regions, RootProps } from '../types.js'
 import Frame from '../internal/Frame.js'
 import { cx } from '../internal/part.js'
-import left from '../assets/a9f624c70e84e4c2.svg'
-import middle from '../assets/6e0fc4d56c47485c.svg'
-import right from '../assets/2c148a208b12d83f.svg'
-import top from '../assets/7462de4955cab428.svg'
-import upper from '../assets/1eacab8d6ef3fd2c.svg'
-import lower from '../assets/3d4388f042218be6.svg'
-import bottom from '../assets/040bf5823211d951.svg'
+import { fromFraction, pixels, toFraction } from '../internal/range.js'
 
 export type ScaleReading = Readonly<{
   min: number
@@ -22,63 +16,67 @@ export type ScaleProps = RootProps & Regions<ScaleReading> & {
   max?: number
   orientation?: Orientation
   ticks?: readonly number[]
+  /** Spacing of the values. Log scales tick every power of ten. */
+  curve?: Curve
+  /** Travel in whole pixels. */
+  length?: number
   format?: (value: number) => string
   om?: false | ScaleOM
 }
 
 // Half-pixel divisions snap away from the center to keep the scale symmetric.
-function division(a: number, b: number) {
+function division(a: number, b: number, center: number) {
   const midpoint = (a + b) / 2
-  return midpoint < 90 ? Math.floor(midpoint) : Math.ceil(midpoint)
+  return midpoint < center ? Math.floor(midpoint) : Math.ceil(midpoint)
 }
 
 function at(pos: number) {
   return { '--pos': `${pos}px` } as CSSProperties
 }
 
+const quarters = [0, 0.25, 0.5, 0.75, 1]
+
+function automatic(min: number, max: number, curve: Curve) {
+  if (curve === 'linear') return quarters.map(fraction => fromFraction(fraction, min, max))
+  const values = [min]
+  for (let decade = 10 ** Math.ceil(Math.log10(min) - 1e-9); decade < max; decade *= 10) {
+    // Leave room for the numbers at each end.
+    const place = toFraction(decade, min, max, curve)
+    if (place > 0.12 && place < 0.88) values.push(Number(decade.toPrecision(12)))
+  }
+  return [...values, max]
+}
+
 function Scale({
-  min = 0, max = 100, orientation = 'horizontal', ticks, format = String, om, ...rest
+  min = 0, max = 100, orientation = 'horizontal', ticks, curve = 'linear', length = 181, format = String, om, ...rest
 }: ScaleProps) {
   const vertical = orientation === 'vertical'
   const limits = om !== false && om?.limits !== false
   const labels = om !== false && om?.labels !== false
   const values = ticks
     ? [...new Set(ticks)].filter(value => value >= min && value <= max).sort((a, b) => a - b)
-    : [min, min + (max - min) / 4, min + (max - min) / 2, min + 3 * (max - min) / 4, max]
+    : automatic(min, max, curve)
   const reading: ScaleReading = { min, max, orientation, ticks: values }
-  const positions = values.map(value => Math.round(180 * ((value - min) / (max - min))))
+  const travel = pixels(length, 24) - 1
+  const positions = values.map(value => Math.round(travel * toFraction(value, min, max, curve)))
 
   return (
     <Frame {...rest} family="Scale" reading={reading}>
-      <span className={cx('tt-Scale scale', vertical && 'vertical')}>
+      <span className={cx('tt-Scale tt--scale', vertical && 'tt--vertical')} style={{ '--rail': travel + 1 + 'px' } as CSSProperties}>
         <span className="tt-Scale" data-part="ticks" aria-hidden="true">
-          {!ticks && (vertical ? <>
-            <img className="tt-Scale" src={top} alt="" style={{ top: 0 }} />
-            <img className="tt-Scale" src={upper} alt="" style={{ top: 23 }} />
-            <img className="tt-Scale" src={lower} alt="" style={{ top: 113 }} />
-            <img className="tt-Scale" src={bottom} alt="" style={{ top: 158 }} />
-          </> : <>
-            <img className="tt-Scale" src={left} alt="" style={{ left: 0 }} />
-            <img className="tt-Scale" src={middle} alt="" style={{ left: 66 }} />
-            <img className="tt-Scale" src={right} alt="" style={{ left: 156 }} />
-          </>)}
-          {positions.map((pos, i) => (
-            <Fragment key={i}>
-              {(ticks || (vertical ? pos === 90 : pos === 45 || pos === 135)) &&
-                <span className="tt-Scale tick" style={at(pos)} />}
-              {om && om.divisions && i > 0 &&
-                <span className="tt-Scale tick minor" data-part="division" style={at(division(positions[i - 1], pos))} />}
-            </Fragment>
-          ))}
+          {positions.map((pos, i) => <span key={i} className="tt-Scale tt--tick" style={at(pos)} />)}
+          {om && om.divisions && positions.slice(1).map((pos, i) =>
+            <span key={i} className="tt-Scale tt--tick tt--minor" data-part="division"
+              style={at(division(positions[i], pos, travel / 2))} />)}
         </span>
         {(limits || labels) && (
-          <span className="tt-Scale numbers">
+          <span className="tt-Scale tt--numbers">
             {values.map((value, i) => {
               const limit = value === min || value === max
               return (limit ? limits : labels) && (
                 <span key={i} data-part={limit ? 'limit' : 'label'} style={at(positions[i])}
-                  className={cx('tt-Scale', value === min && 'start', value === max && 'end',
-                    positions[i] === 90 && 'middle')}>{format(value)}</span>
+                  className={cx('tt-Scale', value === min && 'tt--start', value === max && 'tt--end',
+                    positions[i] === Math.round(travel / 2) && 'tt--middle')}>{format(value)}</span>
               )
             })}
           </span>

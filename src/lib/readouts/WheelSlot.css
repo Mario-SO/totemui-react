@@ -1,4 +1,4 @@
-.slot.tt-WheelSlot {
+.tt--slot.tt-WheelSlot {
   position: relative;
   display: flex;
   align-items: flex-start;
@@ -15,7 +15,7 @@
 
 [data-part="label"].tt-WheelSlot { position: relative; top: 1px; }
 
-.idle.tt-WheelSlot {
+.tt--idle.tt-WheelSlot {
   padding: 0 1.5px 0 2px;
   border: 1px solid var(--tt-muted);
   background: var(--tt-ink);
@@ -28,7 +28,7 @@
   background: var(--tt-pink);
 }
 
-.notched.tt-WheelSlot::after {
+.tt--notched.tt-WheelSlot::after {
   content: '';
   position: absolute;
   top: 0;
@@ -38,4 +38,4 @@
   background: var(--tt-ink);
 }
 
-.idle.notched.tt-WheelSlot::after { top: -1px; right: -5px; }
+.tt--idle.tt--notched.tt-WheelSlot::after { top: -1px; right: -5px; }

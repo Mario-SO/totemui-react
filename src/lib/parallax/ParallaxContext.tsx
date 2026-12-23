@@ -23,7 +23,7 @@ export default function ParallaxContext({
   useIsomorphicLayoutEffect(() => parallax.mount(root.current!), [parallax])
 
   return (
-    <div className="tt-ParallaxContext parallax" ref={root}>
+    <div className="tt-ParallaxContext tt--parallax" ref={root}>
       <ParallaxProvider value={parallax.handle}>{children}</ParallaxProvider>
     </div>
   )

@@ -25,7 +25,7 @@ function WheelSlot({
 
   return (
     <Frame {...rest} family="WheelSlot" reading={reading} data-state={state} data-edge={edge}>
-      <div className={cx('tt-WheelSlot slot', state === 'idle' && 'idle', edge === 'notched' && 'notched')}>
+      <div className={cx('tt-WheelSlot tt--slot', state === 'idle' && 'tt--idle', edge === 'notched' && 'tt--notched')}>
         <span className="tt-WheelSlot" data-part="label">{label}</span>
         {pinned && <span className="tt-WheelSlot" data-part="pinned" role="img" aria-label="Pinned" />}
       </div>

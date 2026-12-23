@@ -1,21 +1,20 @@
-.fader.tt-Fader, .group.tt-Fader, [data-part="output"].tt-Fader {
+.tt--fader.tt-Fader, .tt--group.tt-Fader, [data-part="output"].tt-Fader {
   display: flex;
   align-items: flex-start;
   flex-direction: column;
   gap: 4px;
 }
-.fader.tt-Fader { gap: 6px 12px; --tt-label-tracking: 1px; }
-.fader.tt-Fader:not(.vertical) { width: 181px; flex-flow: row wrap; }
-.group.tt-Fader { gap: 2px; flex: none; }
-.vertical.tt-Fader .group:where(.tt-Fader) { flex-direction: row; }
+.tt--fader.tt-Fader { gap: 6px 12px; --tt-label-tracking: 1px; }
+.tt--fader.tt-Fader:not(.tt--vertical) { width: var(--rail); flex-flow: row wrap; }
+.tt--group.tt-Fader { gap: 2px; flex: none; }
+.tt--vertical.tt-Fader .tt--group:where(.tt-Fader) { flex-direction: row; }
 [data-part="control"].tt-Fader {
   position: relative;
-  width: 181px;
+  width: var(--rail);
   height: 20px;
   color: var(--tt-muted);
-  --art: var(--idle);
 }
-.vertical.tt-Fader [data-part="control"]:where(.tt-Fader) { width: 20px; height: 181px; }
+.tt--vertical.tt-Fader [data-part="control"]:where(.tt-Fader) { width: 20px; height: var(--rail); }
 input.tt-Fader {
   position: absolute;
   inset: 0;
@@ -32,27 +31,23 @@ input.tt-Fader {
 }
 input.tt-Fader::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; }
 input.tt-Fader::-moz-range-thumb { border: 0; width: 1px; height: 1px; }
-.vertical.tt-Fader input:where(.tt-Fader) { writing-mode: vertical-lr; direction: rtl; }
+.tt--vertical.tt-Fader input:where(.tt-Fader) { writing-mode: vertical-lr; direction: rtl; }
 input.tt-Fader:disabled { cursor: default; }
 [data-part="control"].tt-Fader:hover {
-  --art: var(--hover);
   color: var(--tt-paper);
   background: var(--tt-panel);
 }
 [data-part="control"].tt-Fader:has(input:where(.tt-Fader):focus-visible) {
-  --art: var(--focus);
   color: var(--tt-muted);
   background: transparent;
   outline: 1px solid var(--tt-pink);
   outline-offset: -1px;
 }
-[data-part="control"].active.tt-Fader, [data-part="control"].tt-Fader:has(input:where(.tt-Fader):disabled) {
-  --art: var(--active);
+[data-part="control"].tt--active.tt-Fader, [data-part="control"].tt-Fader:has(input:where(.tt-Fader):disabled) {
   color: var(--tt-muted);
   background: transparent;
   outline: none;
 }
-[data-part="control"].tt-Fader:has(input:where(.tt-Fader):disabled) { --art: var(--disabled); }
 input.tt-Fader:disabled + [data-part="rail"]:where(.tt-Fader) { opacity: .44; }
 [data-part="rail"].tt-Fader, [data-part="handle"].tt-Fader { position: absolute; pointer-events: none; }
 [data-part="rail"].tt-Fader {
@@ -61,24 +56,29 @@ input.tt-Fader:disabled + [data-part="rail"]:where(.tt-Fader) { opacity: .44; }
   background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
   mask: linear-gradient(to right, black calc(var(--offset) - 7px), transparent 0 calc(var(--offset) + 8px), black 0);
 }
-.vertical.tt-Fader [data-part="rail"]:where(.tt-Fader) {
+.tt--vertical.tt-Fader [data-part="rail"]:where(.tt-Fader) {
   inset: 0 7px 0 8px;
   border-inline: 0;
   border-block: 1px solid;
   background-size: 1px 100%;
   mask-image: linear-gradient(to top, black calc(var(--offset) - 7px), transparent 0 calc(var(--offset) + 8px), black 0);
 }
-/* Each 15px crop includes the diamond, its cutout and the rail through its center. */
+/* The 15px handle holds the diamond, its cutout and the rail through its center. */
 [data-part="handle"].tt-Fader {
   width: 15px;
   height: 15px;
   left: calc(var(--offset) - 7px);
   top: 3px;
-  background: var(--art) -119px -3px no-repeat;
 }
-.vertical.tt-Fader [data-part="handle"]:where(.tt-Fader) {
+.tt--vertical.tt-Fader [data-part="handle"]:where(.tt-Fader) {
   left: 3px;
   top: auto;
   bottom: calc(var(--offset) - 7px);
-  background-position: -3px -47px;
 }
+/* The diamond grows by a pixel under the pointer. */
+.tt--body.tt-Fader, .tt--large.tt-Fader:not(.tt--cut) { fill: var(--tt-pink); }
+.tt--large.tt-Fader { display: none; }
+[data-part="control"].tt-Fader:hover:not(.tt--active, :has(input:where(.tt-Fader):focus-visible), :has(input:where(.tt-Fader):disabled)) .tt--large:where(.tt-Fader) { display: inline; }
+.tt--active.tt-Fader .tt--cut:where(.tt-Fader):not(.tt--large) { display: none; }
+.tt--active.tt-Fader .tt--body:where(.tt-Fader) { fill: var(--tt-paper); }
+input.tt-Fader:disabled ~ [data-part="handle"]:where(.tt-Fader) { opacity: .44; }

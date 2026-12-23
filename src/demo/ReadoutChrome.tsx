@@ -13,7 +13,7 @@ export default function ReadoutChrome({ omKeys = [], om = {}, onOmChange, childr
   if (!omKeys.length) return null
   return (
     <div className="demo-ReadoutChrome chrome">
-      <Button className="om" action={expanded ? 'OM −' : 'OM +'} aria-label="Optionally maximal settings"
+      <Button className="om" action={expanded ? 'OM −' : 'OM +'} aria-label={(expanded ? 'OM −' : 'OM +') + ' Optionally maximal settings'}
         aria-expanded={expanded} onClick={() => setExpanded(!expanded)} />
       {expanded &&
         <div className="demo-ReadoutChrome options">

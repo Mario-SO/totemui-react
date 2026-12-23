@@ -1,5 +1,6 @@
-import { memo, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
+import { memo, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
 import type { Edit, Owned, Part, Regions, RootProps } from '../types.js'
+import FormValue from '../internal/FormValue.js'
 import Frame from '../internal/Frame.js'
 import { cx, renderPart } from '../internal/part.js'
 import { useBindable } from '../internal/state.js'
@@ -38,6 +39,9 @@ export type SelectorProps = Native & RootProps & Regions<SelectorReading> & {
   value: string
   onValueChange?: (value: string) => void
   options: readonly SelectorOption[]
+  /** Submit the value with a form under this name. */
+  name?: string
+  form?: string
   columns?: number
   option?: (option: SelectorOption, checked: boolean) => ReactNode
   disabled?: boolean
@@ -46,10 +50,11 @@ export type SelectorProps = Native & RootProps & Regions<SelectorReading> & {
 }
 
 function Selector({
-  label, value, onValueChange, options, columns, option, disabled = false, om, onCommit,
+  label, value, onValueChange, options, name, form, columns, option, disabled = false, om, onCommit,
   className, style, above, leading, trailing, below, onKeyDown, ...native
 }: SelectorProps) {
   const [current, setValue, getValue] = useBindable(value, onValueChange)
+  const [initial] = useState(current)
   const selected = options.find(item => item.id === current)
   const entry = selected && !selected.disabled ? selected : options.find(item => !item.disabled)
   const reading: SelectorReading = { label, value: current, options, selected, disabled }
@@ -87,7 +92,7 @@ function Selector({
     if (typeof part === 'function') return part(reading)
     if (part === undefined || part === false) return null
     return (
-      <div className="tt-Selector caption" data-part={name}>
+      <div className="tt-Selector tt--caption" data-part={name}>
         {name !== 'description' && <Label tone="muted" text={name === 'mode' ? 'MODE' : 'PREV'} />}
         <Label tone={name === 'mode' ? 'green' : name === 'previous' ? 'pink' : 'muted'}
           {...typeof part === 'string' ? { text: part } : part} />
@@ -98,7 +103,7 @@ function Selector({
   return (
     <Frame className={className} style={style} above={above} leading={leading} trailing={trailing} below={below}
       family="Selector" reading={reading}>
-      <div className="tt-Selector selector">
+      <div className="tt-Selector tt--selector">
         {renderPart(parts.label, reading, props => <Label tone="muted" {...props} text={label} />)}
 
         <div aria-label={label} {...native} className="tt-Selector" role="radiogroup" aria-disabled={disabled}
@@ -113,16 +118,19 @@ function Selector({
                   event.currentTarget.focus()
                   choose(item.id, event.nativeEvent, event.detail === 0 ? 'keyboard' : 'pointer')
                 }}>
-                <span className={cx('tt-Selector face', item.code !== undefined && !option && 'coded')}>
+                <span className={cx('tt-Selector tt--face', item.code !== undefined && !option && 'tt--coded')}>
                   {option ? option(item, checked) : <>
-                    {item.code !== undefined && <span className="tt-Selector code">{item.code}</span>}
-                    <span className="tt-Selector text">{item.label}</span>
+                    {item.code !== undefined && <span className="tt-Selector tt--code">{item.code}</span>}
+                    <span className="tt-Selector tt--text">{item.label}</span>
                   </>}
                 </span>
               </button>
             )
           })}
         </div>
+
+        {name && <FormValue name={name} form={form} value={selected ? current : undefined} disabled={disabled}
+          onReset={() => setValue(initial)} />}
 
         {typeof parts.bindings === 'function' ? parts.bindings(reading)
           : parts.bindings && parts.bindings.length > 0 &&

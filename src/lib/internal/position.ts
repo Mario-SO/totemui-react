@@ -11,20 +11,20 @@ function fraction(n: number, { min, max }: AxisRange) {
   return Math.max(0, Math.min(1, (n - min) / (max - min)))
 }
 
-/** Preserve the 64 px origin and clip the far edge to the last visible pixel. */
-export function project(point: Point, xRange: AxisRange, yRange: AxisRange): Point {
+/** Preserve the origin and clip the far edge to the last visible pixel. */
+export function project(point: Point, xRange: AxisRange, yRange: AxisRange, size = plotSize): Point {
   return {
-    x: Math.min(plotSize - 1, Math.round(plotSize * fraction(point.x, xRange))),
-    y: Math.min(plotSize - 1, Math.round(plotSize * (1 - fraction(point.y, yRange))))
+    x: Math.min(size - 1, Math.round(size * fraction(point.x, xRange))),
+    y: Math.min(size - 1, Math.round(size * (1 - fraction(point.y, yRange))))
   }
 }
 
 /** Map the pointer back into the same axes. Positive Y is up. */
-export function unproject(pixel: Point, xRange: AxisRange, yRange: AxisRange): Point {
+export function unproject(pixel: Point, xRange: AxisRange, yRange: AxisRange, size = plotSize): Point {
   function value(n: number, { min, max, step = 1 }: AxisRange) {
-    return setting(min + (max - min) * n / plotSize, min, max, step)
+    return setting(min + (max - min) * n / size, min, max, step)
   }
-  return { x: value(pixel.x, xRange), y: value(plotSize - pixel.y, yRange) }
+  return { x: value(pixel.x, xRange), y: value(size - pixel.y, yRange) }
 }
 
 /** Bresenham segments keep the one-pixel path sharp even when a trail doubles back. */

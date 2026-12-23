@@ -1,10 +1,10 @@
-.delta.tt-Delta, [data-part].tt-Delta {
+.tt--delta.tt-Delta, [data-part].tt-Delta {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.stacked.tt-Delta {
+.tt--stacked.tt-Delta {
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;

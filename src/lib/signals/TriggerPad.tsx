@@ -7,8 +7,8 @@ import Binding, { type BindingProps } from '../readouts/Binding.js'
 import Label from '../readouts/Label.js'
 import Meter from '../readouts/Meter.js'
 import Value from '../readouts/Value.js'
-import corners from '../assets/dc92ef6592ba387a.svg'
-import hoverCorners from '../assets/fc04d50112de8c7b.svg'
+import corners from '../assets/corners.svg'
+import hoverCorners from '../assets/corners-wide.svg'
 
 export type TriggerPadReading = Readonly<{ action: string; active: boolean; disabled: boolean }>
 export type TriggerPadOM = {
@@ -82,8 +82,8 @@ function TriggerPad({
   return (
     <Frame family="TriggerPad" reading={reading} className={className} style={style}
       above={above} below={below} leading={leading} trailing={trailing}>
-      <div className="tt-TriggerPad stack">
-        <div className="tt-TriggerPad row">
+      <div className="tt-TriggerPad tt--stack">
+        <div className="tt-TriggerPad tt--row">
           <button
             aria-keyshortcuts={shortcut}
             {...native} className="tt-TriggerPad" type="button" disabled={disabled}
@@ -146,7 +146,7 @@ function TriggerPad({
             </div>
           )}
           {om && (
-            <div className="tt-TriggerPad timing">
+            <div className="tt-TriggerPad tt--timing">
               {typeof om.hold === 'function' ? om.hold(reading)
                 : typeof om.hold === 'number' &&
                   <div className="tt-TriggerPad" data-part="hold">
@@ -172,7 +172,7 @@ function pressureLevel(pressure: number) {
   return (
     <div className="tt-TriggerPad" data-part="pressure">
       <Label tone="muted" text="LAST PRESSURE" />
-      <div className="tt-TriggerPad level">
+      <div className="tt-TriggerPad tt--level">
         <Meter aria-label="Last pressure" value={level} max={1} fill="segmented" om={false} />
         <Value treatment="plain" value={Math.round(level * 100)} om={{ unit: '%' }} />
       </div>

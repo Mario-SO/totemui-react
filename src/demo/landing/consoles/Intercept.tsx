@@ -1,11 +1,11 @@
 import {
-  Chip, Counter, DataTag, Delta, Encoder, EventLanes, Fader, FrequencyTag, Header, Label, Live,
-  Meter, Panel, RangeSelector, Scope, Selector, Sparkline, StateLamp, Status, Switch, TextInput,
+  Chip, Counter, DataTag, Delta, Encoder, EventLanes, Fader, FrequencyTag, Header, Label, Live, Log,
+  Meter, Panel, RangeSelector, Scope, Selector, Sparkline, Spectrum, StateLamp, Status, Switch, TextInput,
   Time, TriggerPad, useClockFps, type BlipKind, type FaceKeysReading, type Interval, type LaneEvent,
-  type ScopeBlip, type Track
+  type LogEntry, type ScopeBlip, type Track
 } from 'totemui-react'
 import { clock } from '../../motion.js'
-import { consoleKeys, noise, useConsoleMotion, useConsoleState } from './motion.js'
+import { noise, useConsoleKeys, useConsoleMotion, useConsoleState, useMediaQuery } from './motion.js'
 import './Intercept.css'
 
 type Mode = 'AM' | 'FM' | 'SSB' | 'PSK' | 'CW'
@@ -20,6 +20,7 @@ const kinds: Record<Mode, BlipKind> = { AM: 'dot', FM: 'diamond', SSB: 'cross', 
 const bins = 64
 const binMHz = .02
 const span = 20
+const fallRows = 20
 const pads = ['CAPTURE', 'DECODE', 'INJECT', 'REPLAY'] as const
 const keys: FaceKeysReading['keys'] = [
   { key: 'Q', action: 'CAPT', face: 'red' }, { key: 'W', action: 'DEC', face: 'green' },
@@ -61,8 +62,11 @@ type State = {
   wasOpen: boolean
   nextPacket: number
   lastCapture: LaneEvent[]
+  peaks: readonly number[]
+  fall: readonly (readonly number[])[]
+  entries: readonly LogEntry[]
 }
-const initial: State = {
+const blank: State = {
   t: 0,
   coarse: 49,
   fine: 50,
@@ -87,7 +91,13 @@ const initial: State = {
   lanes: { BST: [], PKT: [], SYN: [{ time: 0, shape: 'diamond', tone: 'blue' }], ERR: [] },
   wasOpen: false,
   nextPacket: 0,
-  lastCapture: []
+  lastCapture: [],
+  peaks: [],
+  fall: [],
+  entries: [
+    { id: 0, time: 0, source: 'SYN', text: 'RX 01 UP', level: 'good' },
+    { id: 1, time: 0, source: 'SYN', text: 'CAPTURE ARMED' }
+  ]
 }
 
 /** Everything the receiver works out from its settings at one instant. */
@@ -130,27 +140,36 @@ function receive({ t, coarse, fine, gain, squelch, intermediate, radio, passband
   }
 }
 
-function log(state: State, lane: Lane, shape: LaneEvent['shape'], tone: LaneEvent['tone']): State {
-  const { t, lanes, capturing, lastCapture } = state
+// Open on a full waterfall, for readers who keep motion off.
+const past = Array.from({ length: fallRows }, (_, i) => receive({ ...blank, t: 2 - i / 7.5 }).spectrum)
+const initial: State = { ...blank, fall: past, peaks: past[0].map((_, bin) => Math.max(...past.map(row => row[bin]))) }
+
+const outcomes: Record<Lane, LogEntry['level']> = { BST: 'info', PKT: 'good', SYN: 'warn', ERR: 'error' }
+
+function log(state: State, lane: Lane, shape: LaneEvent['shape'], tone: LaneEvent['tone'], text: string): State {
+  const { t, lanes, capturing, lastCapture, entries } = state
   const event = { time: t, shape, tone }
   return {
     ...state,
     lanes: { ...lanes, [lane]: [...lanes[lane].filter(e => e.time > t - span), event] },
-    lastCapture: capturing ? [...lastCapture.slice(-11), event] : lastCapture
+    lastCapture: capturing ? [...lastCapture.slice(-11), event] : lastCapture,
+    entries: [...entries.slice(-39), { id: Number(entries.at(-1)?.id ?? 0) + 1, time: t, source: lane, text, level: outcomes[lane] }]
   }
 }
 
 function advance(state: State, dt: number): State {
   const t = state.t + dt
   let next = { ...state, t, injected: state.injected.filter(e => e.until! > t) }
-  const { rssi, open, target, frame } = receive(next)
+  const { rssi, open, target, frame, spectrum } = receive(next)
+  next.peaks = spectrum.map((level, i) => Math.max(level, (state.peaks[i] ?? 0) - 24 * dt))
+  if (frame % 2 === 0) next.fall = [spectrum, ...next.fall.slice(0, fallRows - 1)]
   next.history = [...next.history.slice(1), rssi]
-  if (open && !next.wasOpen) next = log(next, 'BST', 'square', 'red')
+  if (open && !next.wasOpen) next = log(next, 'BST', 'square', 'red', `OPEN ${rssi} DB`)
   next.wasOpen = open
   if (open && target && t >= next.nextPacket) {
     next.nextPacket = t + .6 + 1.2 * noise(frame)
-    if (target.mode === next.mode) next = log({ ...next, decoded: (next.decoded + 1) % 1000 }, 'PKT', 'tick', 'green')
-    else next = log(next, 'ERR', 'cross', 'red')
+    if (target.mode === next.mode) next = log({ ...next, decoded: (next.decoded + 1) % 1000 }, 'PKT', 'tick', 'green', `${target.id} ${target.mode} ${target.f.toFixed(3)}`)
+    else next = log(next, 'ERR', 'cross', 'red', `${target.id} IS ${target.mode}`)
   }
   return next
 }
@@ -167,7 +186,7 @@ export default function Intercept() {
   const [state, edit, get] = useConsoleState(initial)
   const {
     t, coarse, fine, gain, squelch, intermediate, radio, passband, mode, agc, notch, gate, lock,
-    capturing, captureStart, decoded, baseline, command, reply, history, lanes
+    capturing, captureStart, decoded, baseline, command, reply, history, lanes, peaks, fall, entries
   } = state
   const { tuned, emitters, active, spectrum, center, rssi, target, snr, open } = receive(state)
 
@@ -187,6 +206,9 @@ export default function Intercept() {
   })
   const width = Math.round((passband[1] - passband[0]) * binMHz * 1000)
 
+  const plot = useMediaQuery('(max-width: 479px)') ? 192 : 384
+  const at = (bin: number) => tuned + (bin - bins / 2) * binMHz
+
   const observe = useConsoleMotion(true, dt => edit(advance(get(), dt)))
 
   function hit(i: number) {
@@ -196,10 +218,10 @@ export default function Intercept() {
       const capturing = !now.capturing
       edit(log({
         ...now, capturing, baseline: rssi, ...capturing && { captureStart: now.t, lastCapture: [] }
-      }, 'SYN', 'diamond', capturing ? 'blue' : 'pink'))
+      }, 'SYN', 'diamond', capturing ? 'blue' : 'pink', capturing ? 'CAPTURE ON' : 'CAPTURE HELD'))
     } else if (i === 1) {
-      if (target && target.mode === now.mode && open) edit(log({ ...now, decoded: now.decoded + 1 }, 'PKT', 'tick', 'green'))
-      else edit(log(now, 'ERR', 'cross', 'red'))
+      if (target && target.mode === now.mode && open) edit(log({ ...now, decoded: now.decoded + 1 }, 'PKT', 'tick', 'green', target.id + ' DECODED'))
+      else edit(log(now, 'ERR', 'cross', 'red', target ? target.id + ' IS ' + target.mode : 'NO SIGNAL'))
     } else if (i === 2) {
       // Count up from the newest signal: ids must stay unique while older ones expire.
       const last = Number(now.injected.at(-1)?.id.slice(1) ?? 6)
@@ -207,11 +229,11 @@ export default function Intercept() {
         id: 'X' + (last + 1), f: tuned + (center - bins / 2) * binMHz, mode: now.mode as Mode, width: 1,
         power: 92, period: 1, on: 1, phase: 0, bearing: Math.round(noise(now.t) * 360), range: 18, until: now.t + 4
       }
-      edit(log({ ...now, injected: [...now.injected.slice(-2), emitter] }, 'BST', 'plus', 'pink'))
+      edit(log({ ...now, injected: [...now.injected.slice(-2), emitter] }, 'BST', 'plus', 'pink', emitter.id + ' INJECTED'))
     } else {
       const replayed = now.lastCapture.slice(-4).reduce((state, e) =>
-        log(state, e.shape === 'tick' ? 'PKT' : 'BST', e.shape, 'blue'), now)
-      edit(log(replayed, 'SYN', 'square', 'blue'))
+        log(state, e.shape === 'tick' ? 'PKT' : 'BST', e.shape, 'blue', 'REPLAY'), now)
+      edit(log(replayed, 'SYN', 'square', 'blue', 'REPLAY DONE'))
     }
   }
 
@@ -233,12 +255,14 @@ export default function Intercept() {
 
   function setLock(lock: boolean) {
     const now = get()
-    edit(log({ ...now, lock, baseline: receive(now).rssi }, 'SYN', 'diamond', lock ? 'pink' : 'blue'))
+    edit(log({ ...now, lock, baseline: receive(now).rssi }, 'SYN', 'diamond', lock ? 'pink' : 'blue', lock ? 'LOCKED' : 'UNLOCKED'))
   }
+
+  const root = useConsoleKeys(keys, hit, observe)
 
   return (
     <section className="demo-Intercept console" id="console-intercept" aria-labelledby="intercept-title"
-      tabIndex={-1} ref={observe} onKeyDown={consoleKeys(keys, hit)}>
+      tabIndex={-1} ref={root}>
       <div className="demo-Intercept masthead">
         <h2 className="demo-Intercept" id="intercept-title"><span className="demo-Intercept">01</span> RF SPECTRUM / SIGNAL INTERCEPT</h2>
         <Header title="SDR INTERCEPT" om={{
@@ -249,9 +273,11 @@ export default function Intercept() {
 
       <div className="demo-Intercept deck">
         <Panel style={{ gridArea: 'spectrum' }} title="SPECTRUM">
-          <div className="demo-Intercept bars"><Sparkline samples={spectrum} min={0} max={100} plot="bars" om={false} /></div>
-          <RangeSelector label="PASSBAND" max={bins} minSpan={1} value={passband} onValueChange={passband => edit({ passband })}
-            om={{ endpoints: true, span: true, distribution: { samples: spectrum, min: 0, max: 100, plot: 'filled', om: false } }} />
+          <Spectrum samples={spectrum} width={plot} height={84} range={[at(0), at(bins - 1)]}
+            band={[at(passband[0]), at(passband[1])]} cursor={target?.f}
+            om={{ peaks, waterfall: fall, axis: { ticks: [at(0), tuned, at(bins - 1)], format: f => f.toFixed(2) } }} />
+          <RangeSelector label="PASSBAND" length={plot} max={bins} minSpan={1} value={passband} onValueChange={passband => edit({ passband })}
+            om={{ endpoints: true, span: true }} />
           <div className="demo-Intercept cx-row">
             <FrequencyTag frequency={tuned.toFixed(3)} state="live" />
             {target && <FrequencyTag frequency={target.f.toFixed(3)} state="selected" />}
@@ -261,8 +287,8 @@ export default function Intercept() {
                 <FrequencyTag frequency={memory} state="idle" />
               </button>)}
           </div>
-          <Sparkline samples={history} min={0} max={100} plot="stepped" om={{ latest: true, extrema: true }} />
-          <Meter value={rssi} fill="segmented" om={{ peak, threshold: squelch, scale: false }} aria-label="RSSI meter" />
+          <Sparkline samples={history} width={plot} height={32} min={0} max={100} plot="stepped" om={{ latest: true, extrema: true }} />
+          <Meter value={rssi} length={plot} fill="segmented" om={{ peak, threshold: squelch, scale: false }} aria-label="RSSI meter" />
           <div className="demo-Intercept cx-row">
             <Delta baseline={baseline} current={rssi} om={{ current: true }} />
             <Counter current={decoded % 64} total={64} />
@@ -330,7 +356,7 @@ export default function Intercept() {
         </Panel>
 
         <Panel style={{ gridArea: 'log' }} title="BURST">
-          <EventLanes tracks={tracks} window={[t - span, t]} om={{ labels: true, playhead: { at: t - .1, om: { now: false } } }} />
+          <EventLanes tracks={tracks} length={plot > 192 ? 384 : undefined} window={[t - span, t]} om={{ labels: true, playhead: { at: t - .1, om: { now: false } } }} />
         </Panel>
 
         <Panel style={{ gridArea: 'command' }} title="CMD">
@@ -340,7 +366,7 @@ export default function Intercept() {
               om={{ mode: lock ? 'LOCKED' : 'TUNE', target: 'RX 01' }} />
             <Label text={reply} tone={reply.startsWith('ERR') ? 'red' : 'green'} />
           </div>
-          <Sparkline samples={spectrum.slice(passband[0], passband[1] + 1)} min={0} max={100} plot="filled" om={false} />
+          <Log label="Receiver log" entries={entries} lines={5} />
         </Panel>
       </div>
     </section>

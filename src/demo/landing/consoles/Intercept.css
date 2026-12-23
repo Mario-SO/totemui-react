@@ -1,8 +1,7 @@
-.bars.demo-Intercept { zoom: 2.2; }
 .scope.demo-Intercept { zoom: 1.1; }
 .tags.demo-Intercept { width: max-content; }
 .chain.demo-Intercept { gap: 8px; }
-@media (max-width: 479px) { .bars.demo-Intercept { zoom: 1.2; } .scope.demo-Intercept { zoom: 1; } }
+@media (max-width: 479px) { .scope.demo-Intercept { zoom: 1; } }
 @media (min-width: 1200px) {
   .deck.demo-Intercept {
     grid-template-columns: minmax(0, 1.15fr) max-content 220px max-content 148px;

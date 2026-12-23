@@ -1,9 +1,9 @@
-.stack.tt-Switch { display: flex; flex-direction: column; align-items: start; gap: 6px; }
-.row.tt-Switch { display: grid; grid-auto-flow: column; align-items: center; column-gap: 8px; }
+.tt--stack.tt-Switch { display: flex; flex-direction: column; align-items: start; gap: 6px; }
+.tt--row.tt-Switch { display: grid; grid-auto-flow: column; align-items: center; column-gap: 8px; }
 label.tt-Switch { display: contents; }
 [data-part="label"].tt-Switch { display: flex; grid-row: 1; grid-column: 1 / -1; margin-bottom: 6px; width: max-content; }
-.row.tt-Switch:has([data-part="state"]:where(.tt-Switch), [data-part="binding"]:where(.tt-Switch)) { grid-template-columns: 52px auto; }
-.row.tt-Switch:has([data-part="state"]:where(.tt-Switch)):has([data-part="binding"]:where(.tt-Switch)) { grid-template-columns: 52px max-content auto; }
+.tt--row.tt-Switch:has([data-part="state"]:where(.tt-Switch), [data-part="binding"]:where(.tt-Switch)) { grid-template-columns: 52px auto; }
+.tt--row.tt-Switch:has([data-part="state"]:where(.tt-Switch)):has([data-part="binding"]:where(.tt-Switch)) { grid-template-columns: 52px max-content auto; }
 [data-part="label"].tt-Switch:empty { display: none; }
 [data-part="last-change"].tt-Switch { display: flex; gap: 6px; align-items: center; }
 button.tt-Switch, [data-part="binding"].tt-Switch, [data-part="state"].tt-Switch { grid-row: 2; }
@@ -41,7 +41,8 @@ button.tt-Switch::after { right: 3px; }
   top: 6px;
   width: 24px;
   height: 9px;
-  background: var(--open, var(--contact)) no-repeat;
+  background: var(--open, var(--tt-muted));
+  mask: var(--contact) no-repeat;
 }
 [aria-checked="true"].tt-Switch [data-part="contact"]:where(.tt-Switch) {
   left: 13px;
@@ -49,8 +50,9 @@ button.tt-Switch::after { right: 3px; }
   width: 26px;
   height: 2px;
   background: currentColor;
+  mask: none;
 }
-.input.tt-Switch, .output.tt-Switch {
+.tt--input.tt-Switch, .tt--output.tt-Switch {
   position: absolute;
   z-index: 1;
   top: 12px;
@@ -60,15 +62,15 @@ button.tt-Switch::after { right: 3px; }
   border: 2px solid;
   background: var(--tt-ink);
 }
-.input.tt-Switch { left: 9px; }
-.output.tt-Switch { right: 9px; }
-.input.tt-Switch::before, [aria-checked="true"].tt-Switch .output:where(.tt-Switch)::before {
+.tt--input.tt-Switch { left: 9px; }
+.tt--output.tt-Switch { right: 9px; }
+.tt--input.tt-Switch::before, [aria-checked="true"].tt-Switch .tt--output:where(.tt-Switch)::before {
   content: '';
   position: absolute;
   inset: 1px;
   background: currentColor;
 }
-.hint.tt-Switch {
+.tt--hint.tt-Switch {
   position: absolute;
   left: 24px;
   top: 5px;
@@ -76,10 +78,10 @@ button.tt-Switch::after { right: 3px; }
   height: 2px;
   background: var(--hint, transparent);
 }
-[aria-checked="true"].tt-Switch .hint:where(.tt-Switch) { top: 9px; }
+[aria-checked="true"].tt-Switch .tt--hint:where(.tt-Switch) { top: 9px; }
 @media (hover: hover) {
   button.tt-Switch:enabled:hover:where(:where(.tt-Switch):not(:focus-visible)) {
-    --open: var(--hover-contact);
+    --open: var(--tt-paper);
     --hint: var(--tt-green);
     background: var(--tt-panel);
   }
@@ -87,7 +89,7 @@ button.tt-Switch::after { right: 3px; }
 }
 button.tt-Switch:focus-visible { outline: 1px solid var(--tt-green); outline-offset: -1px; }
 button.tt-Switch:enabled:active {
-  --open: var(--active-contact);
+  --open: var(--tt-red);
   --hint: var(--tt-green);
   color: var(--tt-paper);
   background: transparent;

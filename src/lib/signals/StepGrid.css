@@ -1,0 +1,51 @@
+.tt--board.tt-StepGrid { display: flex; gap: 6px; max-width: 100%; }
+[data-part="labels"].tt-StepGrid { flex: none; }
+.tt--name.tt-StepGrid { display: flex; align-items: center; height: var(--cell); }
+.tt--plot.tt-StepGrid { position: relative; flex: none; width: calc(var(--steps) * var(--cell)); }
+/* A sideways drag paints. A vertical one still scrolls the page. */
+[data-part="cells"].tt-StepGrid { touch-action: pan-y; user-select: none; }
+.tt--steps.tt-StepGrid { display: flex; height: var(--cell); }
+[data-part="cell"].tt-StepGrid {
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--cell) - 1px);
+  height: calc(var(--cell) - 1px);
+  margin: 0 1px 1px 0;
+  padding: 0;
+  border: 1px solid var(--tt-line);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+[data-part="cell"].tt--beat.tt-StepGrid { border-color: var(--tt-muted); }
+@media (hover: hover) {
+  [data-part="cell"].tt-StepGrid:enabled:hover { background: var(--tt-panel); border-color: var(--tt-paper); }
+}
+[data-part="cell"][aria-pressed="true"].tt-StepGrid { background: var(--on); border-color: var(--on); }
+[data-part="cell"].tt--now.tt-StepGrid { border-color: var(--tt-pink); }
+[data-part="cell"][aria-pressed="true"].tt--now.tt-StepGrid { background: var(--tt-pink); }
+/* Ink inside the ring keeps it clear of a lit cell. */
+[data-part="cell"].tt-StepGrid:focus-visible { outline: 1px solid var(--tt-blue); box-shadow: inset 0 0 0 1px var(--tt-ink); }
+[data-part="playhead"].tt-StepGrid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--tt-paper);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+[data-part="lamps"].tt-StepGrid { display: flex; padding-top: 3px; }
+[data-part="lamps"].tt-StepGrid > span:where(.tt-StepGrid) {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: var(--cell);
+  height: 10px;
+}
+.tt--disabled.tt-StepGrid { opacity: .44; }
+.tt--disabled.tt-StepGrid button:where(.tt-StepGrid) { cursor: default; }
+@media (forced-colors: active) {
+  [data-part="cell"][aria-pressed="true"].tt-StepGrid { forced-color-adjust: none; background: Highlight; }
+}

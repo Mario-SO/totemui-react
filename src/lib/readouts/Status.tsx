@@ -23,7 +23,7 @@ function Status({ items, treatment = 'inverse', om, ...rest }: StatusProps) {
 
   return (
     <Frame {...rest} family="Status" reading={reading}>
-      <div className="tt-Status status">
+      <div className="tt-Status tt--status">
         <div className="tt-Status" data-part="parameters">
           {items.map(({ label, value }, i) =>
             <Chip key={i} label={label} value={value} treatment={treatment} />)}

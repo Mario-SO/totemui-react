@@ -21,7 +21,7 @@ export type ValueProps = RootProps & Regions<ValueReading> & {
 function caption(name: keyof ValueOM, part: Caption | undefined, reading: ValueReading) {
   if (part === false || part === undefined) return null
   return (
-    <div className="tt-Value caption" data-part={name}>
+    <div className="tt-Value tt--caption" data-part={name}>
       {typeof part === 'function' ? part(reading)
         : typeof part === 'string' ? <Label text={part} tone="muted" />
           : <Label {...part} tone={part.tone ?? 'muted'} />}
@@ -35,7 +35,7 @@ function Value({ value, format, treatment = 'inverse', om, ...rest }: ValueProps
 
   return (
     <Frame {...rest} family="Value" reading={reading}>
-      <div className="tt-Value value">
+      <div className="tt-Value tt--value">
         {caption('prefix', om && om.prefix, reading)}
         <span className="tt-Value" data-part="value" data-treatment={treatment}>{text}</span>
         {caption('unit', om && om.unit, reading)}

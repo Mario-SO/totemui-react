@@ -1,11 +1,11 @@
-.selector.tt-Selector {
+.tt--selector.tt-Selector {
   display: flex;
   flex-direction: column;
   align-items: start;
   gap: var(--tt-gap);
 }
 
-.caption.tt-Selector, [data-part="bindings"].tt-Selector { display: flex; gap: 6px; }
+.tt--caption.tt-Selector, [data-part="bindings"].tt-Selector { display: flex; gap: 6px; }
 [role="radiogroup"].tt-Selector { display: grid; gap: 4px; }
 
 button.tt-Selector {
@@ -23,7 +23,7 @@ button.tt-Selector {
   outline: none;
 }
 
-.face.tt-Selector {
+.tt--face.tt-Selector {
   display: flex;
   flex: 1;
   align-items: center;
@@ -33,9 +33,9 @@ button.tt-Selector {
   padding: 4px;
 }
 
-.coded.tt-Selector { min-width: 74px; padding: 6px; }
-.text.tt-Selector { position: relative; top: 1px; }
-.code.tt-Selector { padding: 3px 4px 1px; color: var(--tt-muted); }
+.tt--coded.tt-Selector { min-width: 74px; padding: 6px; }
+.tt--text.tt-Selector { position: relative; top: 1px; }
+.tt--code.tt-Selector { padding: 3px 4px 1px; color: var(--tt-muted); }
 
 button.tt-Selector:disabled { filter: opacity(44%); cursor: default; }
 button[aria-checked="true"].tt-Selector {
@@ -43,8 +43,8 @@ button[aria-checked="true"].tt-Selector {
   background: var(--tt-blue);
   border-color: var(--tt-blue);
 }
-[aria-checked="true"].tt-Selector .face:where(.tt-Selector) { background: var(--tt-blue); }
-[aria-checked="true"].tt-Selector .code:where(.tt-Selector) { background: var(--tt-ink); color: var(--tt-blue); }
+[aria-checked="true"].tt-Selector .tt--face:where(.tt-Selector) { background: var(--tt-blue); }
+[aria-checked="true"].tt-Selector .tt--code:where(.tt-Selector) { background: var(--tt-ink); color: var(--tt-blue); }
 
 :where([role="radiogroup"]:where(.tt-Selector):hover) button[aria-checked="true"].tt-Selector:enabled { border-color: var(--tt-paper); }
 [role="radiogroup"].tt-Selector button:where(.tt-Selector):focus-visible:enabled {
@@ -55,5 +55,5 @@ button[aria-checked="true"].tt-Selector {
   border-color: var(--tt-blue);
   background: var(--tt-blue);
 }
-button.tt-Selector:active:enabled .face:where(.tt-Selector) { background: var(--tt-ink); color: var(--tt-blue); }
-button.tt-Selector:active:enabled .code:where(.tt-Selector) { background: var(--tt-blue); color: var(--tt-ink); }
+button.tt-Selector:active:enabled .tt--face:where(.tt-Selector) { background: var(--tt-ink); color: var(--tt-blue); }
+button.tt-Selector:active:enabled .tt--code:where(.tt-Selector) { background: var(--tt-blue); color: var(--tt-ink); }
