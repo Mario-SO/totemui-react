@@ -78,6 +78,38 @@ async function checkSpirals(page) {
   }
 }
 
+async function checkOffscreenPanel(browser, root) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, reducedMotion: 'no-preference' })
+  await page.goto(root, { waitUntil: 'networkidle' })
+  const changes = () => page.locator('.stage').evaluate(stage => new Promise(done => {
+    const changed = new Set()
+    const observer = new MutationObserver(list => {
+      for (const { target } of list) {
+        const node = target.nodeType === 1 ? target : target.parentElement
+        changed.add(node.closest('section')?.getAttribute('aria-label') ?? 'other')
+      }
+    })
+    observer.observe(stage, { subtree: true, childList: true, attributes: true, characterData: true })
+    setTimeout(() => { observer.disconnect(); done([...changed]) }, 700)
+  }))
+  const seek = page.locator('.stage').getByRole('slider', { name: 'Seek' })
+  const checkMoving = async when => {
+    const moving = await changes()
+    for (const name of ['Sequence', 'Playback', 'Mixer', 'Spectrum', 'Stereo levels', 'Scope', 'Position'])
+      assert.ok(moving.includes(name), `${name} moves ${when}`)
+  }
+  await checkMoving('on screen')
+  await page.locator('#console-intercept').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(200)
+  const held = Number(await seek.inputValue())
+  assert.deepEqual(await changes(), [], 'the panel rests off screen')
+  assert.equal(Number(await seek.inputValue()), held, 'the playhead holds off screen')
+  await page.evaluate(() => scrollTo(0, 0))
+  await checkMoving('back on screen')
+  assert.equal(await page.locator('.stage').getByRole('group', { name: 'Playback' }).getAttribute('data-playback'), 'playing')
+  await page.close()
+}
+
 async function checkWheels(page, article) {
   const panel = page.getByRole('region', { name: 'Idea wheel' })
   const wheel = panel.getByRole('slider', { name: 'Idea direction' })
@@ -244,6 +276,7 @@ async function checkConsoleLabels(page) {
 }
 
 export async function checkLanding(browser, root) {
+  await checkOffscreenPanel(browser, root)
   const page = await browser.newPage({ reducedMotion: 'reduce' })
   const errors = []
   page.on('pageerror', error => errors.push(error.message))

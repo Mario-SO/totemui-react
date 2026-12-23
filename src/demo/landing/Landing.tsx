@@ -10,7 +10,7 @@ import {
 import { usePrefersReducedMotion } from '../../lib/internal/state.js'
 import { useSharedCatalog } from '../shared.js'
 import { directions, targets } from '../instrument/data.js'
-import { clock, useSweep } from '../motion.js'
+import { clock, useSweep, useVisible } from '../motion.js'
 import Fps from '../Fps.js'
 import Readme from './Readme.js'
 import Consoles from './consoles/Consoles.js'
@@ -49,6 +49,7 @@ export default function Landing() {
   const shared = useSharedCatalog({ loop: [8, 28], output: 92, playback: reducedMotion ? 'paused' : 'playing' })
   const [scale, setScale] = useState('1')
   const { angle, observe } = useSweep(shared.active)
+  const { visible, observe: observeStage } = useVisible()
   const [tracks, setTracks] = useState(seedTracks)
   const [mix, setMix] = useState(seedMix)
   const [bank, setBank] = useState('A')
@@ -124,11 +125,12 @@ export default function Landing() {
   })
   useBindings(Object.fromEntries(keys.map(({ key }, i) => [key, () => hit(i)])))
 
-  const pulsing = shared.active && !reducedMotion
+  // Off screen, the panel holds its place and picks up from there.
+  const pulsing = visible && shared.active && !reducedMotion
   useEffect(() => {
     if (pulsing) return clock.subscribe('readout', () => setFrame(frame => frame + 1))
   }, [pulsing])
-  const playing = shared.playback === 'playing'
+  const playing = visible && shared.playback === 'playing'
   useEffect(() => {
     if (playing) return clock.subscribe('motion', ms => advance(ms))
   }, [playing])
@@ -160,7 +162,7 @@ export default function Landing() {
         </div>
       </header>
 
-      <div className="demo-Landing stage">
+      <div className="demo-Landing stage" ref={observeStage}>
         <div className="demo-Landing field">
           <section className="demo-Landing levels stack" aria-label="Levels">
             <Fader label="GAIN" value={shared.gain} onValueChange={shared.setGain}
