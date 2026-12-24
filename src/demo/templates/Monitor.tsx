@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import {
-  Alert, Button, Chart, CommandMenu, Dialog, Dropdown, Fader, Heatmap, Label, Live, Log, Panel, StateLamp, Stepper,
-  Switch, Table, Tabs, Tree, Value, useBindings, type Command, type LogEntry, type LogLevel, type TreeNode
+  Alert, Button, Chart, CommandMenu, Dialog, Dropdown, Fader, Globe, Heatmap, Label, Live, Log, Panel, StateLamp, Stepper,
+  Switch, Table, Tabs, Tree, Value, useBindings, type Command, type GlobeBlip, type LogEntry, type LogLevel, type TreeNode
 } from 'totemui-react'
 import { useTicker, useWidth } from './hooks.js'
 
@@ -10,6 +10,14 @@ const services = Object.values(groups).flat()
 const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'))
 const days = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']
 const points = 60
+const home: GlobeBlip = { id: 'DUB', tag: 'DUB', label: 'Dublin', lat: 53.3, lon: -6.3, tone: 'pink' }
+const edges: (GlobeBlip & { region: string; latency: number })[] = [
+  { id: 'SFO', tag: 'SFO', label: 'San Francisco', lat: 37.8, lon: -122.4, region: 'USA', latency: 138 },
+  { id: 'GRU', tag: 'GRU', label: 'São Paulo', lat: -23.5, lon: -46.6, region: 'BRA', latency: 184 },
+  { id: 'FRA', tag: 'FRA', label: 'Frankfurt', lat: 50.1, lon: 8.7, region: 'DEU', latency: 24 },
+  { id: 'BOM', tag: 'BOM', label: 'Mumbai', lat: 19.1, lon: 72.9, region: 'IND', latency: 126 },
+  { id: 'NRT', tag: 'NRT', label: 'Tokyo', lat: 35.8, lon: 140.4, region: 'JPN', latency: 211 }
+]
 
 type Service = { load: number[]; latency: number[]; down: number }
 
@@ -40,6 +48,7 @@ export default function Monitor() {
   const [live, setLive] = useState(true)
   const [selected, setSelected] = useState('API')
   const [view, setView] = useState('overview')
+  const [region, setRegion] = useState('BRA')
   const [cursor, setCursor] = useState<number>()
   const [limit, setLimit] = useState(85)
   const [minutes, setMinutes] = useState(5)
@@ -86,7 +95,7 @@ export default function Monitor() {
   const commands: Command[] = [
     { id: 'restart', label: `RESTART ${selected}`, group: 'ACTIONS', keywords: 'reboot' },
     { id: 'live', label: live ? 'PAUSE UPDATES' : 'RESUME UPDATES', group: 'ACTIONS', keys: ['P'], face: 'green' },
-    ...['overview', 'hosts', 'rules'].map(id => ({ id: 'view ' + id, label: 'SHOW ' + id.toUpperCase(), group: 'VIEWS' })),
+    ...['overview', 'map', 'hosts', 'rules'].map(id => ({ id: 'view ' + id, label: 'SHOW ' + id.toUpperCase(), group: 'VIEWS' })),
     ...services.map(name => ({ id: 'open ' + name, label: name, group: 'SERVICES' }))
   ]
   function run(id: string) {
@@ -136,7 +145,7 @@ export default function Monitor() {
             <Button action="RESTART" disabled={service.down > 0} onClick={() => setAsking(true)} />
           </div>
           <Tabs className="tpl-wide" label="Service views" value={view} onValueChange={setView}
-            tabs={[{ id: 'overview', label: 'OVERVIEW' }, { id: 'hosts', label: 'HOSTS', count: 4 }, { id: 'rules', label: 'RULES' }]}>
+            tabs={[{ id: 'overview', label: 'OVERVIEW' }, { id: 'map', label: 'MAP' }, { id: 'hosts', label: 'HOSTS', count: 4 }, { id: 'rules', label: 'RULES' }]}>
             <div ref={frame} className="tpl-stack">
               {view === 'overview' && <>
                 {/* One cursor reads both charts. */}
@@ -153,6 +162,16 @@ export default function Monitor() {
                     om={{ columns: 4, key: true }} />
                 </div>
               </>}
+              {view === 'map' && <div className="tpl-row" style={{ gap: 32 }}>
+                <Globe label="Edge locations" size={Math.max(160, Math.min(400, plot - 40))} height={270} drag
+                  region={region} onRegionChange={setRegion} regions={edges.map(edge => edge.region)}
+                  blips={[home, ...edges]} routes={edges.map(({ id }) => ({ from: 'DUB', to: id }))} om={{ dial: true, pin: false }} />
+                <div className="tpl-scroll">
+                  <Table label="Edges" selected={region} onSelectedChange={setRegion}
+                    columns={[{ id: 'edge', label: 'EDGE' }, { id: 'city', label: 'CITY' }, { id: 'latency', label: 'MS', align: 'end' }]}
+                    rows={edges.map(({ id, region, label, latency }) => ({ id: region, cells: { edge: id, city: label!.toUpperCase(), latency } }))} />
+                </div>
+              </div>}
               {view === 'hosts' &&
                 <div className="tpl-scroll">
                   <Table label="Hosts" om={{ rules: true }}

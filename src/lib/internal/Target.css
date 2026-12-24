@@ -1,0 +1,27 @@
+[data-part="blip"].tt-Target { position: absolute; display: grid; place-content: center; width: 1px; height: 1px; }
+[data-part="tag"].tt-Target {
+  position: absolute;
+  left: 8px;
+  height: 15px;
+  padding: 0 2px;
+  color: var(--tt-ink);
+  white-space: nowrap;
+}
+[data-part="tag"].tt--left.tt-Target { left: auto; right: 8px; }
+button.tt-Target {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+button[aria-pressed="true"].tt-Target { box-shadow: 0 0 0 1px var(--tt-pink); }
+@media (hover: hover) {
+  button[aria-pressed="false"].tt-Target:hover { box-shadow: 0 0 0 1px var(--tt-muted); }
+}
+button.tt-Target:focus-visible { box-shadow: 0 0 0 1px var(--tt-blue); }
+@media (forced-colors: active) {
+  button.tt-Target:focus-visible { outline: 1px solid Highlight; }
+}

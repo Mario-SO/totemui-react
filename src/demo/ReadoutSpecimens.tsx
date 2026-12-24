@@ -1,10 +1,10 @@
 import { useState, type CSSProperties } from 'react'
 import {
   Alert, Binding, Blip, Button, Callout, Chart, ChatOutput, Chip, Controls, Counter, DataTag, Delta, Dialog, EventLanes, FaceKeys,
-  FrequencyTag, Grid, Header, Heatmap, Label, Live, Log, Marker, Meter, MovementTrail, Panel, Playhead,
+  FrequencyTag, Globe, Grid, Header, Heatmap, Label, Live, Log, Marker, Meter, MovementTrail, Panel, Playhead,
   Scale, Scope, Sparkline, Spectrum, StateLamp, Status, Switch, Table, Time, TimeAxis, Value, Waveform, WheelSelector,
   WheelSlot, useClockFps,
-  type BlipKind, type ChatOutputReading, type Face, type GridReading, type LogEntry, type MarkerShape, type TableColumn, type Tone,
+  type BlipKind, type ChatOutputReading, type Face, type GlobeBlip, type GridReading, type LogEntry, type MarkerShape, type TableColumn, type Tone,
   type Treatment, type Track
 } from 'totemui-react'
 import Choices from './Choices.js'
@@ -38,6 +38,13 @@ const entries: LogEntry[] = [
 const columns: TableColumn[] = [
   { id: 'id', label: 'TRK' }, { id: 'kind', label: 'KIND' }, { id: 'x', label: 'X', align: 'end' },
   { id: 'y', label: 'Y', align: 'end' }, { id: 'value', label: 'SNR', align: 'end' }
+]
+const cities: GlobeBlip[] = [
+  { id: 'mad', lat: 40.4, lon: -3.7, tag: 'MAD', label: 'Madrid', tone: 'pink' },
+  { id: 'nyc', lat: 40.7, lon: -74, tag: 'NYC', label: 'New York', tone: 'blue' },
+  { id: 'gru', lat: -23.5, lon: -46.6, tag: 'GRU', label: 'São Paulo', tone: 'red' },
+  { id: 'nbo', lat: -1.3, lon: 36.8, tag: 'NBO', label: 'Nairobi' },
+  { id: 'sin', lat: 1.4, lon: 103.8, tag: 'SIN', label: 'Singapore', tone: 'blue' }
 ]
 const load = [
   { id: 'in', label: 'IN', samples: Array.from({ length: 48 }, (_, i) => 46 + 22 * Math.sin(i / 5) + 9 * Math.sin(i * 1.9)) },
@@ -91,6 +98,9 @@ export default function ReadoutSpecimens({ family, shared }: { family: string; s
   const [edge, setEdge] = useState('Square')
   const [faceStyle, setFaceStyle] = useState('Legend')
   const [sweep, setSweep] = useState('Scanning')
+  const [projection, setProjection] = useState('Globe')
+  const [region, setRegion] = useState<string>()
+  const [city, setCity] = useState('mad')
   const [tag, setTag] = useState('Selected')
   const [kind, setKind] = useState('Tick')
   const [ctrl, setCtrl] = useState('Panel')
@@ -386,6 +396,16 @@ export default function ReadoutSpecimens({ family, shared }: { family: string; s
         <div className="demo-ReadoutSpecimens specimen" ref={observe}>
           <Scope angle={angle} blips={targets} sweep={sweep.toLowerCase() as 'scanning' | 'still'}
             om={{ tags: om.Tags, rangeGrid: om.Range !== false, caption: om.Caption }} />
+        </div>
+      </>}
+      {family === 'Globe' && <>
+        <Choices axis="Projection" values={['Globe', 'Flat']} value={projection} onValueChange={setProjection} />
+        <ReadoutChrome omKeys={['Tags', 'Coordinates', ...projection === 'Globe' ? ['Dial'] : ['Axis']]} om={om} onOmChange={setOm} />
+        <div className="demo-ReadoutSpecimens specimen">
+          <Globe projection={projection.toLowerCase() as 'globe' | 'flat'} size={projection === 'Globe' ? 184 : 256} drag
+            blips={cities} selected={city} onSelectedChange={setCity} region={region} onRegionChange={setRegion}
+            routes={cities.slice(1).map(({ id }) => ({ from: 'mad', to: id }))}
+            om={{ tags: om.Tags, coordinates: om.Coordinates, dial: om.Dial, axis: om.Axis }} />
         </div>
       </>}
       {family === 'DataTag' && <>

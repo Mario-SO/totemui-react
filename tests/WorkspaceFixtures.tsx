@@ -2,7 +2,7 @@ import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import 'totemui-react/theme.css'
 import {
-  Alert, Button, Chart, CommandMenu, Dialog, Envelope, Heatmap, Piano, Tabs, Tree, Waveform, type Command, type TreeNode
+  Alert, Button, Chart, CommandMenu, Dialog, Envelope, Globe, Heatmap, Piano, Tabs, Tree, Waveform, type Command, type TreeNode
 } from 'totemui-react'
 
 const nodes: TreeNode[] = [
@@ -23,6 +23,8 @@ function Fixtures() {
   const [locked, setLocked] = useState(false)
   const [open, setOpen] = useState(false)
   const [cursor, setCursor] = useState<number>()
+  const [region, setRegion] = useState<string>()
+  const [blip, setBlip] = useState<string>()
   const [shown, setShown] = useState(true)
 
   return <>
@@ -42,6 +44,12 @@ function Fixtures() {
         series={[{ id: 'x', label: 'X', samples: [0, 50, 100, 50, 0] }, { id: 'y', label: 'Y', samples: [100, 75, NaN, 25, 0] }]} />
       <Waveform samples={wave} duration={10} position={2} selection={[4, 6]} width={100} height={41} bar={0} />
       <Heatmap label="Hits" rows={[{ id: 'm', label: 'MON', values: [0, 1, 50, 100, NaN] }]} columns={['1', '2', '3', '4', '5']} />
+      <Globe label="Earth" size={256} drag blips={[{ id: 'mad', lat: 40.4, lon: -3.7, tag: 'MAD', label: 'Madrid' }, { id: 'akl', lat: -36.9, lon: 174.8 }]}
+        selected={blip} onSelectedChange={setBlip} region={region} onRegionChange={id => { setRegion(id); note('region ' + id) }}
+        regions={['BRA', 'ESP', 'JPN', 'EGY', 'SGP']} routes={[{ from: 'mad', to: { lat: 0, lon: 0 } }]} om={{ dial: true, tags: true, coordinates: true }}
+        overlay={({ project }) => <i id="spot" data-near={JSON.stringify(project({ lat: 20, lon: 0 }))} data-far={String(project({ lat: -20, lon: 180 }))} />} />
+      <Globe label="Atlas" projection="flat" size={360} routes={[{ from: { lat: 35, lon: 140 }, to: { lat: 37, lon: -122 } }]} region="BRA" om={{ axis: true }} />
+      <Globe label="Horizon" size={200} height={80} spin center={{ lat: 0, lon: 10 }} />
       {shown && <Alert title="LOST SYNC" level="error" onDismiss={() => setShown(false)}>Retrying</Alert>}
       <button id="ask" onClick={() => setOpen(true)}>ask</button>
       <Dialog title="ERASE" open={open} onOpenChange={next => { note('dialog ' + next); setOpen(next) }} tone="danger"

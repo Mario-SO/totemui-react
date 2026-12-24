@@ -406,5 +406,9 @@
   "Dialog": [
     "Tone=Neutral",
     "Tone=Danger"
+  ],
+  "Globe": [
+    "Projection=Globe",
+    "Projection=Flat"
   ]
 }

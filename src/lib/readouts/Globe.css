@@ -1,0 +1,38 @@
+.tt--globe.tt-Globe { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.tt--stage.tt-Globe { position: relative; }
+[data-part="plot"].tt-Globe {
+  position: relative;
+  width: var(--plot);
+  height: var(--height);
+  overflow: hidden;
+  --tt-gap: 0px;
+}
+svg.tt-Globe { display: block; }
+[data-part="overlay"].tt-Globe { position: absolute; inset: 0; pointer-events: none; }
+[data-part="surface"].tt-Globe { position: absolute; inset: 0; outline: none; cursor: pointer; }
+[data-drag].tt-Globe { touch-action: pan-y; user-select: none; cursor: grab; }
+[data-active].tt-Globe { cursor: grabbing; }
+[data-part="surface"].tt-Globe:focus-visible { box-shadow: inset 0 0 0 1px var(--tt-blue); }
+[data-part="pin"].tt-Globe {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+[data-part="pin"].tt-Globe::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: var(--tt-paper);
+  outline: 1px solid var(--tt-ink);
+}
+[data-part="axis"].tt-Globe { position: relative; height: 13px; color: var(--tt-muted); }
+[data-part="axis"].tt-Globe span:where(.tt-Globe) { position: absolute; transform: translateX(-50%); }
+[data-part="coordinates"].tt-Globe { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.tt--pair.tt-Globe { display: inline-flex; align-items: center; gap: 4px; }
+@media (forced-colors: active) {
+  [data-part="surface"].tt-Globe:focus-visible { outline: 1px solid Highlight; outline-offset: -1px; }
+  [data-part="plot"].tt-Globe { forced-color-adjust: none; }
+}

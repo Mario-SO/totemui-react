@@ -92,3 +92,29 @@ function subscribeMotion(notify: () => void) {
 export function usePrefersReducedMotion() {
   return useSyncExternalStore(subscribeMotion, () => matchMedia(query).matches, () => false)
 }
+
+/** Tick at 15 fps while `running`, but only when the plot is on screen and the page is visible. */
+export function useSteps(plot: RefObject<Element | null>, running: boolean, tick: () => void) {
+  const latest = useRef(tick)
+  useIsomorphicLayoutEffect(() => { latest.current = tick })
+  useEffect(() => {
+    if (!running || !plot.current) return
+    let visible = false
+    let clock: number | undefined
+    function update() {
+      window.clearInterval(clock)
+      if (visible && !document.hidden) clock = window.setInterval(() => latest.current(), 1000 / 15)
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      update()
+    })
+    observer.observe(plot.current)
+    document.addEventListener('visibilitychange', update)
+    return () => {
+      window.clearInterval(clock)
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', update)
+    }
+  }, [plot, running])
+}

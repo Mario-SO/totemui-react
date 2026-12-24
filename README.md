@@ -6,7 +6,7 @@
 [![MIT license](https://img.shields.io/badge/License-MIT-ecebe6?style=flat-square&labelColor=101015)](https://github.com/Mario-SO/totemui-react/blob/main/LICENSE)
 [![Original project by Iltimas Doha](https://img.shields.io/badge/Original-TOTEMui-f08ccc?style=flat-square&labelColor=101015)](https://github.com/iltimasd/totemui)
 
-Build a mixing desk, track a flight, or give one very important number its own little console. **21 Signals** take input. **39 Readouts** show what changed.
+Build a mixing desk, track a flight, or give one very important number its own little console. **21 Signals** take input. **40 Readouts** show what changed.
 
 **[TOTEMui](https://github.com/iltimasd/totemui) is the work of Iltimas Doha**, who created the concept, design and components for Svelte 5. This is an unofficial community port for React 19.
 
@@ -141,7 +141,7 @@ export function Cutoff() {
 
 ### Size and theme
 
-Set `length` on rails, meters, scales and timelines. Set `size` on `Grid`, `MovementTrail`, `XYPad` and `Scope`, and `width` and `height` on `Sparkline` and `Spectrum`. All of them take whole pixels, so lines and dithers stay sharp.
+Set `length` on rails, meters, scales and timelines. Set `size` on `Grid`, `MovementTrail`, `XYPad`, `Scope` and `Globe`, and `width` and `height` on `Sparkline` and `Spectrum`. All of them take whole pixels, so lines and dithers stay sharp.
 
 Everything is drawn from the theme tokens. Override them on `:root`, or on any element to restyle what is inside it.
 
@@ -212,6 +212,45 @@ export function Tracker() {
 }
 ```
 
+### Anywhere on Earth
+
+A `Globe` takes latitudes and longitudes. Give it blips and routes, light a country by its three-letter ISO code, and add `om.dial` to turn through the countries from west to east.
+
+```tsx
+import { useState } from 'react'
+import { Globe, type GlobeBlip } from 'totemui-react'
+
+const cities: GlobeBlip[] = [
+  { id: 'mad', lat: 40.4, lon: -3.7, tag: 'MAD', label: 'Madrid' },
+  { id: 'gru', lat: -23.5, lon: -46.6, tag: 'GRU', label: 'São Paulo', tone: 'red' },
+]
+
+export function Network() {
+  const [region, setRegion] = useState('BRA')
+  const [city, setCity] = useState('mad')
+
+  return (
+    <Globe
+      size={320}
+      drag
+      blips={cities}
+      routes={[{ from: 'mad', to: 'gru' }]}
+      selected={city}
+      onSelectedChange={setCity}
+      region={region}
+      onRegionChange={setRegion}
+      om={{ dial: true, tags: true, coordinates: true }}
+    />
+  )
+}
+```
+
+- `projection="flat"` — Unroll the same props into a map. Add `om.axis` for longitudes.
+- `height` — Cut the plot off early to show the globe as a horizon.
+- `regions` — Offer only some countries. The full list is exported as `countries`.
+- `center`, `drag` and `spin` — Say where it faces, let people turn it, or leave it turning.
+- `overlay` — Draw your own marks with `project({ lat, lon })`.
+
 ### Clock and parallax
 
 <p align="center">
@@ -267,7 +306,7 @@ export function FloatingChannel() {
 | `CommandMenu` | Search commands and run one |
 | `Piano` | Play notes with a pointer or the keyboard |
 
-### Readouts · 39
+### Readouts · 40
 
 | Readout | Output |
 | --- | --- |
@@ -288,6 +327,7 @@ export function FloatingChannel() {
 | `Grid` | Cartesian or polar reference grid |
 | `MovementTrail` | Path through recent points |
 | `Scope` | Radar sweep and selectable targets |
+| `Globe` | World as a globe or flat map, with places, routes and countries |
 | `Blip` | Single target symbol |
 | `DataTag` | Target name and reading |
 | `FrequencyTag` | Frequency and tuning state |
@@ -317,7 +357,7 @@ Four small apps built only from these components, each in one file you can copy:
 
 | Template | What it shows |
 | --- | --- |
-| [Service monitor](https://mario-so.github.io/totemui-react/#template/monitor) | Service tree, linked charts, live log and a ⌘K menu |
+| [Service monitor](https://mario-so.github.io/totemui-react/#template/monitor) | Service tree, edge map, linked charts, live log and a ⌘K menu |
 | [Synth](https://mario-so.github.io/totemui-react/#template/synth) | A playable synthesizer with a sequencer, on Web Audio |
 | [Agent](https://mario-so.github.io/totemui-react/#template/agent) | A conversation, a plan and a permission request |
 | [Launch control](https://mario-so.github.io/totemui-react/#template/launch) | A go/no-go poll, a countdown and telemetry |
@@ -380,5 +420,7 @@ Run one group of browser tests with `node tests/check.mjs controls`. CI runs eve
 **Iltimas Doha** created the [original TOTEMui](https://github.com/iltimasd/totemui), including the design, components and Optionally Maximal concept. Explore the [Svelte catalog](https://totem.iltim.as/#catalog) and [Figma library](https://www.figma.com/design/tuosG9NRmJjFBGFJ4oTAMQ).
 
 [Mario-SO](https://github.com/Mario-SO) maintains this unofficial React port independently. The code is [MIT licensed](https://github.com/Mario-SO/totemui-react/blob/main/LICENSE).
+
+`Globe` draws its land and borders from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain, at one degree of detail.
 
 The theme uses Departure Mono by Helena Zhang. The repository also includes DotGothic16 by the DotGothic16 Project Authors and IBM Plex Mono by IBM. All three fonts use the [SIL Open Font License 1.1](https://github.com/Mario-SO/totemui-react/tree/main/public/licenses).

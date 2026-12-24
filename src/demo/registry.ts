@@ -138,6 +138,9 @@ export const catalog: readonly CatalogEntry[] = [
   { exportName: 'Scope', code: 'SCOPE', stream: 'readout', id: 'scope', name: 'Scope', choices: [
     { axis: 'Sweep', values: ['Scanning', 'Still'] }
   ] },
+  { exportName: 'Globe', code: 'GLOBE', stream: 'readout', id: 'globe', name: 'Globe', choices: [
+    { axis: 'Projection', values: ['Globe', 'Flat'] }
+  ], span: 2 },
   { exportName: 'DataTag', code: 'DTAG', stream: 'readout', id: 'dtag', name: 'DataTag', choices: [
     { axis: 'State', values: ['Selected', 'Idle', 'Pinned'] }
   ] },

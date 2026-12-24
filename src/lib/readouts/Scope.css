@@ -15,16 +15,6 @@
 }
 svg.tt-Scope { position: absolute; inset: 0; }
 [data-part="overlay"].tt-Scope { position: absolute; inset: 0; pointer-events: none; }
-[data-part="blip"].tt-Scope { position: absolute; display: grid; place-content: center; width: 1px; height: 1px; }
-[data-part="tag"].tt-Scope {
-  position: absolute;
-  left: 8px;
-  height: 15px;
-  padding: 0 2px;
-  color: var(--tt-ink);
-  white-space: nowrap;
-}
-[data-part="tag"].tt--left.tt-Scope { left: auto; right: 8px; }
 [data-part="caption"].tt-Scope {
   position: absolute;
   left: 3px;
@@ -34,21 +24,4 @@ svg.tt-Scope { position: absolute; inset: 0; }
   padding-left: 1px;
   background: var(--tt-ink);
   color: var(--tt-muted);
-}
-button.tt-Scope {
-  all: unset;
-  box-sizing: border-box;
-  display: grid;
-  place-content: center;
-  width: 17px;
-  height: 17px;
-  cursor: pointer;
-}
-button[aria-pressed="true"].tt-Scope { box-shadow: 0 0 0 1px var(--tt-pink); }
-@media (hover: hover) {
-  button[aria-pressed="false"].tt-Scope:hover { box-shadow: 0 0 0 1px var(--tt-muted); }
-}
-button.tt-Scope:focus-visible { box-shadow: 0 0 0 1px var(--tt-blue); }
-@media (forced-colors: active) {
-  button.tt-Scope:focus-visible { outline: 1px solid Highlight; }
 }

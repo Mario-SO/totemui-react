@@ -27,7 +27,7 @@ export const familyIds = {
   Controls: 'ctrl', ChatOutput: 'chat',
   StepGrid: 'steps', WheelSelector: 'wsel', Dropdown: 'drop', Spectrum: 'spec', Log: 'log', Table: 'table',
   Tabs: 'tabs', Tree: 'tree', CommandMenu: 'cmd', Piano: 'piano', Envelope: 'env',
-  Chart: 'chart', Waveform: 'wave', Heatmap: 'heat', Alert: 'alert', Dialog: 'dlg'
+  Chart: 'chart', Waveform: 'wave', Heatmap: 'heat', Globe: 'globe', Alert: 'alert', Dialog: 'dlg'
 }
 
 export function parseVariant(variant) {
@@ -36,16 +36,16 @@ export function parseVariant(variant) {
 
 export function assertCatalogIndex(ids, exports = publicExports) {
   const unique = new Set(ids)
-  assert.equal(ids.length, 60, 'catalog index must list 60 component entries')
-  assert.equal(unique.size, 60, 'catalog entry IDs must be unique')
-  assert.equal(exports.length, 60)
+  assert.equal(ids.length, 61, 'catalog index must list 61 component entries')
+  assert.equal(unique.size, 61, 'catalog entry IDs must be unique')
+  assert.equal(exports.length, 61)
   assert.deepEqual([...unique].sort(), Object.values(familyIds).sort())
   assert.ok(ids.includes('opt'), 'OPT needs its own index entry even if OptionRow renders inside Fader')
   assert.ok(!ids.includes('recipes'))
   assert.ok(!ids.includes('pctx'))
   assert.ok(!ids.includes('layer'))
   assert.equal(signalExports.length, 21)
-  assert.equal(readoutExports.length, 39)
+  assert.equal(readoutExports.length, 40)
 }
 
 export function assertHelperIndex(ids) {
@@ -221,6 +221,8 @@ async function assertReadout(section, family, axes) {
     assert.equal(await root.getAttribute('data-plot'), axes.Plot.toLowerCase())
   } else if (family === 'Waveform') {
     assert.equal(await root.locator('[data-part=selection]').count(), axes.Range === 'Selected' ? 1 : 0)
+  } else if (family === 'Globe') {
+    assert.equal(await root.getAttribute('data-projection'), axes.Projection.toLowerCase())
   } else if (family === 'Heatmap' || family === 'Dialog') {
     assert.equal(await root.getAttribute('data-tone'), axes.Tone.toLowerCase())
   } else if (family === 'Alert') {
@@ -375,19 +377,19 @@ export async function checkCatalogEntries(page, root) {
   assertCatalogIndex(familyEntryIds)
   assertHelperIndex(helperEntryIds)
   assert.equal(streams.filter(stream => stream === 'signal').length, 21)
-  assert.equal(streams.filter(stream => stream === 'readout').length, 39)
+  assert.equal(streams.filter(stream => stream === 'readout').length, 40)
   assert.equal(streams.filter(stream => stream === 'helper').length, 3)
   assert.equal(await page.locator('[data-catalog-recipes][data-catalog-entry]').count(), 0)
   assert.ok(await page.locator('[data-catalog-recipes]').count())
   const specimens = await page.locator('[data-catalog-specimen]').evaluateAll(nodes => nodes.map(node => node.dataset.catalogSpecimen))
   const familySpecimens = specimens.filter(name => publicExports.includes(name))
   const helperSpecimens = specimens.filter(name => helperExports.includes(name))
-  assert.equal(familySpecimens.length, 60)
+  assert.equal(familySpecimens.length, 61)
   assert.equal(helperSpecimens.length, 3)
   assert.deepEqual([...familySpecimens].sort(), [...publicExports].sort())
   assert.deepEqual([...helperSpecimens].sort(), [...helperExports].sort())
   assert.deepEqual(familySpecimens.slice(0, 21), signalExports)
-  assert.equal(familySpecimens.filter(name => readoutExports.includes(name)).length, 39)
+  assert.equal(familySpecimens.filter(name => readoutExports.includes(name)).length, 40)
   assert.equal(await page.locator('.stage').getByText('Keep the individual parts minimal.', { exact: false }).count(), 0)
   const visualOrder = await page.evaluate(() => {
     const reading = nodes => [...nodes].sort((a, b) => {
@@ -485,17 +487,17 @@ export async function checkCatalogEntries(page, root) {
   await page.getByRole('button', { name: 'Reset catalog' }).click()
 
   const pairs = manifestPairs()
-  assert.equal(pairs.length, 288)
+  assert.equal(pairs.length, 290)
   assert.equal(pairs.filter(pair => signalExports.includes(pair.family)).length, 140)
-  assert.equal(pairs.filter(pair => !signalExports.includes(pair.family)).length, 148)
+  assert.equal(pairs.filter(pair => !signalExports.includes(pair.family)).length, 150)
   const seen = new Set()
   for (const pair of pairs) {
     await driveVariant(page, pair.family, pair.axes)
     seen.add(pair.family + '|' + pair.variant)
   }
-  assert.equal(seen.size, 288)
+  assert.equal(seen.size, 290)
   for (const pair of pairs) assert.ok(seen.has(pair.family + '|' + pair.variant), pair.family + ' ' + pair.variant)
-  console.log('Catalog entries, OPT, reset, shared state and 288 variants passed')
+  console.log('Catalog entries, OPT, reset, shared state and 290 variants passed')
 }
 
 async function checkHelperEntries(page, root) {

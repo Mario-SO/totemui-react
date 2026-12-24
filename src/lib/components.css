@@ -42,7 +42,10 @@
 @import './readouts/Header.css';
 @import './readouts/Status.css';
 @import './readouts/IdeaWheel.css';
+@import './internal/Target.css';
+@import './internal/Dial.css';
 @import './readouts/Scope.css';
+@import './readouts/Globe.css';
 @import './signals/WheelSelector.css';
 @import './signals/StepGrid.css';
 @import './signals/Dropdown.css';

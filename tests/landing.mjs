@@ -5,7 +5,7 @@ import { publicExports } from './catalog.mjs'
 // Too large to share the opening screen with everything else. The consoles below run on them.
 const below = ['StepGrid', 'Log', 'Table']
 // These appear in the templates instead.
-export const inTemplates = ['Alert', 'Chart', 'CommandMenu', 'Dialog', 'Envelope', 'Heatmap', 'Piano', 'Tabs', 'Tree', 'Waveform']
+export const inTemplates = ['Alert', 'Chart', 'CommandMenu', 'Dialog', 'Envelope', 'Globe', 'Heatmap', 'Piano', 'Tabs', 'Tree', 'Waveform']
 
 async function checkMagnification(page) {
   const header = page.locator('main > header')

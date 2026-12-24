@@ -1,11 +1,11 @@
-import { memo, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { memo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Point, Region, Regions, RootProps, Tone } from '../types.js'
 import Frame from '../internal/Frame.js'
-import { cx } from '../internal/part.js'
 import { padRange, plotSize, project } from '../internal/position.js'
 import { pixels } from '../internal/range.js'
-import { usePrefersReducedMotion } from '../internal/state.js'
-import Blip, { type BlipKind } from './Blip.js'
+import { usePrefersReducedMotion, useSteps } from '../internal/state.js'
+import Target from '../internal/Target.js'
+import type { BlipKind } from './Blip.js'
 import Grid, { type GridProps } from './Grid.js'
 
 export type ScopeBlip = Readonly<{
@@ -97,28 +97,7 @@ function Scope({ blips, sweep = 'scanning', angle, size = plotSize, selected, on
   )].join(', ')
   const running = sweep === 'scanning' && angle === undefined && !reducedMotion
 
-  useEffect(() => {
-    if (!running || !plot.current) return
-    let visible = false
-    let clock: number | undefined
-    function update() {
-      window.clearInterval(clock)
-      if (visible && !document.hidden) {
-        clock = window.setInterval(() => setPhase(phase => (phase + 4) % 360), 1000 / 15)
-      }
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      update()
-    })
-    observer.observe(plot.current)
-    document.addEventListener('visibilitychange', update)
-    return () => {
-      window.clearInterval(clock)
-      observer.disconnect()
-      document.removeEventListener('visibilitychange', update)
-    }
-  }, [running])
+  useSteps(plot, running, () => setPhase(phase => (phase + 4) % 360))
 
   return (
     <Frame {...rest} family="Scope" reading={reading}>
@@ -133,26 +112,9 @@ function Scope({ blips, sweep = 'scanning', angle, size = plotSize, selected, on
             <path className="tt-Scope" data-part="sweep" fill="var(--tt-green)" d={sweepPath(reading.angle, side)} />
           </svg>}
         {overlay && <div className="tt-Scope" data-part="overlay">{overlay({ size: side, project: place })}</div>}
-        {blips.map(blip => {
-          const pos = place(blip.point)
-          const target = <Blip kind={blip.kind} tone={blip.tone} above={({ tone }) =>
-            om && om.tags && blip.tag !== undefined &&
-              <span className={cx('tt-Scope', pos.x > side / 2 && 'tt--left')} data-part="tag"
-                style={{
-                  background: `var(--tt-${tone})`,
-                  top: `${Math.max(-pos.y + 1, Math.min(-8, side - 16 - pos.y))}px`
-                }}>{blip.tag}</span>} />
-          return (
-            <div key={blip.id} className="tt-Scope" data-part="blip"
-              style={{ left: `${pos.x}px`, top: `${pos.y}px` }}>
-              {onSelectedChange
-                ? <button type="button" className="tt-Scope" aria-pressed={blip.id === selected}
-                    aria-label={'Select ' + (blip.label ?? blip.tag ?? blip.id)}
-                    onClick={() => onSelectedChange(blip.id)}>{target}</button>
-                : target}
-            </div>
-          )
-        })}
+        {blips.map(blip =>
+          <Target key={blip.id} {...blip} at={place(blip.point)} width={side} height={side} tagged={!!om && !!om.tags}
+            selected={blip.id === selected} onSelect={onSelectedChange} />)}
         {caption &&
           <div className="tt-Scope" data-part="caption">
             {typeof caption === 'function' ? caption(reading) : 'SCOPE'}

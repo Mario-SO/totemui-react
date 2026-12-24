@@ -36,7 +36,7 @@ import { Playhead, TimeAxis, EventLanes, ChatOutput, Scrubber, RangeSelector, Tr
 import { Callout, Grid, MovementTrail, Panel, XYPad, type Point, type AxisRange } from 'totemui-react'
 import { Chip, WheelSlot, Blip, Header, Status, Controls, FrequencyTag, IdeaWheel, Scope, type WheelItem, type ScopeBlip, type BlipKind } from 'totemui-react'
 import { Dropdown, Log, Spectrum, StepGrid, Table, WheelSelector, useBindings, type StepPattern } from 'totemui-react'
-import { Alert, Chart, CommandMenu, Dialog, Envelope, Heatmap, Piano, Tabs, Tree, Waveform, type Command, type TreeNode } from 'totemui-react'
+import { Alert, Chart, CommandMenu, Dialog, Envelope, Globe, Heatmap, Piano, Tabs, Tree, Waveform, countries, type Command, type GlobeBlip, type TreeNode } from 'totemui-react'
 import 'totemui-react/theme.css'
 const axis: AxisRange = { min: -16, max: 16 }
 const items: WheelItem[] = ['N','NE','E','SE','S','SW','W','NW'].map(id => ({id,label:id}))
@@ -116,6 +116,7 @@ export default function App() {
 <Chart label="Load" series={[{id:'a',label:'A',samples:[1,2,3]}]} om={{scale:true,axis:{ticks:[0,2]},threshold:80}} />
 <Waveform samples={new Float32Array(64)} duration={4} position={1} />
 <Heatmap label="Hits" rows={[{id:'a',label:'A',values:[1,NaN]}]} columns={['1','2']} />
+<Globe region={countries[0].id} blips={[{id:'mad',lat:40.4,lon:-3.7,tag:'MAD'} satisfies GlobeBlip]} routes={[{from:'mad',to:{lat:0,lon:0}}]} drag om={{dial:true,tags:true,coordinates:true}} />
 <Alert title="READY" level="good" onDismiss={() => {}} />
 <Dialog title="SURE" open={false} onOpenChange={setInclude}>Body</Dialog>
 <span id="sample">{position}/{range.join('/')}</span>
@@ -180,6 +181,7 @@ export default function Invalid() {
 <Heatmap label="Hits" rows={[]} columns={[1]} />
 <Alert title="READY" level="fatal" />
 <Dialog title="SURE" />
+<Globe blips={[{id:'mad',lat:40.4}]} />
 </>
 }`)
   // The templates page offers these files to copy, so they must compile outside this repo.
@@ -198,13 +200,13 @@ export default function Invalid() {
   }
   // Continuation lines are indented, so this keeps one line per error.
   const errors = diagnostics.split('\n').filter(line => /^\S.*: error TS/.test(line))
-  assert.equal(errors.length, 53, diagnostics)
+  assert.equal(errors.length, 54, diagnostics)
   assert.ok(errors.every(error => error.startsWith('Invalid.tsx(')), diagnostics)
   const at = line => errors.find(error => error.startsWith(`Invalid.tsx(${line},`)) ?? ''
   assert.match(at(6), /onOmChange/, diagnostics)
   assert.match(at(7), /Property 'value' is missing/, diagnostics)
   assert.match(diagnostics, /^Invalid\.tsx\(8,(?:.*\n)+?.*property 'value' are incompatible/m)
-  for (let line=9; line<=58; line++) {
+  for (let line=9; line<=59; line++) {
     assert.ok(at(line), 'line ' + line + '\n' + diagnostics)
   }
 
@@ -253,7 +255,7 @@ export default function Invalid() {
     'TextInput', 'Scrubber', 'RangeSelector', 'Transport', 'Callout', 'Grid', 'MovementTrail', 'Panel', 'XYPad',
     'Chip', 'WheelSlot', 'Blip', 'Header', 'Status', 'Controls', 'FrequencyTag', 'IdeaWheel', 'Scope',
     'StepGrid', 'WheelSelector', 'Dropdown', 'Spectrum', 'Log', 'Table',
-    'Tabs', 'Tree', 'CommandMenu', 'Piano', 'Envelope', 'Chart', 'Waveform', 'Heatmap', 'Alert', 'Dialog']
+    'Tabs', 'Tree', 'CommandMenu', 'Piano', 'Envelope', 'Chart', 'Waveform', 'Heatmap', 'Alert', 'Dialog', 'Globe']
   for (const family of families) assert.ok(await page.locator(`[data-totem="${family}"]`).count(), family)
   const original = await page.getByRole('slider',{name:'Gain'}).elementHandle()
   const controls = await page.locator('input, button').elementHandles()
